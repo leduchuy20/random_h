@@ -165,7 +165,7 @@ details summary{user-select:none}
 /* ---------- duck race ---------- */
 .race-box{position:relative;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:#3a9fe0}
 /* chế độ mở rộng đường đua (phủ kín cửa sổ) */
-.race-box.expanded,.marble-box.expanded,.ufo-box.expanded,.farm-box.expanded,.mini-box.expanded,.claw-box.expanded,.scratch-box.expanded,.tube-box.expanded{position:fixed;inset:8px;z-index:40;height:auto;min-height:0;box-shadow:0 0 0 100vmax rgba(29,35,64,.6)}
+.race-box.expanded,.marble-box.expanded,.ufo-box.expanded,.farm-box.expanded,.mini-box.expanded,.claw-box.expanded,.scratch-box.expanded,.tube-box.expanded,.rubik-box.expanded{position:fixed;inset:8px;z-index:40;height:auto;min-height:0;box-shadow:0 0 0 100vmax rgba(29,35,64,.6)}
 .race-box.expanded{display:flex;flex-direction:column}
 .race-box.expanded .rh-fin{display:none}
 .xbar{position:absolute;top:8px;right:10px;z-index:7;display:none;gap:8px}
@@ -329,6 +329,19 @@ body.busy .xbar [data-x=start]{display:none}
 .scratch-box canvas,.tube-box canvas{display:block;width:100%;height:100%}
 .scratch-box .xbar,.tube-box .xbar{right:auto;left:10px}
 .scratch-box.expanded .ufo-status,.tube-box.expanded .ufo-status{top:12px}
+
+.wipe-note{margin:0 0 10px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:12px;background:#ffe066;font-size:15px;line-height:1.4}
+/* ---------- rubik gọi tên 3D ---------- */
+.rubik-box{position:relative;height:min(72vh,calc(100vh - 200px));min-height:380px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(circle at 50% 42%,#f3f6ff 0,#c3cffb 55%,#93a4ee 100%)}
+.rubik-box::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#5b63c9 0,#262a6e 50%,#12143d 100%);opacity:0;transition:opacity .7s}
+.rubik-box.dim::before{opacity:1}
+.rubik-box canvas{position:relative;display:block;width:100%;height:100%}
+.rubik-box .xbar{right:auto;left:10px}
+.rubik-box.expanded .ufo-status{top:12px}
+.rubik-bar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;width:min(76%,420px);height:36px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;display:none;pointer-events:none}
+.rubik-bar.show{display:block}
+.rubik-bar i{position:absolute;inset:0 auto 0 0;width:0;background:#ffd60a;transition:width .2s}
+.rubik-bar b{position:relative;display:block;text-align:center;font-size:17px;line-height:31px;white-space:nowrap}
 
 /* ---------- trò mini ---------- */
 .mini-pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -557,6 +570,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 20px}
   <button data-tab="claw" title="Máy gắp thú — Tự lái càng gắp thú bí ẩn"><i>🕹️</i><span><b>Máy gắp thú</b><small>Gắp thú bí ẩn</small></span></button>
   <button data-tab="scratch" title="Cào thẻ trúng thưởng — Cào lớp bạc xem ai trúng"><i>🎟️</i><span><b>Cào thẻ</b><small>Cào lớp bạc trúng thưởng</small></span></button>
   <button data-tab="tube" title="Rút thăm trong ống — Lắc ống tre, que nào nhảy ra gọi bạn đó"><i>🎋</i><span><b>Rút thăm</b><small>Lắc ống tre rút que</small></span></button>
+  <button data-tab="rubik" title="Rubik gọi tên 3D — Xoay khối Rubik, tên ai hiện ra"><i>🧊</i><span><b>Rubik 3D</b><small>Xoay khối ra tên</small></span></button>
   <button data-tab="mini" data-mini="fish" class="tmini" title="Câu cá — Cá nào cắn câu"><i>🎣</i><span><b>Câu cá</b><small>Cá nào cắn câu</small></span></button>
   <button data-tab="mini" data-mini="balloon" class="tmini" title="Bóng bay — Quả cuối cùng còn lại"><i>🎈</i><span><b>Bóng bay</b><small>Quả cuối cùng còn lại</small></span></button>
   <button data-tab="mini" data-mini="dino" class="tmini" title="Khủng long — Ai bị ăn mất bánh"><i>🦖</i><span><b>Khủng long</b><small>Ai bị ăn mất bánh</small></span></button>
@@ -578,7 +592,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 20px}
   <div class="roster-grid">
     <div class="panel">
       <h2>📋 Danh sách lớp</h2>
-      <p class="hint" style="margin:0 0 10px">Mỗi dòng một tên. Số thứ tự tính theo dòng, hoặc ghi sẵn ở đầu dòng (VD: <b>12. Nguyễn Văn An</b>). Có thể ghi giới tính sau dấu phẩy (VD: <b>Trần Thị Bình, nữ</b>) để trò UFO vẽ nhân vật cho đúng. Có thể copy thẳng từ Excel (cột STT + họ tên) rồi dán vào đây. Danh sách được lưu lại trên máy này.</p>
+      <p class="hint" style="margin:0 0 10px">Mỗi dòng một tên. Số thứ tự tính theo dòng, hoặc ghi sẵn ở đầu dòng (VD: <b>12. Nguyễn Văn An</b>). Có thể ghi giới tính sau dấu phẩy (VD: <b>Trần Thị Bình, nữ</b>) để trò UFO vẽ nhân vật cho đúng. Có thể copy thẳng từ Excel (cột STT + họ tên) rồi dán vào đây. <span id="saveHint"></span></p>
+      <div class="wipe-note" id="wipeNote" hidden>⚠️ Máy này còn dữ liệu lớp đã lưu từ trước. Dữ liệu đó <b>sẽ bị xóa khi bạn đóng trang</b> — muốn giữ thì bấm <b>💾 Xuất dữ liệu</b> trước.</div>
       <textarea id="rosterInput" spellcheck="false" placeholder="Nguyễn Văn An&#10;Trần Thị Bình&#10;Lê Minh Châu&#10;..."></textarea>
       <div class="row" style="margin-top:12px">
         <label class="btn sm ghost" style="cursor:pointer">📂 Mở file .txt / .csv<input type="file" id="rosterFile" accept=".txt,.csv,text/plain" hidden></label>
@@ -604,6 +619,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 20px}
           <label class="btn sm ghost" style="cursor:pointer">📥 Nhập dữ liệu<input type="file" id="dataImport" accept=".json,application/json" hidden></label>
         </div>
         <p class="hint" style="margin:6px 0 0">Xuất ra file <b>.json</b> để sao lưu hoặc mang sang máy khác (gồm tất cả các lớp, điểm, thử thách).</p>
+        <label class="check" style="margin-top:10px"><input type="checkbox" id="wipeClose"> 🧹 Tự xóa dữ liệu lớp khi đóng trang</label>
         <div class="row" style="justify-content:space-between;margin-top:14px">
           <h3 style="margin:0">✅ Điểm danh hôm nay</h3>
           <span class="stat" id="absentInfo" style="font-size:16px"></span>
@@ -927,17 +943,48 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 20px}
       <div class="panel">
         <button class="btn big green" id="tubeGo" style="width:100%">🎋 LẮC ỐNG</button>
         <div style="display:grid;gap:8px;margin-top:12px">
-          <label class="field">Cách rút: <select id="tubeMode" style="width:auto"><option value="shake">🎋 Lắc ống, que tự nhảy ra</option><option value="pick">🙋 Học sinh tự chọn que</option></select></label>
+          <label class="field">Cách rút: <select id="tubeMode" style="width:auto"><option value="hand">🙌 Tự tay lắc ống</option><option value="shake">🎋 Máy lắc giúp</option><option value="pick">🙋 Học sinh tự chọn que</option></select></label>
           <label class="field">Rút mỗi lượt: <select id="tubeCount" style="width:auto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> que</label>
           <label class="field dur" title="Thời gian lắc ống trước khi một que nhảy ra">⏱ Lắc ống <input type="number" data-dur="tube"> giây</label>
           <label class="check"><input type="checkbox" id="tubeSpeak"> 🔊 Tự đọc tên trên que</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="tubeMix" title="Xóc ống cho các que đổi chỗ">🔀 Xóc ống</button><button class="btn sm ghost" id="tubeExpand">⛶ Mở rộng</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="tubeMotion" hidden title="Dùng cảm biến của điện thoại/máy tính bảng: cầm máy lắc thật">📱 Lắc bằng điện thoại</button><button class="btn sm ghost" id="tubeMix" title="Xóc ống cho các que đổi chỗ">🔀 Xóc ống</button><button class="btn sm ghost" id="tubeExpand">⛶ Mở rộng</button></div>
         </div>
-        <p class="hint" style="margin:10px 0 0;font-size:13px">Chế độ <b>Học sinh tự chọn que</b>: bạn lên bảng bấm vào một que. Que không ghi tên sẵn — tên chỉ hiện khi que đã bay ra giữa màn hình, nên que nào cũng công bằng. Phím <b>Space</b> luôn là lắc ống rút giúp.</p>
+        <p class="hint" style="margin:10px 0 0;font-size:13px"><b>🙌 Tự tay lắc ống:</b> nắm ống tre (giữ chuột hoặc ngón tay) rồi kéo qua kéo lại thật nhanh — lắc càng mạnh que càng nhô nhanh, đủ lâu thì một que bật ra. Bút trình chiếu / phím <b>← →</b> bấm liên tục cũng lắc được. <b>🙋 Tự chọn que:</b> bạn lên bảng bấm vào một que. Que không ghi tên sẵn — tên chỉ hiện khi que đã bay ra giữa màn hình, nên lắc kiểu gì, chọn que nào cũng công bằng. Phím <b>Space</b> luôn là máy lắc giúp.</p>
       </div>
       <div class="panel">
         <h3>🥢 Que đã rút</h3>
         <ol class="mrank cabin" id="tubeShelf"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="tab-rubik">
+  <div class="stage">
+    <div class="panel" style="padding:10px">
+      <div class="rubik-box" id="rubikBox">
+        <div class="xbar"><button class="btn sm green" data-x="start">🧊 Xoay</button><button class="btn sm ghost" data-x="close">✕ Thu nhỏ</button></div>
+        <canvas id="rubikCanvas"></canvas>
+        <div class="ufo-status" id="rubikStatus"></div>
+        <div class="rubik-bar" id="rubikBar"><i></i><b></b></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <button class="btn big green" id="rubikGo" style="width:100%">🧊 XOAY RUBIK</button>
+        <div style="display:grid;gap:8px;margin-top:12px">
+          <label class="field">Cách gọi: <select id="rubikPlay" style="width:auto"><option value="name">🧩 Ghép mảnh ra tên</option><option value="cell">🎯 Đèn dò trúng ô</option></select></label>
+          <label class="field">Ai xoay: <select id="rubikHand" style="width:auto"><option value="hand">🙌 Học sinh tự xoay</option><option value="auto">🤖 Máy xoay</option></select></label>
+          <label class="field">Gọi mỗi lượt: <select id="rubikCount" style="width:auto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> bạn</label>
+          <label class="field dur" title="Thời gian khối tự giải (hoặc đèn dò chạy)">⏱ Tự giải / dò <input type="number" data-dur="rubik"> giây</label>
+          <label class="check"><input type="checkbox" id="rubikSpeak"> 🔊 Tự đọc tên bạn được gọi</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="rubikReset" title="Đưa khối về trạng thái ban đầu">↺ Khối mới</button><button class="btn sm ghost" id="rubikExpand">⛶ Mở rộng</button></div>
+        </div>
+        <p class="hint" style="margin:10px 0 0;font-size:13px"><b>🙌 Tự xoay:</b> bạn lên bảng vuốt trên khối để xoay từng lớp như Rubik thật, đủ 6 lượt thì khối tự giải. Kéo ra ngoài nền để lật khối. Bút trình chiếu / phím <b>← →</b> cũng xoay được, phím <b>Space</b> là máy xoay hết. Tên chỉ được rút sau khi xáo xong, nên xoay kiểu gì cũng công bằng.</p>
+      </div>
+      <div class="panel">
+        <h3>🧊 Đã gọi</h3>
+        <ol class="mrank cabin" id="rubikShelf"></ol>
       </div>
     </div>
   </div>
@@ -1170,10 +1217,31 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* Run.ep tăng mỗi lần bấm "⏹ Dừng": mọi sleep()/tween()/khung hình của lượt cũ không chạy tiếp nữa */
 const Run = { ep:0, snap:null };
 const sleep = ms => { const e=Run.ep; return new Promise(r => setTimeout(()=>{ if(e===Run.ep) r(); }, ms)); };
+/* Dữ liệu của lớp (danh sách, điểm, lượt gọi…) mặc định nằm trong sessionStorage: F5 vẫn còn, đóng trang là mất.
+   Tắt "🧹 Tự xóa dữ liệu lớp khi đóng trang" (wipeClose=false) thì lưu lâu dài trong localStorage như trước. Cài đặt trò chơi luôn ở localStorage. */
+const CLASS_KEYS = ['classes','curClass','roster','className','picked','history','lottoDrawn','lottoMin','lottoMax','lottoMaxTouched'];
+const WIPE_GAP = 10*60*1000;                       // mở lại tab đã đóng (Ctrl+Shift+T, trình duyệt tự khôi phục) sau quá 10 phút → cũng xóa
 const store = {
-  get(k, d){ try{ const v = localStorage.getItem('lhvv_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem('lhvv_'+k, JSON.stringify(v)); }catch(e){} }
+  wipe:true, moved:false,
+  box(k){ return this.wipe && CLASS_KEYS.includes(k) ? sessionStorage : localStorage; },
+  get(k, d){ try{ const v = this.box(k).getItem('lhvv_'+k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ this.box(k).setItem('lhvv_'+k, JSON.stringify(v)); }catch(e){} },
+  /* chuyển dữ liệu lớp giữa hai nơi lưu; chỉ xóa bản gốc khi đã chép xong */
+  move(from, to){ for(const k of CLASS_KEYS){ const v=from.getItem('lhvv_'+k); if(v==null) continue; if(to.getItem('lhvv_'+k)==null || to===localStorage) to.setItem('lhvv_'+k, v); from.removeItem('lhvv_'+k); } },
+  setWipe(on){ if(on===this.wipe) return; try{ on ? this.move(localStorage,sessionStorage) : this.move(sessionStorage,localStorage); this.wipe=on; this.set('wipeClose',on); }catch(e){} },
+  boot(){
+    this.wipe=this.get('wipeClose',true); if(!this.wipe) return;
+    try{
+      const bye=+sessionStorage.getItem('lhvv_bye')||0; sessionStorage.removeItem('lhvv_bye');
+      if(bye && Date.now()-bye>WIPE_GAP) CLASS_KEYS.forEach(k=>sessionStorage.removeItem('lhvv_'+k));
+      this.moved=/"roster":"[^"]/.test(localStorage.getItem('lhvv_classes')||'') || (localStorage.getItem('lhvv_roster')||'""')!=='""';   // còn dữ liệu do bản cũ lưu → dùng nốt lần này và báo cho người dùng
+      this.move(localStorage,sessionStorage);
+    }catch(e){}
+    addEventListener('pagehide',()=>{ try{ sessionStorage.setItem('lhvv_bye',Date.now()); }catch(e){} });
+    addEventListener('pageshow',()=>{ try{ sessionStorage.removeItem('lhvv_bye'); }catch(e){} });
+  }
 };
+store.boot();
 /* ---------- thời gian chạy từng trò (giây) ---------- */
 const DUR_DEF = {
   wheel:{d:6,   min:1,   max:30, step:0.5, label:'🎡 Vòng quay'},
@@ -1186,6 +1254,7 @@ const DUR_DEF = {
   claw: {d:15,  min:5,   max:60, step:1,   label:'🕹️ Máy gắp thú (mỗi lần lái)'},
   scratch:{d:5, min:1,   max:20, step:0.5, label:'🎟️ Cào thẻ (tự cào)'},
   tube: {d:4,   min:1,   max:15, step:0.5, label:'🎋 Rút thăm (lắc ống)'},
+  rubik:{d:6,   min:2,   max:20, step:0.5, label:'🧊 Rubik 3D (tự giải / dò)'},
   group:{d:3,   min:0,   max:20, step:0.5, label:'👥 Chia nhóm'},
   lotto:{d:3,   min:0.5, max:20, step:0.5, label:'🔢 Quay số'},
   dice: {d:1.5, min:0.3, max:10, step:0.1, label:'🎲 Xúc xắc'}
@@ -1612,7 +1681,7 @@ const Expand = {
   toggle(sel, on){
     const b=$(sel); on = on ?? !b.classList.contains('expanded');
     b.classList.toggle('expanded', on);
-    requestAnimationFrame(()=>{ Duck.layoutLanes(); Marble.resize(); Ufo.resize(); Farm.resize(); Mini.resize(); Claw.resize(); Scratch.resize(); Tube.resize(); });
+    requestAnimationFrame(()=>{ Duck.layoutLanes(); Marble.resize(); Ufo.resize(); Farm.resize(); Mini.resize(); Claw.resize(); Scratch.resize(); Tube.resize(); Rubik.resize(); });
   },
   close(){ $$('.expanded').forEach(b=>this.toggle('#'+b.id, false)); },
   get any(){ return !!$('.expanded'); }
@@ -1636,6 +1705,7 @@ function runningGame(){
   if(typeof Claw!=='undefined' && Claw.busy) return 'claw';
   if(typeof Scratch!=='undefined' && Scratch.busy) return 'scratch';
   if(typeof Tube!=='undefined' && Tube.busy) return 'tube';
+  if(typeof Rubik!=='undefined' && Rubik.busy) return 'rubik';
   if(Lotto.rolling) return 'lotto';
   if(Dice.rolling) return 'dice';
   if(Group.busy) return 'group';
@@ -1666,6 +1736,7 @@ const STOP = {
   claw(){ Claw.abort(); },
   scratch(){ Scratch.abort(); },
   tube(){ Tube.abort(); },
+  rubik(){ Rubik.abort(); },
   group(){ Group.busy=false; $('#groupGo').disabled=false; Group.result=null; $('#groups').innerHTML=''; }
 };
 function stopGame(){
@@ -5040,31 +5111,44 @@ const TUBE_COLS=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#7
 function mixHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)), A=p(a), B=p(b); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join(''); }
 const Tube = {
   busy:false, W:0, H:0, d:1, raf:null, sticks:[], tray:[], shelf:[], ph:'idle', st:null, cur:null, round:null, runAdded:[], hov:null, fan:1, theta:0, sparks:[],
+  ox:0, oy:0, vx:0, vy:0, grab:null, rattle:0, hp:0, motion:null,   // chế độ 🙌 Tự lắc: ống bị kéo/lắc như lò xo
   init(){
     const sv=(id,key,def)=>{ const el=$(id); if(el.type==='checkbox') el.checked=store.get(key,def); else el.value=String(store.get(key,def)); el.addEventListener('change',()=>store.set(key, el.type==='checkbox'?el.checked:el.value)); return el; };
-    sv('#tubeMode','tubeMode','shake'); sv('#tubeCount','tubeCount','1'); sv('#tubeSpeak','tubeSpeak',true);
-    $('#tubeMode').addEventListener('change',()=>{ this.mode=$('#tubeMode').value; if(this.round && !this.busy && this.ph==='idle'){ this.round=null; this.sync(); } this.idleStatus(); this.label(); });
+    sv('#tubeMode','tubeMode','hand'); sv('#tubeCount','tubeCount','1'); sv('#tubeSpeak','tubeSpeak',true);
+    $('#tubeMode').addEventListener('change',()=>{ this.mode=$('#tubeMode').value; this.handReset(); if(this.round && !this.busy && this.ph==='idle'){ this.round=null; this.sync(); } this.idleStatus(); this.label(); });
     this.mode=$('#tubeMode').value;
     $('#tubeGo').onclick=()=>this.primary();
     $('#tubeMix').onclick=()=>this.mix();
     $('#tubeExpand').onclick=()=>Expand.toggle('#tubeBox');
     $('#tubeBox').addEventListener('click', e=>{ const b=e.target.closest('[data-x]'); if(!b) return; e.stopPropagation(); b.dataset.x==='start' ? this.primary() : Expand.toggle('#tubeBox', false); });
     const cv=$('#tubeCanvas');
-    cv.addEventListener('pointermove', e=>{ const k=this.stickAt(this.pt(e)); this.hov=k; cv.style.cursor = k || (this.mode==='shake' && !this.busy) ? 'pointer' : 'default'; });
+    cv.addEventListener('pointermove', e=>{ const p=this.pt(e);
+      if(this.grab && e.pointerId===this.grab.id){ this.grab.dx=p.x-this.grab.x0; this.grab.dy=p.y-this.grab.y0; }
+      const k=this.stickAt(p); this.hov=k;
+      cv.style.cursor = this.mode==='hand' ? (this.grab ? 'grabbing' : this.canHand() ? 'grab' : 'default') : k || (this.mode==='shake' && !this.busy) ? 'pointer' : 'default'; });
     cv.addEventListener('pointerleave', ()=>{ this.hov=null; });
-    cv.addEventListener('pointerdown', e=>{ if(e.button>0) return; const k=this.stickAt(this.pt(e)); if(k){ e.preventDefault(); this.pull(k); } else if(this.mode==='shake') this.primary(); });
+    cv.addEventListener('pointerdown', e=>{ if(e.button>0) return; const p=this.pt(e);
+      if(this.mode==='hand'){ if(!this.canHand()) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+        this.grab={id:e.pointerId, x0:p.x-this.ox, y0:p.y-this.oy, dx:this.ox, dy:this.oy}; cv.style.cursor='grabbing'; this.loop(); return; }
+      const k=this.stickAt(p); if(k){ e.preventDefault(); this.pull(k); } else if(this.mode==='shake') this.primary(); });
+    ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t, e=>{ if(this.grab && e.pointerId===this.grab.id){ this.grab=null; cv.style.cursor=this.canHand()?'grab':'default'; } }));
+    // 📱 lắc bằng điện thoại (cảm biến gia tốc) — chỉ hiện trên máy cảm ứng có cảm biến
+    const mb=$('#tubeMotion'); if(mb){ mb.hidden=!('DeviceMotionEvent' in window && matchMedia('(pointer:coarse)').matches);
+      mb.onclick=async()=>{ try{ if(typeof DeviceMotionEvent.requestPermission==='function' && await DeviceMotionEvent.requestPermission()!=='granted'){ toast('Chưa được cho phép dùng cảm biến chuyển động'); return; } }catch(_){ toast('Máy này không cho dùng cảm biến chuyển động'); return; }
+        if(!this.motionOn){ this.motionOn=true; addEventListener('devicemotion', ev=>this.onMotion(ev)); }
+        $('#tubeMode').value='hand'; $('#tubeMode').dispatchEvent(new Event('change')); toast('📱 Đã bật — cầm điện thoại lắc thật mạnh!'); }; }
     $('#tubeShelf').addEventListener('click', e=>{ const b=e.target.closest('button[data-i]'); if(b) this.absent(+b.dataset.i); });
     new ResizeObserver(()=>this.resize()).observe($('#tubeBox'));
   },
-  label(){ const b=$('#tubeGo'); b.textContent=this.busy ? '⏳ Đang rút…' : this.mode==='pick' ? '🎋 LẮC ỐNG RÚT GIÚP' : '🎋 LẮC ỐNG';
+  label(){ const b=$('#tubeGo'); b.textContent=this.busy ? '⏳ Đang rút…' : this.mode==='shake' ? '🎋 LẮC ỐNG' : '🎋 LẮC GIÚP (TỰ ĐỘNG)';
     b.disabled=this.busy; $('#tubeMix').disabled=this.busy; $('#tubeCount').disabled=this.busy || !!this.round; },
   status(msg, alert){ const el=$('#tubeStatus'); if(!el || el.textContent===msg) return; el.textContent=msg; el.classList.toggle('alert',!!alert); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); },
   idleStatus(){
     if(this.busy) return;
     if(!roster.length) return this.status('Chưa có danh sách lớp 📋');
     if(!this.sticks.length) return this.status('Cả lớp đã được gọi hết — bấm “Làm mới” 🔄');
-    const R=this.round; if(R && !R.auto) return this.status(`🙋 Mời bạn tiếp theo chọn que thứ ${R.wins.length+1}/${R.need}!`, true);
-    this.status(this.mode==='pick' ? '🙋 Mời một bạn lên bấm chọn một que!' : '🎋 Bấm “Lắc ống” — que nào nhảy ra sẽ gọi bạn đó!');
+    const R=this.round; if(R && !R.auto) return this.status(this.mode==='hand' ? `🙌 Lắc tiếp cho que thứ ${R.wins.length+1}/${R.need} nhảy ra!` : `🙋 Mời bạn tiếp theo chọn que thứ ${R.wins.length+1}/${R.need}!`, true);
+    this.status(this.mode==='pick' ? '🙋 Mời một bạn lên bấm chọn một que!' : this.mode==='hand' ? '🙌 Nắm ống tre kéo qua kéo lại (hoặc bấm ← →) để lắc!' : '🎋 Bấm “Lắc ống” — que nào nhảy ra sẽ gọi bạn đó!');
   },
   stale(){ return this.ver!==rosterVer; },
   wantCount(){ return Math.min(40, pool().length || (State.noRepeat ? 0 : present().length)); },
@@ -5103,13 +5187,38 @@ const Tube = {
   },
   /* que k trong toạ độ của ống (gốc = đáy ống): điểm ở miệng ống, đầu que, chân que */
   pose(k, now){
-    const g=this.g, sh=this.ph==='shake'||this.ph==='mix', env=sh ? this.env : 0, t=now/1000;
+    const g=this.g, sh=this.ph==='shake'||this.ph==='mix'||(this.mode==='hand'&&this.ph==='idle'&&this.rattle>0.01), env=this.ph==='idle' ? Math.min(1.3,this.rattle) : this.env, t=now/1000;
     const a=k.rx*0.2*this.fan+k.aj+(sh?0.05*Math.sin(t*23+k.ph*1.3)*env:0);
     const e=(this.cur && this.cur.k===k ? this.cur.e : 0) + k.lift + (sh?g.th*0.035*Math.sin(t*31+k.ph)*env:0);
     const P=(k.P+(this.fan-1)*0.08)*g.th, rx=k.rx*0.36*g.tw, ry=-g.th, sx=Math.sin(a), sy=-Math.cos(a);
     return {rx, ry, tx:rx+sx*(P+e), ty:ry+sy*(P+e), bx:rx-sx*(g.L-P-e), by:ry-sy*(g.L-P-e)};
   },
-  toScreen(x,y){ const g=this.g, c=Math.cos(this.theta), s=Math.sin(this.theta); return {x:g.tx+x*c-y*s, y:g.baseY+x*s+y*c}; },
+  toScreen(x,y){ const g=this.g, c=Math.cos(this.theta), s=Math.sin(this.theta); return {x:g.tx+this.ox+x*c-y*s, y:g.baseY+this.oy+x*s+y*c}; },
+  /* ---------- 🙌 tự lắc ống ---------- */
+  canHand(){ return this.mode==='hand' && !this.busy && this.ph==='idle' && this.sticks.length>0; },
+  handReset(){ this.grab=null; this.hp=0; this.rattle=0; if(this.cur && this.cur.hand) this.cur=null; },
+  /* phím ← → / PageUp PageDown (bút trình chiếu): mỗi lần bấm hích ống một cái */
+  keys(e){
+    if(this.mode!=='hand' || !this.canHand() || !this.g) return false;
+    const dir=['ArrowLeft','PageUp'].includes(e.key) ? -1 : ['ArrowRight','PageDown'].includes(e.key) ? 1 : 0; if(!dir) return false;
+    this.vx+=dir*this.g.tw*7; this.vy-=this.g.tw*1.5; this.loop(); return true;
+  },
+  onMotion(e){
+    if(State.tab!=='tube' || this.mode!=='hand') return;
+    let x, y; const a=e.acceleration;
+    if(a && a.x!=null){ x=a.x; y=a.y; } else { const q=e.accelerationIncludingGravity; if(!q || q.x==null) return;
+      this.gx=this.gx==null ? q.x : this.gx*0.9+q.x*0.1; this.gy=this.gy==null ? q.y : this.gy*0.9+q.y*0.1; x=q.x-this.gx; y=q.y-this.gy; }
+    this.motion={t:performance.now(), x:Math.max(-1,Math.min(1,x/14)), y:Math.max(-1,Math.min(1,y/14))}; this.loop();
+  },
+  /* lắc đủ mạnh, đủ lâu → que đang nhô bật ra (tên vẫn rút sau, lúc que bay ra giữa) */
+  popHand(){
+    if(!pool().length){ this.handReset(); ensurePool(); return; }
+    if(this.round && !this.avail().length){ this.round=null; this.sync(); }
+    if(!this.sticks.includes(this.cur.k)) this.cur.k=this.sticks[rint(this.sticks.length)];
+    if(!this.round) this.round={need:+$('#tubeCount').value||1, wins:[], auto:false};
+    this.grab=null; this.hp=0; this.begin(); this.cur.hand=false; this.cur.e0=this.cur.e; this.go('rise', 650);
+    Sound.tone(660,0.12,'triangle',0.09); Sound.tone(990,0.15,'triangle',0.07,0.08); this.status('😮 Một que nhảy ra rồi!', true);
+  },
   pt(e){ const r=$('#tubeCanvas').getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; },
   /* que dưới con trỏ (chỉ ở chế độ Tự rút, khi ống đang đứng yên) */
   stickAt(p){
@@ -5128,6 +5237,7 @@ const Tube = {
   primary(){
     this.flush();
     if(this.busy || this.ph!=='idle') return;
+    this.handReset();
     if(!ensurePool()) return;
     if(!this.round && (this.stale() || this.cls!==Classes.curId)) this.setup();
     if(this.round && !this.avail().length){ this.round=null; this.sync(); }
@@ -5189,7 +5299,7 @@ const Tube = {
     for(const it of this.runAdded){ let i=this.shelf.indexOf(it); if(i>=0) this.shelf.splice(i,1); i=this.tray.indexOf(it); if(i>=0) this.tray.splice(i,1); }
     this.runAdded=[];
     if(this.cur && this.cur.k && !this.sticks.includes(this.cur.k)) this.sticks.push(this.cur.k);
-    this.busy=false; this.cur=null; this.round=null; this.ph='idle'; this.st=null; this.theta=0; this.sticks.forEach(k=>k.lift=0);
+    this.busy=false; this.cur=null; this.round=null; this.ph='idle'; this.st=null; this.theta=0; this.sticks.forEach(k=>k.lift=0); this.handReset();
     this.idleStatus(); this.label(); this.renderShelf();
   },
   /* ---------- vòng lặp ---------- */
@@ -5207,6 +5317,7 @@ const Tube = {
       const A=this.ph==='mix'?0.12:0.17, th=A*Math.sin(Math.PI*2*2.4*ts)*this.env, sg=Math.sign(th-this.theta); this.theta=th;
       if(sg && this.lastSign && sg!==this.lastSign && this.env>0.2) this.clack(); if(sg) this.lastSign=sg;
     } else this.theta=0;
+    this.handStep(now, dt, sm);
     switch(this.ph){
       case 'mix':
         if(u>=1){ this.sticks.forEach(k=>{ k.rx=rand01()*2-1; k.aj=(rand01()*2-1)*0.06; k.P=0.28+rand01()*0.18; }); this.sticks=shuffle(this.sticks); this.ph='idle'; this.st=null; this.idleStatus(); }
@@ -5238,6 +5349,31 @@ const Tube = {
         break;
     }
     this.sparks.forEach(p=>{ p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=160*dt; p.life-=dt*1.4; }); this.sparks=this.sparks.filter(p=>p.life>0);
+  },
+  /* lò xo kéo ống về chỗ cũ; tay kéo / điện thoại lắc / phím hích làm ống rung → "độ lắc" rattle → que nhô dần (hp) */
+  handStep(now, dt, sm){
+    const g=this.g, hand=this.mode==='hand', pvx=this.vx, pvy=this.vy;
+    let tx=0, ty=0, k=170, c=9;
+    if(this.grab){ tx=Math.max(-g.tw*0.7,Math.min(g.tw*0.7,this.grab.dx)); ty=Math.max(-g.th*0.18,Math.min(g.th*0.1,this.grab.dy)); k=700; c=40; }
+    else if(this.motion && now-this.motion.t<250){ tx=-this.motion.x*g.tw*0.6; ty=this.motion.y*g.th*0.1; k=500; c=30; }
+    for(let i=0;i<4;i++){ const h=dt/4; this.vx+=(k*(tx-this.ox)-c*this.vx)*h; this.vy+=(k*(ty-this.oy)-c*this.vy)*h; this.ox+=this.vx*h; this.oy+=this.vy*h; }
+    if(Math.abs(this.ox)<0.05 && Math.abs(this.vx)<0.5){ this.ox=0; this.vx=0; } if(Math.abs(this.oy)<0.05 && Math.abs(this.vy)<0.5){ this.oy=0; this.vy=0; }
+    if(this.ph==='shake' || this.ph==='mix') return;
+    this.theta=Math.max(-0.5,Math.min(0.5,this.ox/g.tw*0.3+this.vx/g.tw*0.025));
+    const acc=dt>0 ? Math.hypot(this.vx-pvx,this.vy-pvy)/dt : 0, raw=Math.min(1.5, acc/(g.tw*90));
+    this.rattle+=(raw-this.rattle)*Math.min(1,dt*6);
+    if(!hand || this.ph!=='idle' || this.busy || !this.sticks.length) return;
+    if(this.rattle>0.12){ if(!this.cur) this.cur={k:this.sticks[rint(this.sticks.length)], e:0, hand:true};   // que nhô lên chỉ để diễn
+      this.hp+=Math.sqrt(Math.min(1,this.rattle))*dt/(Dur.get('tube')*0.8); }
+    else this.hp=Math.max(0,this.hp-dt*0.06);
+    if(this.cur && this.cur.hand){ this.cur.e=g.th*0.42*sm(this.hp); if(this.hp<=0 && this.rattle<0.03) this.cur=null; }
+    // tiếng lách cách: đổi chiều mạnh + rung lắc liên tục
+    const sg=Math.abs(this.vx)>g.tw*1.2 ? Math.sign(this.vx) : 0;
+    if(sg && this.hlSign && sg!==this.hlSign) this.clack(); if(sg) this.hlSign=sg;
+    if(Math.random()<this.rattle*dt*30) Sound.tone(800+rint(900),0.02,'square',0.03*Math.min(1,this.rattle));
+    if(this.hp>=1) return this.popHand();
+    if(this.rattle>0.12 || this.hp>0.05) this.status(this.hp>0.55 ? '😮 Có que đang nhô lên… lắc tiếp!' : '🙌 Lắc mạnh nữa lên!', this.hp>0.55);
+    else if(this.hp<=0) this.idleStatus();
   },
   /* ---------- vẽ ---------- */
   stick(c, x0,y0, x1,y1, w, col, glow){
@@ -5274,8 +5410,9 @@ const Tube = {
     for(let k=1;k<4;k++){ const y=g.tableY+(H-g.tableY)*k/4; c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
     this.drawTray(c, now);
     // bóng đổ + ống tre
-    c.fillStyle='rgba(60,30,10,.28)'; c.beginPath(); c.ellipse(g.tx+g.tw*0.08,g.baseY+g.ry*0.4,g.tw*0.62,g.ry*1.1,0,0,Math.PI*2); c.fill();
-    c.save(); c.translate(g.tx,g.baseY); c.rotate(this.theta); this.drawTube(c, now); c.restore();
+    c.fillStyle='rgba(60,30,10,.28)'; c.beginPath(); c.ellipse(g.tx+this.ox+g.tw*0.08,g.baseY+g.ry*0.4,g.tw*0.62*(1-Math.min(0.3,-this.oy/g.th)),g.ry*1.1,0,0,Math.PI*2); c.fill();
+    c.save(); c.translate(g.tx+this.ox,g.baseY+this.oy); c.rotate(this.theta); this.drawTube(c, now); c.restore();
+    if(this.mode==='hand' && this.ph==='idle' && !this.busy && this.sticks.length) this.drawHandUI(c, now);
     // số que còn trong ống
     const pf=Math.max(13,Math.min(20,H*0.032)); c.font=`800 ${pf}px "Baloo 2",system-ui,sans-serif`; c.textAlign='center'; c.textBaseline='middle';
     const t=`${this.sticks.length} que`, tw=c.measureText(t).width+pf; c.fillStyle='rgba(255,250,235,.92)'; c.beginPath(); c.roundRect(g.tx-tw/2,g.baseY+g.ry+pf*0.5,tw,pf*1.5,pf*0.75); c.fill();
@@ -5294,6 +5431,19 @@ const Tube = {
     }
     for(const p of this.sparks){ c.globalAlpha=Math.max(0,p.life); c.fillStyle='#ffe066';
       const px=p.cx!==undefined ? p.cx+Math.cos(p.a)*p.lx+p.x : p.x, py=p.cy!==undefined ? p.cy+Math.sin(p.a)*p.lx+p.y : p.y; Scratch.star(c,px,py,3+p.life*4); } c.globalAlpha=1;
+  },
+  /* thanh "độ lắc" bên trái ống + mũi tên gợi ý khi chưa ai lắc */
+  drawHandUI(c, now){
+    const g=this.g, F='"Baloo 2",system-ui,sans-serif', cx=g.tx+this.ox;
+    if(!this.grab && this.hp<0.02 && this.rattle<0.05){ const pulse=0.5+0.5*Math.sin(now/260), dx=Math.sin(now/260)*g.tw*0.08, fs=Math.max(22,g.tw*0.3), y=g.baseY-g.th*0.5;
+      c.save(); c.font=`900 ${fs}px ${F}`; c.textAlign='center'; c.textBaseline='middle'; c.globalAlpha=0.55+0.4*pulse; c.fillStyle='#d62828'; c.lineJoin='round'; c.lineWidth=fs*0.18; c.strokeStyle='#fff4dc';
+      for(const [t,x] of [['◀',cx-g.tw*0.85-dx],['▶',cx+g.tw*0.85+dx]]){ c.strokeText(t,x,y); c.fillText(t,x,y); }
+      c.restore(); }
+    if(this.hp>0.01 || this.rattle>0.12){ const bw=Math.max(10,g.tw*0.09), bh=g.th*0.75, bx=g.tx-g.tw*0.5-bw*2.6, by=g.baseY-g.th*0.85;
+      c.save(); c.fillStyle='rgba(255,250,235,.85)'; c.strokeStyle='#7a3b0c'; c.lineWidth=2; c.beginPath(); c.roundRect(bx,by,bw,bh,bw/2); c.fill(); c.stroke();
+      const f=Math.min(1,this.hp), gr=c.createLinearGradient(0,by+bh,0,by); gr.addColorStop(0,'#69db7c'); gr.addColorStop(0.6,'#ffd43b'); gr.addColorStop(1,'#ff6b6b');
+      c.save(); c.beginPath(); c.roundRect(bx,by,bw,bh,bw/2); c.clip(); c.fillStyle=gr; c.fillRect(bx,by+bh*(1-f),bw,bh*f); c.restore();
+      c.font=`${bw*1.6}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`; c.textAlign='center'; c.textBaseline='bottom'; c.fillText('🎋',bx+bw/2,by-2); c.restore(); }
   },
   lantern(c,x,R,a,now){
     c.save(); c.translate(x,0); c.rotate(a); const top=R*1.1;
@@ -5343,7 +5493,365 @@ const Tube = {
     c.fillText(this.tray.length>5 ? `🥢 Que đã rút (+${this.tray.length-5})` : '🥢 Que đã rút', g.trayX, y+h*0.55);
   }
 };
-TABS.tube = { onShow:()=>Tube.onShow(), primary:()=>Tube.primary() };
+TABS.tube = { onShow:()=>Tube.onShow(), primary:()=>Tube.primary(), keys:e=>Tube.keys(e) };
+
+/* ================= RUBIK GỌI TÊN 3D =================
+   Khối Rubik thật (three.js): từng khối nhỏ có vị trí + hướng riêng, xoay lớp nào là hoán vị đúng lớp đó.
+   Hai cách gọi: 'name' 🧩 Ghép tên — xáo khối, khối tự giải (đi ngược đúng các nước đã xáo) và mảnh chữ trên các ô ghép lại thành tên;
+                 'cell' 🎯 Trúng ô — mỗi ô là số/tên một bạn, đèn dò nhảy qua các ô rồi dừng, ô trúng bay ra.
+   CÔNG BẰNG: người được gọi luôn rút bằng rint/shuffle từ pool() SAU khi xáo xong (name: lúc loé sáng; cell: lúc bật đèn dò),
+   nên học sinh xoay kiểu gì cũng không ảnh hưởng. Hoạt cảnh là máy trạng thái trong update(), không dùng setTimeout. */
+const RUBIK_COL=['#ffffff','#e5383b','#ffd60a','#ff8c1a','#2667ff','#1f9d45'];          // trước, phải, sau, trái, trên, dưới
+const RUBIK_FACE=[ {n:[0,0,1],u:[0,1,0]}, {n:[1,0,0],u:[0,1,0]}, {n:[0,0,-1],u:[0,1,0]}, {n:[-1,0,0],u:[0,1,0]}, {n:[0,1,0],u:[0,0,-1]}, {n:[0,-1,0],u:[0,0,1]} ];
+const RUBIK_NEED=6;                                  // số nước học sinh phải xáo ở chế độ tự tay xoay (máy xáo thêm vài nước cuối)
+const RUBIK_FONT='"Baloo 2",system-ui,sans-serif';
+const rubikInk=f=>[1,4,5].includes(f) ? '#ffffff' : '#1d2340';
+const Rubik = {
+  busy:false, ok:false, W:0, H:0, raf:null, N:0, cubies:[], hist:[], q:[], tw:null, ph:'idle', st:null, round:null, shelf:[], runAdded:[], drag:null, card:null, map:new Map(), t:0, idleT:0,
+  init(){
+    const sv=(id,key,def)=>{ const el=$(id); if(el.type==='checkbox') el.checked=store.get(key,def); else el.value=String(store.get(key,def)); el.addEventListener('change',()=>store.set(key, el.type==='checkbox'?el.checked:el.value)); return el; };
+    const pl=sv('#rubikPlay','rubikPlay','name'), hd=sv('#rubikHand','rubikHand','hand'); sv('#rubikCount','rubikCount','1'); sv('#rubikSpeak','rubikSpeak',true);
+    this.play=pl.value; this.hand=hd.value==='hand';
+    pl.addEventListener('change',()=>{ this.play=pl.value; if(this.ok && !this.busy) this.setup(); });
+    hd.addEventListener('change',()=>{ this.hand=hd.value==='hand'; if(this.ok && !this.busy){ this.flush(); this.idleStatus(); this.label(); } });
+    $('#rubikGo').onclick=()=>this.primary();
+    $('#rubikReset').onclick=()=>{ if(!this.busy && this.gl()){ this.flush(); this.setup(); Sound.pop(); } };
+    $('#rubikExpand').onclick=()=>Expand.toggle('#rubikBox');
+    $('#rubikBox').addEventListener('click', e=>{ const b=e.target.closest('[data-x]'); if(!b) return; e.stopPropagation(); b.dataset.x==='start' ? this.primary() : Expand.toggle('#rubikBox', false); });
+    $('#rubikShelf').addEventListener('click', e=>{ const b=e.target.closest('button[data-i]'); if(b) this.absent(+b.dataset.i); });
+    const cv=$('#rubikCanvas');
+    cv.addEventListener('pointerdown', e=>this.down(e)); cv.addEventListener('pointermove', e=>this.move(e));
+    ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t, e=>this.up(e)));
+    new ResizeObserver(()=>this.resize()).observe($('#rubikBox'));
+    if(document.fonts) document.fonts.ready.then(()=>{ if(this.ok) this.paint(); });
+  },
+
+  /* ---------- dựng cảnh (chỉ khi mở tab lần đầu) ---------- */
+  gl(){
+    if(this.tried) return this.ok; this.tried=true;
+    try{ this.initGL(); this.ok=true; }
+    catch(err){ this.ok=false; this.status('😢 Máy/trình duyệt này chưa chạy được 3D (WebGL). Hãy thử Chrome hoặc Edge mới nhất.', true); }
+    return this.ok;
+  },
+  initGL(){
+    if(typeof THREE==='undefined') throw new Error('no THREE');
+    const T=THREE, r=this.renderer=new T.WebGLRenderer({canvas:$('#rubikCanvas'), antialias:true, alpha:true});
+    this.setQuality(Farm.software.call(this) ? 1 : 0);
+    const sc=this.scene=new T.Scene(); this.cam=new T.PerspectiveCamera(30,1,0.1,100);
+    sc.add(new T.HemisphereLight('#ffffff','#d3d9f5',0.8));
+    const key=new T.DirectionalLight('#ffffff',0.3); key.position.set(-3,4,9); sc.add(key);
+    const side=new T.DirectionalLight('#ffffff',0.22); side.position.set(8,2,2); sc.add(side);
+    this.cube=new T.Group(); sc.add(this.cube);
+    this.vq=new T.Quaternion(); this.vt=new T.Quaternion(); this.home();  this.vq.copy(this.vt);
+    // mặt: mỗi mặt một canvas; ô dán lấy đúng phần hình của "chỗ ở" ban đầu của nó
+    this.face=RUBIK_FACE.map((f,i)=>{
+      const cv=document.createElement('canvas'); cv.width=cv.height=768; const tx=new T.CanvasTexture(cv); tx.anisotropy=Math.min(8, r.capabilities.getMaxAnisotropy());
+      const n=new T.Vector3(...f.n), u=new T.Vector3(...f.u), rt=u.clone().cross(n), B=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(rt,u,n));
+      return {i, cv, tx, n, u, r:rt, B, mat:new T.MeshPhongMaterial({map:tx, specular:'#333333', shininess:50, emissive:'#ffffff', emissiveIntensity:0})};
+    });
+    this.bodyMat=new T.MeshPhongMaterial({color:'#20222e', specular:'#555566', shininess:40});
+    this.bodyGeo=this.roundBox(0.985,0.1);
+    this.ray=new T.Raycaster();
+    // bóng dưới chân khối
+    const s=document.createElement('canvas'); s.width=s.height=128; const c=s.getContext('2d'), g=c.createRadialGradient(64,64,4,64,64,64);
+    g.addColorStop(0,'rgba(20,20,60,.5)'); g.addColorStop(1,'rgba(20,20,60,0)'); c.fillStyle=g; c.fillRect(0,0,128,128);
+    this.shadow=new T.Mesh(new T.PlaneGeometry(1,1), new T.MeshBasicMaterial({map:new T.CanvasTexture(s), transparent:true, depthWrite:false}));
+    this.shadow.rotation.x=-Math.PI/2; this.shadow.scale.set(6,6,1); this.shadow.position.y=-2.75; sc.add(this.shadow);
+    // vài khối nhỏ bay lơ lửng hai bên cho sân khấu đỡ trống
+    this.bits=[]; for(let i=0;i<12;i++){ const m=new T.Mesh(this.bodyGeo, new T.MeshPhongMaterial({color:RUBIK_COL[i%6], shininess:40, specular:'#333333'}));
+      const side=i%2?1:-1, z=-3-(i%5)*1.1; m.scale.setScalar(0.28+0.09*(i%4)); sc.add(m); this.bits.push({m, side, kx:0.6+0.36*((i*0.618)%1), y:-2+4.4*(Math.floor(i/2)+0.5*(i%2))/6, z, sp:0.25+0.07*(i%5), ph:i*1.7}); }
+    // khung vàng của đèn dò
+    const R=this.rrect(1,0.16), hole=this.rrect(0.8,0.1); R.holes.push(hole);
+    this.ring=new T.Mesh(new T.ShapeGeometry(R), new T.MeshBasicMaterial({color:'#ffe600'})); this.ring.visible=false;
+    const cc=document.createElement('canvas'); cc.width=cc.height=768; this.cardTx=new T.CanvasTexture(cc); this.cardTx.anisotropy=8;
+  },
+  rrect(w,r){ const s=new THREE.Shape(), a=w/2; s.moveTo(-a+r,-a); s.lineTo(a-r,-a); s.quadraticCurveTo(a,-a,a,-a+r); s.lineTo(a,a-r); s.quadraticCurveTo(a,a,a-r,a); s.lineTo(-a+r,a); s.quadraticCurveTo(-a,a,-a,a-r); s.lineTo(-a,-a+r); s.quadraticCurveTo(-a,-a,-a+r,-a); return s; },
+  roundBox(w,r){
+    const g=new THREE.BoxGeometry(1,1,1,6,6,6), P=g.attributes.position, N=g.attributes.normal, h=w/2, k=h-r, v=new THREE.Vector3(), c=new THREE.Vector3();
+    const snap=x=>{ const a=Math.abs(x)*2; return Math.sign(x)*(a>0.99 ? h : a>0.6 ? h-r*0.3 : a>0.3 ? k : 0); };     // dồn các điểm về mép để bo cạnh
+    for(let i=0;i<P.count;i++){ v.set(snap(P.getX(i)),snap(P.getY(i)),snap(P.getZ(i))); c.set(Math.max(-k,Math.min(k,v.x)),Math.max(-k,Math.min(k,v.y)),Math.max(-k,Math.min(k,v.z)));
+      v.sub(c).normalize(); N.setXYZ(i,v.x,v.y,v.z); P.setXYZ(i,c.x+v.x*r,c.y+v.y*r,c.z+v.z*r); }
+    return g;
+  },
+  /* 0 đầy đủ · 1 không tăng độ nét cho màn hình HiDPI · 2 giảm độ phân giải */
+  setQuality(q){ this.qual=q; this.renderer.setPixelRatio(q>=2 ? 0.7 : q>=1 ? 1 : Math.min(devicePixelRatio||1,2)); this.W=0; if(this.scene) this.resize(); },
+  perf(raw){ if(raw>0.5 || this.qual>=2) return; const a=this.pa=this.pa||[]; a.push(raw); if(a.length<40) return;
+    const med=a.sort((x,y)=>x-y)[20]; this.pa=[]; if(med>0.036) this.setQuality(this.qual+1); },
+  resize(){
+    if(!this.ok && !this.scene) return; const b=$('#rubikBox'), w=b.clientWidth, h=b.clientHeight; if(!w||!h) return;
+    this.W=w; this.H=h; this.renderer.setSize(w,h,false); const c=this.cam; c.aspect=w/h;
+    const t=Math.tan(15*Math.PI/180); this.dist=3.25/Math.sin(Math.atan(t*Math.min(1,c.aspect*1.02))); c.position.set(0,0.2,this.dist); c.lookAt(0,0.16,0); c.updateProjectionMatrix();
+    this.draw();
+  },
+
+  /* ---------- khối Rubik ---------- */
+  sizeFor(n){ return this.play==='name' || n<=54 ? 3 : n<=96 ? 4 : 5; },
+  build(N){
+    const T=THREE; if(this.N===N) return; this.N=N;
+    this.cube.remove(this.ring); this.cubies.forEach(c=>c.stk.forEach(s=>s.m.geometry.dispose())); this.cube.clear(); this.cubies=[];
+    const o=(N-1)/2, sh=this.rrect(0.87,0.13), base=new T.ShapeGeometry(sh,6);
+    const core=new T.Mesh(new T.SphereGeometry(N/2-0.62,20,14), this.bodyMat); this.cube.add(core);
+    for(let x=0;x<N;x++) for(let y=0;y<N;y++) for(let z=0;z<N;z++){
+      if(Math.min(x,y,z)>0 && Math.max(x,y,z)<N-1) continue;
+      const g=new T.Group(); g.add(new T.Mesh(this.bodyGeo,this.bodyMat)); this.cube.add(g);
+      const home=new T.Vector3(x-o,y-o,z-o), c={g, home, p:home.clone(), q:new T.Quaternion(), stk:[], out:0}; this.cubies.push(c);
+      this.face.forEach(f=>{ if(Math.abs(home.dot(f.n)-o)>0.01) return;
+        const i=Math.round(home.dot(f.r)+o), j=Math.round(home.dot(f.u)+o), geo=base.clone(), P=geo.attributes.position, U=geo.attributes.uv;
+        for(let k=0;k<P.count;k++) U.setXY(k,(i+0.5+P.getX(k)/0.89)/N,(j+0.5+P.getY(k)/0.89)/N);   // ô chứa trọn phần hình của nó → khe giữa các ô không cắt mất nét chữ
+        const m=new T.Mesh(geo,f.mat); m.quaternion.copy(f.B); m.position.copy(f.n).multiplyScalar(0.506); g.add(m);
+        c.stk.push({m, f:f.i, id:f.i*N*N+(N-1-j)*N+i, c}); });
+    }
+    this.stk=this.cubies.flatMap(c=>c.stk); this.cube.scale.setScalar(3/N);
+  },
+  solved(){ this.q=[]; this.tw=null; this.hist=[]; this.cubies.forEach(c=>{ c.p.copy(c.home); c.q.identity(); c.out=0; c.g.visible=true; }); this.place(); },
+  place(){ const n=this._n=this._n||new THREE.Vector3(); this.cubies.forEach(c=>{ c.g.position.copy(c.p); if(c.out) c.g.position.add(n.copy(c.on).multiplyScalar(c.out)); c.g.quaternion.copy(c.q); }); this.applyTw(); },
+  axis(a){ return new THREE.Vector3(a===0?1:0,a===1?1:0,a===2?1:0); },
+  layer(a,l){ return this.cubies.filter(c=>Math.abs(c.p.getComponent(a)-l)<0.01); },
+  /* tw = lớp đang xoay {a trục, l lớp, k số góc 90°, cur góc hiện tại, list} */
+  startTw(m){ this.tw={a:m.a, l:m.l, k:m.k, cur:0, from:0, to:m.k*Math.PI/2, T:m.T||220, t0:this.t, ax:this.axis(m.a), list:this.layer(m.a,m.l), rec:m.rec, hint:m.hint, end:m.end}; },
+  applyTw(){ const w=this.tw; if(!w) return; const r=this._r=this._r||new THREE.Quaternion(); r.setFromAxisAngle(w.ax,w.cur); w.list.forEach(c=>{ c.g.position.copy(c.p).applyQuaternion(r); c.g.quaternion.copy(r).multiply(c.q); }); },
+  endTw(){                                          // chốt lớp vừa xoay vào lưới (làm tròn để không trôi số)
+    const w=this.tw, k=((w.k%4)+4)%4; this.tw=null;
+    if(k && !w.hint){ const r=new THREE.Quaternion().setFromAxisAngle(w.ax,k*Math.PI/2), o=(this.N-1)/2, M=new THREE.Matrix4();
+      w.list.forEach(c=>{ c.p.applyQuaternion(r); ['x','y','z'].forEach(d=>c.p[d]=Math.round(c.p[d]+o)-o);
+        c.q.premultiply(r); M.makeRotationFromQuaternion(c.q); M.elements=M.elements.map(Math.round); c.q.setFromRotationMatrix(M); });
+      if(w.rec) this.record(w.a,w.l,k); }
+    this.place(); w.end && w.end(k);
+  },
+  /* nhật ký nước đi, tự gộp nước trùng (xoay qua rồi xoay lại = chưa xáo) → đi ngược nhật ký là giải xong */
+  record(a,l,k){ const h=this.hist; for(let i=h.length-1;i>=0 && h[i].a===a;i--) if(h[i].l===l){ h[i].k=(h[i].k+k)%4; if(!h[i].k) h.splice(i,1); return; } h.push({a,l,k}); },
+  randMoves(n){ const N=this.N, o=(N-1)/2, out=[]; let pa=-1, pb=-1;
+    while(out.length<n){ const a=rint(3); if(a===pa || (a===pb && rint(2))) continue; pb=pa; pa=a; out.push({a, l:rint(N)-o, k:[1,-1,1,-1,2][rint(5)], rec:true}); } return out; },
+  clack(i){ Sound.tone(210+rint(60),0.05,'square',0.045); Sound.tone(1500+rint(500),0.02,'square',0.02,0.03); if(i!=null) Sound.tone(392*Math.pow(2,[0,2,4,7,9,12,14,16,19,21,24,26,28,31,33][Math.min(14,i)]/12),0.16,'triangle',0.07); },
+
+  /* ---------- góc nhìn ---------- */
+  euler(x,y){ return new THREE.Quaternion().setFromEuler(new THREE.Euler(x,y,0)); },
+  home(){ this.vt.copy(this.euler(0.5,-0.62)); },
+  faceView(f, spin=0, tilt=1){ return this.euler(0.2*tilt,-0.3*tilt+spin).multiply(this.face[f].B.clone().invert()); },
+
+  /* ---------- vẽ mặt ---------- */
+  sign(){ return this.play+'|'+State.display+'|'+this.N+'|'+pool().map(s=>s.id).join(','); },
+  paint(){                                          // vẽ lại cả 6 mặt theo trạng thái hiện tại
+    const S=768, N=this.N;
+    this.face.forEach((f,i)=>{ const c=f.cv.getContext('2d'); c.fillStyle=RUBIK_COL[i]; c.fillRect(0,0,S,S);
+      if(this.play==='name'){ const s=this.names && this.names[i]; if(s) this.paintName(c,s,S,i); else if(!this.names && i===0){ c.fillStyle='#1d2340'; c.font=`800 ${S*0.95}px ${RUBIK_FONT}`; c.textAlign='center'; c.textBaseline='middle'; c.fillText('?',S/2,S*0.55); } }
+      f.tx.needsUpdate=true; });
+    if(this.play==='cell') this.paintCells(); this.sig=this.sign();
+  },
+  /* xếp mỗi bạn trong pool() vào một ô; bạn đã gọi/vắng thì ô để trống */
+  paintCells(){
+    const N=this.N, S=768, z=S/N, total=6*N*N, p=pool(), keep=new Map(), used=new Set();
+    p.forEach(s=>{ const id=this.map.get(s.id); if(id!=null && id<total && !used.has(id)){ keep.set(s.id,id); used.add(id); } });
+    const free=shuffle(Array.from({length:total},(_,i)=>i).filter(i=>!used.has(i)));
+    p.forEach(s=>{ if(!keep.has(s.id) && free.length) keep.set(s.id, free.pop()); });
+    this.map=keep; const by=new Map(p.filter(s=>keep.has(s.id)).map(s=>[keep.get(s.id),s]));
+    for(let id=0;id<total;id++){ const f=Math.floor(id/(N*N)), j=Math.floor(id%(N*N)/N), i=id%N, c=this.face[f].cv.getContext('2d'), s=by.get(id), cx=(i+0.5)*z, cy=(j+0.5)*z;
+      c.fillStyle=RUBIK_COL[f]; c.fillRect(i*z,j*z,z,z); c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=rubikInk(f);
+      if(!s){ c.globalAlpha=0.22; c.font=`800 ${z*0.42}px ${RUBIK_FONT}`; c.fillText('★',cx,cy+z*0.03); c.globalAlpha=1; continue; }
+      const num=!s.name||State.display==='num', both=!num&&State.display==='both', put=(t,y,mx,w)=>{ c.font=`800 100px ${RUBIK_FONT}`; const fs=Math.min(mx,w/(c.measureText(t).width/100)); c.font=`800 ${fs}px ${RUBIK_FONT}`; c.fillText(t,cx,y); };
+      if(num){ const t=String(s.no); put(t,cy+z*0.02,z*0.64,z*0.74); if(/^[01689]+$/.test(t)) c.fillRect(cx-z*0.2,cy+z*0.29,z*0.4,z*0.05); }   // gạch chân để 6/9, 16/91… không bị đọc ngược
+      else if(both){ put(String(s.no),cy-z*0.1,z*0.52,z*0.72); put(s.short,cy+z*0.27,z*0.24,z*0.76); } else put(s.short,cy+z*0.03,z*0.4,z*0.76); }
+    this.face.forEach(f=>f.tx.needsUpdate=true);
+  },
+  /* tên to kín một mặt: hàng trên là số, dưới là tên chia 1–3 dòng sao cho chữ to nhất */
+  paintName(c, s, S, f){
+    const num=!s.name||State.display==='num', both=!num&&State.display==='both', ink=rubikInk(f); c.save(); c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=ink; c.font=`800 100px ${RUBIK_FONT}`;
+    const mw=t=>c.measureText(t).width/100;
+    if(num){ const t=String(s.no); c.font=`800 ${Math.min(S*0.95,S*0.84/mw(t))}px ${RUBIK_FONT}`; c.fillText(t,S/2,S*0.55); c.restore(); return; }
+    let y0=0, h=S; if(both){ y0=S/3; h=S*2/3-S*0.02; }
+    const ws=s.name.split(/\s+/); let best=null;
+    const tryL=L=>{ const fs=Math.min(S*0.92/Math.max(...L.map(mw)), h/L.length*0.86); if(!best || fs>best.fs*1.04) best={L,fs}; };
+    tryL([ws.join(' ')]); for(let i=1;i<ws.length;i++){ tryL([ws.slice(0,i).join(' '),ws.slice(i).join(' ')]); if(!both || ws.length>4) for(let j=i+1;j<ws.length;j++) tryL([ws.slice(0,i).join(' '),ws.slice(i,j).join(' '),ws.slice(j).join(' ')]); }
+    const lh=h/best.L.length; c.font=`800 ${best.fs}px ${RUBIK_FONT}`; best.L.forEach((t,i)=>c.fillText(t,S/2,y0+h/2+(i-(best.L.length-1)/2)*lh+best.fs*0.05));
+    if(both){ const r=S*0.142; c.beginPath(); c.arc(S/2,S/6,r,0,7); c.fill(); const t=String(s.no); c.font=`800 100px ${RUBIK_FONT}`; c.font=`800 ${Math.min(r*1.45,r*1.6/mw(t))}px ${RUBIK_FONT}`; c.fillStyle=RUBIK_COL[f]; c.fillText(t,S/2,S/6+r*0.08); }
+    c.restore();
+  },
+
+  /* ---------- trạng thái ---------- */
+  status(msg, alert){ const el=$('#rubikStatus'); if(!el || el.textContent===msg) return; el.textContent=msg; el.classList.toggle('alert',!!alert); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); },
+  label(){ const b=$('#rubikGo'); b.textContent=this.busy ? '⏳ Đang xoay…' : this.hand ? '🧊 XOAY GIÚP (TỰ ĐỘNG)' : '🧊 XOAY RUBIK'; b.disabled=this.busy; ['#rubikPlay','#rubikHand','#rubikCount','#rubikReset'].forEach(q=>$(q).disabled=this.busy); this.bar(); },
+  bar(){ const el=$('#rubikBar'), on=this.hand && !this.busy && this.ok && pool().length>0, k=Math.min(RUBIK_NEED,this.hist.length); el.classList.toggle('show',on); if(on){ $('i',el).style.width=k/RUBIK_NEED*100+'%'; $('b',el).textContent=k ? `Đã xáo ${k}/${RUBIK_NEED}` : `Xoay ${RUBIK_NEED} lượt để xáo khối`; } },
+  idleStatus(){
+    if(this.busy) return;
+    if(!roster.length) return this.status('Chưa có danh sách lớp 📋');
+    if(!pool().length) return this.status('Cả lớp đã được gọi hết — bấm “Làm mới” 🔄');
+    this.status(this.hand ? '🙌 Vuốt trên khối để xoay từng lớp nào!' : this.play==='name' ? '🧩 Bấm “Xoay Rubik” — khối tự giải, tên ai sẽ hiện ra?' : '🎯 Bấm “Xoay Rubik” — đèn dò dừng ở ô của ai?');
+  },
+  stale(){ return this.ver!==rosterVer || this.cls!==Classes.curId; },
+  setup(){
+    if(this.busy || !this.ok) return;
+    if(this.cls!==Classes.curId){ this.cls=Classes.curId; this.shelf=[]; }
+    if(this.ver!==rosterVer){ this.ver=rosterVer; this.map=new Map(); this.names=null; }
+    if(this.play==='cell') this.names=null;
+    this.dropCard(); this.ph='idle'; this.st=null; this.round=null; this.drag=null; this.ring.visible=false; this.dim(false);
+    this.build(this.sizeFor(roster.length)); this.solved(); this.home(); this.paint(); this.idleT=0;
+    this.idleStatus(); this.renderShelf(); this.label();
+  },
+  onShow(){ if(!this.gl()) return; if(!this.busy && this.stale()) this.setup(); this.resize(); this.idleStatus(); this.label(); this.renderShelf(); this.loop(); },
+  dim(on){ $('#rubikBox').classList.toggle('dim',on); },
+  go(ph,T){ this.ph=ph; this.st={t0:this.t, T}; this.did=false; },
+  /* hoàn tất ngay phần hoạt cảnh thừa khi người dùng thao tác tiếp */
+  flush(){ if(!this.ok) return; this.drag=null; while(this.tw || this.q.length){ if(!this.tw) this.startTw(this.q.shift()); this.tw.k=Math.round(this.tw.to/(Math.PI/2)); this.endTw(); if(this.busy) break; } if(this.ph==='back' && !this.busy){ this.dropCard(); this.ph='idle'; this.st=null; this.paint(); } },
+
+  /* ---------- 🙌 tự tay xoay ---------- */
+  canHand(){ return this.ok && !this.busy && this.ph==='idle' && !Modal.open && pool().length>0; },
+  pt(e){ const r=$('#rubikCanvas').getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; },
+  down(e){
+    if(e.button>0 || !this.ok || this.busy) return; if(this.ph==='back') this.flush(); if(this.drag || !this.canHand()) return;
+    e.preventDefault(); const cv=$('#rubikCanvas'); try{ cv.setPointerCapture(e.pointerId); }catch(_){}
+    if(this.tw || this.q.length) this.flush();
+    const p=this.pt(e), d=this.drag={id:e.pointerId, x0:p.x, y0:p.y, x:p.x, y:p.y, kind:'orbit', v:0, tm:performance.now()}; this.idleT=0; this.loop();
+    if(!this.hand) return;                           // chế độ máy xoay: kéo chỉ để lật khối
+    this.scene.updateMatrixWorld(); this.ray.setFromCamera(new THREE.Vector2(p.x/this.W*2-1,1-p.y/this.H*2), this.cam);
+    const hit=this.ray.intersectObjects(this.cubies.map(c=>c.g), true)[0]; if(!hit) return;
+    const cu=this.cubies.find(c=>c.g===hit.object.parent), pl=this.cube.worldToLocal(hit.point.clone()), o=this.N/2;
+    // mặt bị chạm = trục có toạ độ lớn nhất (theo khối)
+    const ab=[0,1,2].map(i=>Math.abs(pl.getComponent(i))), a=ab.indexOf(Math.max(...ab)), n=this.axis(a).multiplyScalar(Math.sign(pl.getComponent(a)));
+    Object.assign(d,{kind:'wait', cu, pl, n, a, h:o});
+  },
+  scr(v){ const w=this.cube.localToWorld(v.clone()).project(this.cam); return {x:(w.x+1)/2*this.W, y:(1-w.y)/2*this.H}; },
+  move(e){
+    const d=this.drag; if(!d){ if(e.pointerType==='mouse') $('#rubikCanvas').style.cursor=this.canHand()?'grab':'default'; return; } if(e.pointerId!==d.id) return;
+    const p=this.pt(e), dx=p.x-d.x, dy=p.y-d.y; $('#rubikCanvas').style.cursor='grabbing';
+    if(d.kind==='orbit'){ const k=2.6/Math.min(this.W,this.H); this.vt.premultiply(this.euler(dy*k,0)).premultiply(this.euler(0,dx*k)).normalize(); this.vq.copy(this.vt); d.x=p.x; d.y=p.y; return; }
+    if(d.kind==='wait'){
+      const mx=p.x-d.x0, my=p.y-d.y0; if(Math.hypot(mx,my)<8) return;
+      const s0=this.scr(d.pl); let best=null;        // hướng vuốt khớp với cạnh nào của mặt hơn thì xoay theo hướng đó
+      for(let i=0;i<3;i++) if(i!==d.a){ const t=this.axis(i), s1=this.scr(d.pl.clone().add(t)), vx=s1.x-s0.x, vy=s1.y-s0.y, L=Math.hypot(vx,vy)||1, dot=(mx*vx+my*vy)/L; if(!best || Math.abs(dot)>Math.abs(best.dot)) best={t,vx:vx/L,vy:vy/L,L,dot}; }
+      const ax=d.n.clone().cross(best.t), a=[0,1,2].find(i=>Math.abs(ax.getComponent(i))>0.5), sg=ax.getComponent(a);
+      this.startTw({a, l:d.cu.p.getComponent(a), k:0, rec:true}); this.tw.live=true;
+      Object.assign(d,{kind:'turn', vx:best.vx, vy:best.vy, gain:sg/(best.L*d.h)});
+    }
+    if(d.kind==='turn' && this.tw){ const ang=((p.x-d.x0)*d.vx+(p.y-d.y0)*d.vy)*d.gain, now=performance.now(), dt=Math.max(1,now-d.tm); d.v=d.v*0.6+(ang-this.tw.cur)/dt*0.4; d.tm=now; this.tw.cur=ang; this.place(); }
+  },
+  up(e){
+    const d=this.drag; if(!d || e.pointerId!==d.id) return; this.drag=null; $('#rubikCanvas').style.cursor='grab';
+    if(d.kind!=='turn' || !this.tw) return;
+    const w=this.tw, H=Math.PI/2; let k=Math.round(w.cur/H); if(!k && (Math.abs(w.cur)>0.42 || Math.abs(d.v)*180>0.42) && e.type==='pointerup') k=Math.sign(w.cur);
+    Object.assign(w,{live:false, k, from:w.cur, to:k*H, t0:this.t, T:150, end:q=>this.turned(q)});
+  },
+  turned(q){ if(!q || this.busy) return; this.clack(this.hist.length); this.bar(); if(this.hist.length>=RUBIK_NEED && this.hand && this.canHand()) this.start({hand:true}); },
+  /* bút trình chiếu / phím ← →: mỗi lần bấm xoay một lớp ngẫu nhiên */
+  keys(e){
+    if(!this.hand || !this.canHand() || !['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)) return false;
+    if(this.tw || this.q.length) this.flush(); if(this.busy) return true;
+    const m=this.randMoves(1)[0], L=this.hist[this.hist.length-1]; if(L && L.a===m.a) m.a=(m.a+1+rint(2))%3;
+    this.idleT=0; this.q.push({...m, k:(e.key==='ArrowLeft'||e.key==='PageUp')?-1:1, T:190, end:q=>this.turned(q)}); this.loop(); return true;
+  },
+
+  /* ---------- một lượt gọi ---------- */
+  primary(){ if(!this.gl()){ toast('Máy này chưa chạy được 3D 😢'); return; } this.flush(); if(this.busy) return; this.start({}); },
+  start(o){
+    if(this.busy) return; const p=ensurePool(); if(!p) return;
+    if(this.stale()) this.setup(); if(this.play==='cell' && this.sig!==this.sign()) this.paint();
+    this.round={need:Math.min(o.k || +$('#rubikCount').value || 1, 6, p.length), wins:[], quick:!!o.quick}; this.runAdded=[];
+    this.busy=true; this.ph='mix'; this.st=null; this.drag=null; this.label(); this.renderShelf(); this.dim(true);
+    const T=o.quick ? 800 : Math.max(900,Math.min(3000,Dur.ms('rubik')*0.35)), n=o.quick ? 6 : Math.max(4, 11-this.hist.length); this.mix(n, o.hand ? Math.min(T,1000) : T*Math.min(1,(n+2)/11));
+    this.status(o.hand ? '🌪️ Rối tung rồi! Để khối xáo thêm vài nước…' : '🌪️ Xáo tung khối Rubik…'); this.loop();
+  },
+  mix(n,T){ this.randMoves(n).forEach(m=>this.q.push({...m, T:T/n, end:()=>this.clack()})); this.spinV=1; },
+  choose(p,k){ return shuffle(p).slice(0,k); },
+  avail(){ const R=this.round, w=new Set(R.wins.map(s=>s.key)); return pool().filter(s=>!w.has(s.key)); },
+  /* 🧩 xáo xong: loé sáng, rút tên và đổi các ô thành mảnh chữ */
+  reveal(){ const w=this.choose(pool(),this.round.need); this.round.picks=w; this.names=w; this.paint(); },
+  solve(){
+    const mv=this.hist.slice().reverse(), n=mv.length, w=mv.map((_,i)=>[1.3,1.6,2.1][i-(n-3)]||1), sum=w.reduce((a,b)=>a+b,0)||1, T=this.round.quick ? 2000 : Dur.ms('rubik'); this.hist=[];
+    mv.forEach((m,i)=>this.q.push({a:m.a, l:m.l, k:m.k===3?1:m.k===1?-1:2, T:T*w[i]/sum, end:()=>{ this.clack(Math.round((i+1)/n*14)); const left=n-1-i; if(left<=3 && left>0) this.status(left===1 ? '😱 Nước cuối cùng…!' : `👀 Còn ${left} nước nữa…`, true); }}));
+    this.go('solve',T); this.status('🧩 Khối đang tự giải… đoán xem tên ai?');
+  },
+  /* 🎯 đèn dò: chọn bạn trước, rồi dựng đường nhảy của đèn kết thúc ở đúng ô đó */
+  hunt(){
+    const a=this.avail(), s=a[rint(a.length)], R=this.round; this.target=s;
+    if(!this.map.has(s.id)){ const [k0,id0]=[...this.map][0]; this.map.delete(k0); this.map.set(s.id,id0); this.paint(); }     // lớp > 150 bạn: nhường một ô cho bạn được rút
+    const nf=x=>{ const v=this.face[x.f].n.clone().applyQuaternion(x.c.q); return this.face.findIndex(f=>f.n.dot(v)>0.9); };
+    const st=this.stk.find(x=>x.id===this.map.get(s.id)), side=this.face.map(()=>[]); this.stk.forEach(x=>side[nf(x)].push(x));
+    const tf=nf(st), T=(R.quick ? 1500 : Dur.ms('rubik'))*(R.wins.length?0.45:1), n=Math.max(7,Math.min(40,Math.round(T/1000*3.4))), oth=shuffle([0,1,2,3,4,5].filter(f=>f!==tf)), hops=[]; let prev=null;
+    for(let i=0;i<n;i++){ const f=i<n*0.28 ? oth[0] : i<n*0.52 ? oth[1] : tf; let x; do{ x=side[f][rint(side[f].length)]; }while(x===prev || (i===n-2 && x===st)); if(i===n-1) x=st; prev=x; hops.push({x,f}); }
+    let t=0; const w=hops.map((_,i)=>1+3.2*Math.pow(i/n,3)), sum=w.reduce((p,q)=>p+q,0); hops.forEach((h,i)=>{ h.t=t; t+=T*w[i]/sum; }); this.hops=hops; this.hi=-1; this.win=st;
+    this.go('hunt',T+450); this.status(`🎯 Đèn dò đang tìm…${R.need>1?` (${R.wins.length+1}/${R.need})`:''}`);
+  },
+  light(x){ this.cubies.forEach(c=>c.lit=false); if(!x){ this.ring.visible=false; return; } x.c.lit=true; x.c.on=this.face[x.f].n.clone().applyQuaternion(x.c.q); x.m.add(this.ring); this.ring.position.z=0.012; this.ring.visible=true; },
+  makeCard(st, s){                                    // khối nhỏ bay ra, mặt trước ghi tên
+    const T=THREE, g=new T.Group(), c=this.cardTx.image.getContext('2d'); c.fillStyle=RUBIK_COL[st.f]; c.fillRect(0,0,768,768); this.paintName(c,s,768,st.f); this.cardTx.needsUpdate=true;
+    this.cardMat=this.cardMat||new T.MeshPhongMaterial({map:this.cardTx, specular:'#333333', shininess:50});
+    if(!this.cardGeo){ this.cardGeo=new T.ShapeGeometry(this.rrect(0.87,0.13),6); const P=this.cardGeo.attributes.position, U=this.cardGeo.attributes.uv; for(let k=0;k<P.count;k++) U.setXY(k,(P.getX(k)+0.45)/0.9,(P.getY(k)+0.45)/0.9); }
+    const m=new T.Mesh(this.cardGeo,this.cardMat); m.position.z=0.506; g.add(new T.Mesh(this.bodyGeo,this.bodyMat),m);
+    this.face.forEach((f,i)=>{ if(!i) return; const b=new T.Mesh(this.cardGeo, this.plain=this.plain||new T.MeshPhongMaterial({color:'#ffffff', specular:'#333333', shininess:50})); b.quaternion.copy(f.B); b.position.copy(f.n).multiplyScalar(0.506); g.add(b); }); this.plain.color.set(RUBIK_COL[st.f]);
+    this.scene.updateMatrixWorld(); const q0=new T.Quaternion(), p0=new T.Vector3(); st.m.getWorldQuaternion(q0); st.c.g.getWorldPosition(p0);
+    this.scene.add(g); st.c.g.visible=false; this.card={g, st, q0, p0, s0:3/this.N};
+  },
+  dropCard(){ const k=this.card; if(!k) return; this.scene.remove(k.g); k.st.c.g.visible=true; this.card=null; },
+  poseCard(u){ const k=this.card; if(!k) return; const e=u*u*(3-2*u), z=this.dist*0.42, q=this.euler(0.1,-0.16), s=k.s0+(1.75-k.s0)*e;
+    k.g.position.set(k.p0.x*(1-e), k.p0.y*(1-e)+0.12*e+Math.sin(u*Math.PI)*0.7, k.p0.z*(1-e)+z*e); k.g.quaternion.copy(k.q0).slerp(q,e); if(u<1) k.g.quaternion.premultiply(this.euler(0,Math.PI*2*(1-e))); k.g.scale.setScalar(s); },
+  commit(s, f){
+    const R=this.round; pick(s); R.wins.push(s); const it={s,f}; this.shelf.unshift(it); this.runAdded.push(it); this.sig=this.sign();
+    Sound.win(); Confetti.burst(90); this.pulse=this.t;
+    if($('#rubikSpeak').checked && 'speechSynthesis' in window){ try{ const u=new SpeechSynthesisUtterance(Ufo.spoken(s)); u.lang='vi-VN'; const v=Ufo.viVoice(); if(v) u.voice=v; u.rate=0.95; speechSynthesis.speak(u); }catch(e){} }
+    this.status(`🎉 ${label(s)}!${R.need>1?` (${R.wins.length}/${R.need})`:''}`, true); this.renderShelf();
+  },
+  finish(){
+    const list=this.round.wins.slice(); this.busy=false; this.runAdded=[]; this.dim(false); this.idleT=0; this.hist=this.play==='name'?this.hist:[]; this.round=null; this.label(); this.renderShelf();
+    const again={label:'🧊 Xoay tiếp', cls:'green', fn:()=>this.primary()};
+    if(list.length===1){ const s=list[0]; personModal({emoji:'🧊', title:this.play==='name'?'Khối Rubik ghép ra tên':'Đèn dò dừng ở ô của', s, again, retry:()=>this.redraw(s), retryLabel:'🚫 Vắng – xoay lại', onClose:()=>{ if(!this.busy) this.idleStatus(); }}); }
+    else if(list.length) Modal.show({emoji:'🧊', title:'Khối Rubik gọi tên', big:`<div class="ufo-list">${list.map(s=>`<span>${bigLabel(s)}</span>`).join('')}</div>`, bigSmall:true,
+      sub:'Bạn nào vắng thì bấm 🚫 trong danh sách “Đã gọi”.', actions:[again,{label:'⏱ Bấm giờ', cls:'blue', fn:()=>Timer.open(list.map(s=>label(s)).join(', '), true)}], onClose:()=>{ if(!this.busy) this.idleStatus(); }});
+  },
+  /* bạn vừa gọi vắng mặt → xoay nhanh gọi bạn khác */
+  redraw(old){ this.shelf=this.shelf.filter(x=>x.s!==old); this.renderShelf(); if(pool().length){ this.flush(); this.start({k:1, quick:true}); } else toast('Không còn bạn nào để gọi!'); },
+  absent(i){ if(this.busy) return; const it=this.shelf[i]; if(!it) return; unpick(it.s); setAbsent(it.s,true); toast(`Đã ghi ${label(it.s)} vắng — xoay gọi bạn khác`); this.redraw(it.s); },
+  renderShelf(){ const el=$('#rubikShelf'); if(!el) return;
+    el.innerHTML=this.shelf.length ? this.shelf.slice(0,40).map((x,i)=>`<li><span class="dot" style="background:${RUBIK_COL[x.f]}"></span><span class="nm">${esc(label(x.s))}</span>${this.busy?'':`<button class="sbtn" data-i="${i}" title="Bạn này vắng — xoay gọi bạn khác">🚫</button>`}</li>`).join('') : '<li class="hint">Chưa gọi bạn nào.</li>'; },
+  /* nút Dừng: gỡ các bạn của lượt dở khỏi danh sách (lượt gọi đã được Run.snap trả lại), dựng lại khối */
+  abort(){ this.shelf=this.shelf.filter(x=>!this.runAdded.includes(x)); this.runAdded=[]; this.busy=false; this.names=null; this.light(null); this.face.forEach(f=>f.mat.emissiveIntensity=0); this.setup(); },
+
+  /* ---------- vòng lặp ---------- */
+  loop(){ if(this.raf || !this.ok) return; let last=performance.now();
+    const f=now=>{ if(State.tab!=='rubik' && !this.busy){ this.raf=null; return; } const raw=(now-last)/1000; last=now; this.perf(raw); this.update(Math.min(0.1,Math.max(0,raw))); this.draw(); this.raf=requestAnimationFrame(f); };
+    this.raf=requestAnimationFrame(f); },
+  update(dt){
+    this.t+=dt*1000; const t=this.t, st=this.st, u=st ? Math.min(1,(t-st.t0)/st.T) : 0, sm=x=>{ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+    // lớp đang xoay
+    if(!this.tw && this.q.length) this.startTw(this.q.shift());
+    if(this.tw && !this.tw.live){ const w=this.tw, v=Math.min(1,(t-w.t0)/w.T); w.cur=w.hint ? Math.sin(v*Math.PI*2)*0.2*(1-v) : w.from+(w.to-w.from)*sm(v); if(v>=1){ const late=t-w.t0-w.T; this.endTw(); if(this.q.length && !this.tw){ this.startTw(this.q.shift()); this.tw.t0-=Math.min(late,60); } } }
+    const moving=this.tw || this.q.length;
+    switch(this.ph){
+      case 'idle':
+        if(this.drag || Modal.open) this.idleT=0; else this.idleT+=dt;
+        if(this.idleT>1 && !moving && this.sigT!==(t>>9)){ this.sigT=t>>9; if(this.play==='cell' && this.sig!==this.sign()) this.paint(); }
+        if(this.hand && this.idleT>4 && !moving && !this.hist.length && pool().length){ this.idleT=0; this.q.push({a:1, l:(this.N-1)/2, k:0, hint:true, T:900}); }   // khối tự nhúc nhích gợi ý vuốt
+        break;
+      case 'mix': this.vt.premultiply(this.euler(0,dt*2.2)); if(!moving) this.play==='name' ? this.go('flash',620) : this.hunt(); break;
+      case 'flash': this.vt.premultiply(this.euler(0,dt*1.2)); if(u>=0.4 && !this.did){ this.did=true; this.reveal(); Sound.tone(880,0.3,'sine',0.09); Sound.tone(1320,0.4,'sine',0.07,0.08); }
+        this.glow(u<0.4 ? u/0.4 : 1-(u-0.4)/0.6); if(u>=1){ this.glow(0); this.solve(); } break;
+      case 'solve': this.vt.copy(this.faceView(0,-Math.PI*2*(1-sm(u*1.08)))); if(!moving) this.toFace(0); break;
+      case 'face': this.vt.copy(this.faceView(this.fi,0,0.8)); if(u>=1){ this.commit(this.names[this.fi],this.fi); this.go('cheer', this.round.quick ? 1100 : 1500); } break;
+      case 'cheer': this.glow(Math.max(0,0.5-u*1.6)); if(u>=1){ if(this.fi+1<this.names.length) this.toFace(this.fi+1); else { this.ph='idle'; this.st=null; this.finish(); } } break;
+      case 'hunt': {
+        const e=t-st.t0; let i=this.hi; while(i+1<this.hops.length && this.hops[i+1].t<=e) i++;
+        if(i!==this.hi){ this.hi=i; const h=this.hops[i]; this.light(h.x); this.vt.copy(this.faceView(h.f)); Sound.tone(620+i/this.hops.length*700,0.05,'square',0.05); }
+        if(i===this.hops.length-1) this.ring.visible=(t%180)<110;
+        if(u>=1){ this.light(null); this.makeCard(this.win,this.target); this.go('pop',900); Sound.tone(300,0.4,'sine',0.1); Sound.tone(900,0.3,'sine',0.07,0.15); this.status('😮 Một ô bay ra…', true); }
+        break; }
+      case 'pop': this.poseCard(u); if(u>=1){ this.commit(this.target,this.win.f); this.go('show', this.round.quick ? 1000 : 1400); } break;
+      case 'show': this.poseCard(1); if(u>=1){ this.go('back',600); if(this.round.wins.length>=this.round.need || !this.avail().length) this.finish(); } break;
+      case 'back': this.poseCard(1-u); if(u>=0.5 && !this.did){ this.did=true; this.paint(); } if(u>=1){ this.dropCard(); this.st=null; if(this.busy){ this.ph='mix'; this.mix(4,900); this.status('🌪️ Xáo tiếp cho bạn kế…'); } else { this.ph='idle'; this.idleT=0; } } break;
+    }
+    // ô được đèn dò chiếu nhô ra
+    for(const c of this.cubies){ const g=c.lit?0.22:0; if(c.out!==g){ c.out+=(g-c.out)*Math.min(1,dt*20); if(Math.abs(c.out-g)<0.004) c.out=g; c.g.position.copy(c.p); if(c.on) c.g.position.addScaledVector(c.on,c.out); } }
+    if(this.tw) this.applyTw();
+    this.vq.slerp(this.vt, 1-Math.exp(-dt*(this.ph==='solve'?14:8)));
+  },
+  toFace(i){ this.fi=i; this.go('face', i ? 700 : 260); },
+  glow(x){ this.face.forEach(f=>f.mat.emissiveIntensity=Math.max(0,x)*0.85); },
+  draw(){
+    if(!this.scene || !this.W || !this.N) return; const t=this.t/1000, still=this.hand && this.ph==='idle' && !this.busy;
+    this.cube.quaternion.copy(this.vq); if(!still && this.ph==='idle' && !this.drag) this.cube.quaternion.premultiply(this.euler(0.05*Math.sin(t*0.9),0.28*Math.sin(t*0.6)));
+    const p=this.pulse ? (this.t-this.pulse)/600 : 9, k=1+(p<1 ? Math.sin(p*Math.PI)*0.09 : 0); this.cube.scale.setScalar(3/this.N*k); this.cube.position.y=this.drag ? this.cube.position.y : 0.06*Math.sin(t*1.4);
+    const hw=Math.tan(15*Math.PI/180)*this.cam.aspect; for(const b of this.bits){ const half=(this.dist-b.z)*hw; b.m.visible=half>3.6; b.m.position.set(b.side*half*b.kx, b.y+0.25*Math.sin(t*b.sp*2+b.ph), b.z); b.m.rotation.set(t*b.sp+b.ph,t*b.sp*0.8,0); }
+    this.renderer.render(this.scene,this.cam);
+  }
+};
+TABS.rubik = { onShow:()=>Rubik.onShow(), primary:()=>Rubik.primary(), keys:e=>Rubik.keys(e) };
 
 
 /* ================= MYSTERY BOX ================= */
@@ -5941,6 +6449,9 @@ function initHeader(){
   document.addEventListener('fullscreenchange',()=>{ fb.textContent=document.fullscreenElement?'⤫':'⛶'; fb.title=document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình'; });
 }
 function initRosterTab(){
+  const wc=$('#wipeClose'), hint=()=>{ $('#saveHint').innerHTML = store.wipe ? '<b>Đóng trang là danh sách tự xóa</b> (tải lại trang F5 thì vẫn còn).' : 'Danh sách được lưu lại trên máy này.'; $('#wipeNote').hidden = !(store.wipe && store.moved); };
+  wc.checked=store.wipe; hint();
+  wc.onchange=()=>{ store.setWipe(wc.checked); saveState(); wc.checked=store.wipe; hint(); toast(store.wipe ? '🧹 Đóng trang là dữ liệu lớp tự xóa' : '💾 Dữ liệu lớp sẽ được lưu lại trên máy này'); };
   const ta=$('#rosterInput');
   let deb; ta.addEventListener('input',()=>{ clearTimeout(deb); deb=setTimeout(()=>applyRoster(ta.value),350); });
   $('#rosterSample').onclick=()=>{ if(ta.value.trim() && !window.confirm('Thay danh sách hiện tại bằng danh sách mẫu?')) return; ta.value=SAMPLE.join('\n'); applyRoster(ta.value); toast('Đã nạp danh sách mẫu 30 bạn'); };
@@ -5984,7 +6495,7 @@ function initRosterTab(){
 /* ================= boot ================= */
 Classes.load(); loadClassState();
 initHeader();
-Wheel.init(); Slot.init(); Duck.init(); Marble.init(); Ufo.init(); Farm.init(); Mini.init(); Claw.init(); Scratch.init(); Tube.init(); Box.init(); Group.init(); Lotto.init(); Guess.init(); Bomb.init(); Dice.init();
+Wheel.init(); Slot.init(); Duck.init(); Marble.init(); Ufo.init(); Farm.init(); Mini.init(); Claw.init(); Scratch.init(); Tube.init(); Rubik.init(); Box.init(); Group.init(); Lotto.init(); Guess.init(); Bomb.init(); Dice.init();
 Timer.init(); Score.init(); Dur.init();
 initRosterTab();
 switchClass(Classes.curId, true);
