@@ -210,6 +210,16 @@
   "no": 12,
   "icon": "marble",
   "files": {
+   "ta-sao": "Quả lắc sao",
+   "truc-cuon": "Trục cuốn kẹo",
+   "san-to-ong": "Sàn tổ ong",
+   "tuong-nho": "Tường nhấp nhô",
+   "mam-tru": "Mâm xoay ba trụ",
+   "bang-nguoc": "Băng chuyền ngược",
+   "voi-gio": "Vòi phun gió",
+   "phao-dua": "Pháo dưa hấu",
+   "trong-bat": "Trống bật nhảy",
+   "ham-ca": "Hàm cá mập",
    "chot-ngoc": "Chốt ngọc",
    "chot-luc-giac": "Chốt lục giác",
    "chot-dich": "Hồng tâm",
@@ -264,6 +274,18 @@
    "trong-6": "Bi trống 6"
   },
   "groups": {
+   "Đường đua lễ hội": [
+    "ta-sao",
+    "truc-cuon",
+    "san-to-ong",
+    "tuong-nho",
+    "mam-tru",
+    "bang-nguoc",
+    "voi-gio",
+    "phao-dua",
+    "trong-bat",
+    "ham-ca"
+   ],
    "Chốt và đệm nảy": [
     "chot-ngoc",
     "chot-luc-giac",
