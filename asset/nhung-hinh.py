@@ -12,7 +12,8 @@ TRO = {'ufo': 'ufo quet nen', 'fish': 'fish map noc hong thuyen moc nen', 'ballo
        'light': 'light dung nen', 'cat': 'cat chuot pho-mai nen', 'bee': 'bee hoa-1 hoa-2 hoa-3 hoa-4 hoa-5 nen',
        # GĐ3: các trò chính
        'claw': 'bear bunny cat penguin dino pig chick octo frog cang may nen', 'duck': 'duck do ngoc tim mu-ech no-hong sao-tim thuy-thu cup nen',
-       'marble': 'trong-1 chot-ngoc dem-sao dem-set dem-keo dem-meo quat-hai co-dich den-dua cong-dua cup-bi san-trong',
+       'marble': 'trong-1 chot-ngoc dem-sao dem-set dem-keo dem-meo quat-hai co-dich den-dua cong-dua cup-bi san-trong '
+                 'banh-rang bap-benh bua lo-xo dam-boc nam-cham can-chan cong-xoay canh-cua bong-gai coc-tieu tang-toc va-cham vet-lua quat-ba quat-bon',
        'box': 'box qua-2 qua-3 qua-4 nen', 'group': 'bear bunny cat penguin nen', 'lotto': 'lotto nen', 'guess': 'guess nen',
        'bomb': 'bomb nen', 'dice': 'nen', 'scratch': 'scratch nen',
        'farm': 'farm ga-trong'}
