@@ -14,7 +14,8 @@ TRO = {'ufo': 'ufo quet nen', 'fish': 'fish map noc hong thuyen moc nen', 'ballo
        'claw': 'bear bunny cat penguin dino pig chick octo frog cang may nen', 'duck': 'duck do ngoc tim mu-ech no-hong sao-tim thuy-thu cup nen',
        'marble': 'trong-1 chot-ngoc dem-sao dem-set dem-keo dem-meo quat-hai co-dich den-dua cong-dua cup-bi san-trong',
        'box': 'box qua-2 qua-3 qua-4 nen', 'group': 'bear bunny cat penguin nen', 'lotto': 'lotto nen', 'guess': 'guess nen',
-       'bomb': 'bomb nen', 'dice': 'nen', 'scratch': 'scratch nen'}
+       'bomb': 'bomb nen', 'dice': 'nen', 'scratch': 'scratch nen',
+       'farm': 'farm ga-trong'}
 for g, fs in TRO.items():
     for f in fs.split(): HINH[f'{g}/{f}'] = f'tro-choi/{g}/{f}'
 def nho(s):
@@ -22,8 +23,11 @@ def nho(s):
     s = re.sub(r'\d+\.\d{3,}', lambda m: f'{float(m[0]):.2f}'.rstrip('0').rstrip('.'), s)
     assert '`' not in s and '${' not in s and '</script' not in s.lower()
     return re.sub(r'>\s+<', '><', s).strip()
+# GĐ4: mô hình 3D bản nhẹ cho Bắt gà 3D (tạo bởi tro-choi/farm/lam-nhe-3d.mjs)
+nhe = A / 'tro-choi/farm/3d-nhe.json'
+BA_D = f"const FARM3D={nhe.read_text(encoding='utf-8')};\n" if nhe.exists() else ''
 js = '<!-- ART:BEGIN (sinh tự động bởi asset/nhung-hinh.py — đừng sửa tay) -->\n<script>\nconst ART_SVG={\n' + ',\n'.join(
-    f"'{k}':`{nho((A / (v + '.svg')).read_text(encoding='utf-8'))}`" for k, v in HINH.items()) + '\n};\n</script>\n<!-- ART:END -->\n'
+    f"'{k}':`{nho((A / (v + '.svg')).read_text(encoding='utf-8'))}`" for k, v in HINH.items()) + '\n};\n' + BA_D + '</script>\n<!-- ART:END -->\n'
 s = HTML.read_text(encoding='utf-8')
 if 'ART:BEGIN' in s:
     i = s.index('<!-- ART:BEGIN'); j = s.index('<!-- ART:END -->\n') + len('<!-- ART:END -->\n'); s = s[:i] + js + s[j:]

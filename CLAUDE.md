@@ -29,7 +29,7 @@ Web app một file (`index.html`, trước 02/11/2026 tên là `tro-choi-lop-hoc
 | `score` 🏆 Bảng điểm | — | Bảng điểm |
 
 ## Files
-- `index.html`: toàn bộ app (HTML + `<style>` + `<script>` inline), khoảng 2,1 MB, trong đó ~940 KB là hình SVG nhúng (`ART_SVG`), ~57 KB là font nhúng và ~608 KB là **three.js r149** (MIT) nhúng trong một `<script>` riêng ngay trước script chính (biến toàn cục `THREE`). **Giữ nguyên dạng một file.**
+- `index.html`: toàn bộ app (HTML + `<style>` + `<script>` inline), khoảng 2,8 MB, trong đó ~940 KB là hình SVG nhúng (`ART_SVG`), ~630 KB là mô hình 3D bản nhẹ (`FARM3D`), ~57 KB là font nhúng và ~608 KB là **three.js r149** (MIT) nhúng trong một `<script>` riêng ngay trước script chính (biến toàn cục `THREE`). **Giữ nguyên dạng một file.**
   - **Cập nhật three.js:** `npm pack three@0.149.0`, lấy `build/three.min.js` (bản UMD cuối cùng trước khi bỏ `build/three.min.js` ở r150+; phải kiểm tra file không chứa chuỗi `</script`). Code dùng `outputEncoding` mặc định (linear) và `ColorManagement.legacyMode` mặc định nên mã màu hex hiện đúng như viết.
 - `tro-choi-lop-hoc.html`: chỉ còn là trang chuyển hướng nhỏ sang `index.html` (giữ cho đường dẫn/bookmark cũ). **Mọi sửa đổi làm trên `index.html`.**
 - `asset/`: hình gốc (SVG + PNG + mô hình 3D), **không cần đi kèm khi chơi** vì hình đang dùng đã nhúng trong `index.html`. `asset/nhung-hinh.py` nhúng SVG vào khối `ART:BEGIN…ART:END` (xem phần Hình vẽ).
@@ -216,7 +216,16 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
   - `setQuality(q)` có 4 mức: 0 đầy đủ; 1 tắt bóng đổ; 2 tạo lại renderer không khử răng cưa (thay `#farmCanvas` bằng canvas mới); 3 pixelRatio 0.7.
   - `software()` phát hiện SwiftShader/llvmpipe nên vào thẳng mức 2. `perf(raw)` lấy trung vị 30 khung hình, nếu > 34ms thì hạ một mức.
   - Vòng `loop()` chỉ chạy khi đang ở tab `farm` hoặc đang `busy`; `dt` tối đa 0,1s.
-- **Ngoại hình:** `look(s)` dùng lại `Ufo.look(s).girl` → gà mái (hen) hoặc gà trống (rooster, to hơn 12%, mào lớn, đuôi 3 màu); màu lông theo hash tên (`>>>`).
+- **Mô hình 3D trong asset (GĐ4, 28/12/2026):**
+  - `asset/tro-choi/farm/3d/*.glb` (gốc) → `node asset/tro-choi/farm/lam-nhe-3d.mjs` (cần `npm i meshoptimizer`, đừng commit `node_modules`) → `3d-nhe.json` → `python asset/nhung-hinh.py` nhúng thành `const FARM3D` trong khối ART. Chỉ chạy bước đầu khi sửa mô hình gốc hoặc đổi độ chi tiết. Gà 14.000 → ~1.850 tam giác/con; mỗi mảnh rời (lông, ngón chân) giảm riêng; tham số `sai` chặn lá chuối bị thủng.
+  - **Lỗi của mô hình gốc:** 9 lông lưng gắn nhầm vào chân trái gà (`legL`) → script tự trả về thân. Màu đỉnh trong GLB là linear, script đổi sang sRGB vì game không bật `outputEncoding`.
+  - `m3(k)` giải mã một lần rồi cache; `joint()` = nhóm tại điểm xoay + mesh phóng K lần (đừng scale cả nhóm `g`, sẽ làm to cả huy hiệu). `makeChicken3` / `makeFarmer3` trả về cùng cấu trúc với hàm khối cũ; **thiếu `FARM3D` thì tự về hình khối cũ**.
+  - 10 kiểu lông: `dye()` đổi màu đỉnh từ 3 mô hình gốc, giữ nguyên mào/mỏ/mắt.
+  - Bác nông dân dùng mô hình mới (nón lá), có thêm gối và khuỷu tay; `FARM_HEAD = 1.5` là độ to của đầu cho hợp kiểu chibi (1 = tỉ lệ người thật).
+  - `fence()` + `props()`: hàng rào, chuồng, kiện rơm, chum, xe cút kít, máng thóc, bụi chuối, **tất cả đặt ngoài sân** vì gà không né vật cản. Mức chất lượng ≥ 2 dùng sân bản nhẹ. `buildYard` chỉ dựng lại khi cỡ sân/mức chất lượng đổi (`yardSig`).
+  - Chưa dùng: gà con (dễ lẫn với số bạn trong lớp), ổ trứng, giỏ tre, nón lá rời.
+  - Đo 40 bạn: 164k tam giác, 296 lệnh vẽ (bản khối cũ 135k, 289). Trên máy vẽ bằng CPU chậm hơn bản cũ khoảng 1/3, tự hạ mức 3.
+- **Ngoại hình:** `look(s)` dùng lại `Ufo.look(s).girl` → gà mái (hen) hoặc gà trống (rooster); màu lông theo hash tên (`>>>`).
 - **Mô phỏng:**
   - `step(now,dt)`: gà đi lang thang, mổ thóc, và bỏ chạy khi bác nông dân đang chạy trong bán kính 3,4; gà đẩy nhau ra cho khỏi chồng; bị giới hạn trong sân.
   - Trạng thái gà: `roam` → `held` → `fly` → `pen`.
@@ -286,7 +295,7 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 - Thêm trò mini mới: thêm mục vào `MINI_GAMES` và object `MINI.k` theo giao diện trên.
 
 ## Hình vẽ nhúng (`Art`) — từ 28/12/2026
-- **Lộ trình thay hình bằng `asset/`** (người dùng duyệt): ✅ GĐ1 học sinh chibi + UFO · ✅ GĐ2 10 trò mini · ✅ GĐ3 mười trò chính (claw, duck, marble, box, group, lotto, guess, dice, scratch, bomb — 28/12/2026) · ⬜ **GĐ4 (việc tiếp theo)** Bắt gà 3D (GLB trong `asset/tro-choi/farm/3d`, gà ~14.000 tam giác/con → phải làm bản nhẹ; bác nông dân kiểu người thật, lệch tông chibi). **Vòng quay, Jackpot, Rút thăm, Rubik giữ hình cũ** (người dùng bỏ 4 thư mục đó).
+- **Lộ trình thay hình bằng `asset/`** (người dùng duyệt): ✅ GĐ1 học sinh chibi + UFO · ✅ GĐ2 10 trò mini · ✅ GĐ3 mười trò chính (claw, duck, marble, box, group, lotto, guess, dice, scratch, bomb — 28/12/2026) · ✅ GĐ4 Bắt gà 3D (28/12/2026, xem phần Bắt gà 3D). **Lộ trình đã xong.** **Vòng quay, Jackpot, Rút thăm, Rubik giữ hình cũ** (người dùng bỏ 4 thư mục đó).
 - **Nhúng:** `python asset/nhung-hinh.py` (chạy lại khi sửa SVG; thêm hình mới thì thêm vào `TRO`/`HINH` trong file đó). Khoá = `nam-01/idle`, `fish/noc`, `ufo/nen`… Chỉ dùng `<img>` data-URL, không chèn SVG thẳng vào trang (các file trùng id gradient).
 - **`Art.draw(c, khoá, x, y, S, {ax, ay, flip, rot, sx, sy})`**: vẽ hình 256×256 cỡ S px, điểm neo (ax, ay) đặt tại (x, y); raster một lần rồi cache. **Trả `false` khi hình chưa nạp → nơi gọi vẽ kiểu cũ** (giữ code vẽ cũ làm dự phòng).
 - **`Art.bg(c, khoá, W, H)`**: nền 1200×675, giữ nguyên % theo chiều cao, màn hẹp thì cắt hai bên. Các mốc bố cục khớp với nền: mặt nước 27,5% (`fish.wt`), đất UFO 50,5%, vạch đích 37,5% (`light.finY`), mặt trăng 23,5%, bệ phóng 88,5%, sân bóng từ 31%.
