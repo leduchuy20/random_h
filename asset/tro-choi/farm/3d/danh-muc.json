@@ -1,0 +1,175 @@
+[
+ {
+  "key": "ga-trong",
+  "label": "Gà trống tía",
+  "category": "Đàn gà",
+  "angle": 1.04,
+  "el": 0.15,
+  "tri": 14258,
+  "clips": [
+   "Chạy",
+   "Vỗ cánh",
+   "Quan sát"
+  ]
+ },
+ {
+  "key": "ga-mai-nau",
+  "label": "Gà mái nâu",
+  "category": "Đàn gà",
+  "angle": 1.04,
+  "el": 0.15,
+  "tri": 13578,
+  "clips": [
+   "Chạy",
+   "Vỗ cánh",
+   "Quan sát"
+  ]
+ },
+ {
+  "key": "ga-mai-trang",
+  "label": "Gà mái trắng",
+  "category": "Đàn gà",
+  "angle": 1.04,
+  "el": 0.15,
+  "tri": 13578,
+  "clips": [
+   "Chạy",
+   "Vỗ cánh",
+   "Quan sát"
+  ]
+ },
+ {
+  "key": "ga-con",
+  "label": "Gà con",
+  "category": "Đàn gà",
+  "angle": 1.04,
+  "el": 0.15,
+  "tri": 6878,
+  "clips": [
+   "Chạy",
+   "Vỗ cánh",
+   "Quan sát"
+  ]
+ },
+ {
+  "key": "nong-dan",
+  "label": "Bác nông dân",
+  "category": "Nhân vật",
+  "angle": 0.47,
+  "el": 0.036,
+  "tri": 28108,
+  "clips": [
+   "Chạy",
+   "Bắt gà",
+   "Quan sát"
+  ]
+ },
+ {
+  "key": "non-la",
+  "label": "Nón lá",
+  "category": "Phụ kiện",
+  "angle": 0.58,
+  "el": 0.23,
+  "tri": 10624,
+  "clips": []
+ },
+ {
+  "key": "chuong",
+  "label": "Chuồng gà",
+  "category": "Sân trại",
+  "angle": 0.65,
+  "el": 0.32,
+  "tri": 2188,
+  "clips": []
+ },
+ {
+  "key": "hang-rao",
+  "label": "Hàng rào gỗ",
+  "category": "Sân trại",
+  "angle": 0.42,
+  "el": 0.22,
+  "tri": 2464,
+  "clips": []
+ },
+ {
+  "key": "mang-an",
+  "label": "Máng thóc",
+  "category": "Nông cụ",
+  "angle": 0.54,
+  "el": 0.45,
+  "tri": 11160,
+  "clips": []
+ },
+ {
+  "key": "o-trung",
+  "label": "Ổ trứng rơm",
+  "category": "Nông cụ",
+  "angle": 0.76,
+  "el": 0.59,
+  "tri": 7308,
+  "clips": []
+ },
+ {
+  "key": "gio",
+  "label": "Giỏ tre",
+  "category": "Nông cụ",
+  "angle": 0.7,
+  "el": 0.43,
+  "tri": 16440,
+  "clips": []
+ },
+ {
+  "key": "xo",
+  "label": "Xô nước",
+  "category": "Nông cụ",
+  "angle": 0.41,
+  "el": 0.47,
+  "tri": 3454,
+  "clips": []
+ },
+ {
+  "key": "xe-cut-kit",
+  "label": "Xe cút kít",
+  "category": "Nông cụ",
+  "angle": 1.07,
+  "el": 0.35,
+  "tri": 2160,
+  "clips": []
+ },
+ {
+  "key": "kien-rom",
+  "label": "Kiện rơm",
+  "category": "Sân trại",
+  "angle": 0.75,
+  "el": 0.33,
+  "tri": 10908,
+  "clips": []
+ },
+ {
+  "key": "chuoi",
+  "label": "Bụi chuối",
+  "category": "Sân trại",
+  "angle": 0.6,
+  "el": 0.15,
+  "tri": 14484,
+  "clips": []
+ },
+ {
+  "key": "chum",
+  "label": "Chum sành",
+  "category": "Nông cụ",
+  "angle": 0.65,
+  "el": 0.38,
+  "tri": 3492,
+  "clips": []
+ },
+ {
+  "key": "xeng",
+  "label": "Xẻng làm vườn",
+  "category": "Nông cụ",
+  "angle": 0.48,
+  "el": 0.04,
+  "tri": 288,
+  "clips": []
+ }
+]

@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Nhúng các hình SVG trong thư mục asset/ vào index.html (khối ART:BEGIN … ART:END).
+Sửa hình trong asset/ xong thì chạy lại:  python asset/nhung-hinh.py
+Muốn dùng thêm hình mới trong game: thêm một dòng vào HINH bên dưới."""
+import re, sys, pathlib
+A = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).parent)
+HTML = pathlib.Path(sys.argv[2] if len(sys.argv) > 2 else A.parent / 'index.html')
+HINH = {f'{n}-0{i}/{p}': f'{n}-0{i}/{p}' for n in ('nam', 'nu') for i in range(1, 5)
+        for p in ('idle', 'panic', 'happy', 'sad', 'blind', 'run', 'hide')}
+TRO = {'ufo': 'ufo quet nen', 'fish': 'fish map noc hong thuyen moc nen', 'balloon': 'balloon bong-2 bong-3 bong-4 bong-5 bong-6 nen',
+       'dino': 'dino no-ne banh nen', 'rocket': 'rocket xanh com tim nen', 'torch': 'torch nen', 'card': 'card nen', 'blind': 'nen',
+       'light': 'light dung nen', 'cat': 'cat chuot pho-mai nen', 'bee': 'bee hoa-1 hoa-2 hoa-3 hoa-4 hoa-5 nen'}
+for g, fs in TRO.items():
+    for f in fs.split(): HINH[f'{g}/{f}'] = f'tro-choi/{g}/{f}'
+def nho(s):
+    s = re.sub(r'<title>.*?</title>', '', s, flags=re.S)
+    s = re.sub(r'\d+\.\d{3,}', lambda m: f'{float(m[0]):.2f}'.rstrip('0').rstrip('.'), s)
+    assert '`' not in s and '${' not in s and '</script' not in s.lower()
+    return re.sub(r'>\s+<', '><', s).strip()
+js = '<!-- ART:BEGIN (sinh tự động bởi asset/nhung-hinh.py — đừng sửa tay) -->\n<script>\nconst ART_SVG={\n' + ',\n'.join(
+    f"'{k}':`{nho((A / (v + '.svg')).read_text(encoding='utf-8'))}`" for k, v in HINH.items()) + '\n};\n</script>\n<!-- ART:END -->\n'
+s = HTML.read_text(encoding='utf-8')
+if 'ART:BEGIN' in s:
+    i = s.index('<!-- ART:BEGIN'); j = s.index('<!-- ART:END -->\n') + len('<!-- ART:END -->\n'); s = s[:i] + js + s[j:]
+else:
+    k = '<script>\n"use strict";\n'; assert s.count(k) == 1; s = s.replace(k, js + k)
+with open(HTML, 'w', encoding='utf-8', newline='') as f: f.write(s)
+print(f'Đã nhúng {len(HINH)} hình ({len(js.encode()) // 1024} KB) vào {HTML.name}')

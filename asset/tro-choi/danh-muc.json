@@ -1,0 +1,439 @@
+[
+ {
+  "id": "ufo",
+  "title": "UFO bắt trả bài",
+  "no": 1,
+  "icon": "ufo",
+  "files": {
+   "ufo": "Đĩa bay đom đóm",
+   "quet": "Phi công nháy mắt",
+   "tia-quet": "Tia quét",
+   "tia-hut": "Tia hút"
+  }
+ },
+ {
+  "id": "dino",
+  "title": "Khủng long",
+  "no": 2,
+  "icon": "dino",
+  "files": {
+   "dino": "Khủng long mê bánh",
+   "no-ne": "Khủng long no nê",
+   "banh": "Bánh dâu"
+  }
+ },
+ {
+  "id": "torch",
+  "title": "Đèn pin",
+  "no": 3,
+  "icon": "torch",
+  "files": {
+   "torch": "Đèn pin sao băng",
+   "vung-sang": "Quầng sáng"
+  }
+ },
+ {
+  "id": "card",
+  "title": "Thẻ đỏ",
+  "no": 4,
+  "icon": "card",
+  "files": {
+   "card": "Trọng tài nhí",
+   "the-do": "Thẻ đỏ",
+   "the-vang": "Thẻ vàng",
+   "bong": "Bóng đá",
+   "do-1-idle": "Đỏ 1 · Đứng",
+   "do-1-panic": "Đỏ 1 · Hoảng",
+   "do-1-happy": "Đỏ 1 · Vui",
+   "do-1-sad": "Đỏ 1 · Buồn",
+   "do-2-idle": "Đỏ 2 · Đứng",
+   "do-2-panic": "Đỏ 2 · Hoảng",
+   "do-2-happy": "Đỏ 2 · Vui",
+   "do-2-sad": "Đỏ 2 · Buồn",
+   "do-3-idle": "Đỏ 3 · Đứng",
+   "do-3-panic": "Đỏ 3 · Hoảng",
+   "do-3-happy": "Đỏ 3 · Vui",
+   "do-3-sad": "Đỏ 3 · Buồn",
+   "do-4-idle": "Đỏ 4 · Đứng",
+   "do-4-panic": "Đỏ 4 · Hoảng",
+   "do-4-happy": "Đỏ 4 · Vui",
+   "do-4-sad": "Đỏ 4 · Buồn",
+   "do-5-idle": "Đỏ 5 · Đứng",
+   "do-5-panic": "Đỏ 5 · Hoảng",
+   "do-5-happy": "Đỏ 5 · Vui",
+   "do-5-sad": "Đỏ 5 · Buồn",
+   "do-6-idle": "Đỏ 6 · Đứng",
+   "do-6-panic": "Đỏ 6 · Hoảng",
+   "do-6-happy": "Đỏ 6 · Vui",
+   "do-6-sad": "Đỏ 6 · Buồn",
+   "do-7-idle": "Đỏ 7 · Đứng",
+   "do-7-panic": "Đỏ 7 · Hoảng",
+   "do-7-happy": "Đỏ 7 · Vui",
+   "do-7-sad": "Đỏ 7 · Buồn",
+   "do-8-idle": "Đỏ 8 · Đứng",
+   "do-8-panic": "Đỏ 8 · Hoảng",
+   "do-8-happy": "Đỏ 8 · Vui",
+   "do-8-sad": "Đỏ 8 · Buồn",
+   "xanh-1-idle": "Xanh 1 · Đứng",
+   "xanh-1-panic": "Xanh 1 · Hoảng",
+   "xanh-1-happy": "Xanh 1 · Vui",
+   "xanh-1-sad": "Xanh 1 · Buồn",
+   "xanh-2-idle": "Xanh 2 · Đứng",
+   "xanh-2-panic": "Xanh 2 · Hoảng",
+   "xanh-2-happy": "Xanh 2 · Vui",
+   "xanh-2-sad": "Xanh 2 · Buồn",
+   "xanh-3-idle": "Xanh 3 · Đứng",
+   "xanh-3-panic": "Xanh 3 · Hoảng",
+   "xanh-3-happy": "Xanh 3 · Vui",
+   "xanh-3-sad": "Xanh 3 · Buồn",
+   "xanh-4-idle": "Xanh 4 · Đứng",
+   "xanh-4-panic": "Xanh 4 · Hoảng",
+   "xanh-4-happy": "Xanh 4 · Vui",
+   "xanh-4-sad": "Xanh 4 · Buồn",
+   "xanh-5-idle": "Xanh 5 · Đứng",
+   "xanh-5-panic": "Xanh 5 · Hoảng",
+   "xanh-5-happy": "Xanh 5 · Vui",
+   "xanh-5-sad": "Xanh 5 · Buồn",
+   "xanh-6-idle": "Xanh 6 · Đứng",
+   "xanh-6-panic": "Xanh 6 · Hoảng",
+   "xanh-6-happy": "Xanh 6 · Vui",
+   "xanh-6-sad": "Xanh 6 · Buồn",
+   "xanh-7-idle": "Xanh 7 · Đứng",
+   "xanh-7-panic": "Xanh 7 · Hoảng",
+   "xanh-7-happy": "Xanh 7 · Vui",
+   "xanh-7-sad": "Xanh 7 · Buồn",
+   "xanh-8-idle": "Xanh 8 · Đứng",
+   "xanh-8-panic": "Xanh 8 · Hoảng",
+   "xanh-8-happy": "Xanh 8 · Vui",
+   "xanh-8-sad": "Xanh 8 · Buồn"
+  }
+ },
+ {
+  "id": "blind",
+  "title": "Bịt mắt bắt dê",
+  "no": 5,
+  "icon": "blind",
+  "files": {
+   "blind": "Khăn bịt mắt"
+  }
+ },
+ {
+  "id": "light",
+  "title": "Đèn xanh đèn đỏ",
+  "no": 6,
+  "icon": "light",
+  "files": {
+   "light": "Đèn xanh",
+   "dung": "Đèn đỏ",
+   "cho": "Đèn vàng",
+   "dich": "Cờ đích"
+  }
+ },
+ {
+  "id": "duck",
+  "title": "Đua vịt",
+  "no": 7,
+  "icon": "thuy-thu",
+  "files": {
+   "thuy-thu": "Vịt thủy thủ",
+   "no-hong": "Vịt nơ hồng",
+   "sao-tim": "Vịt sao tím",
+   "mu-ech": "Vịt mũ ếch",
+   "duck": "Vịt mũ xanh",
+   "do": "Vịt mũ đỏ",
+   "tim": "Vịt mũ tím",
+   "ngoc": "Vịt mũ ngọc",
+   "cup": "Cúp vô địch"
+  }
+ },
+ {
+  "id": "fish",
+  "title": "Câu cá",
+  "no": 8,
+  "icon": "fish",
+  "files": {
+   "fish": "Cá hề",
+   "map": "Cá mập xanh",
+   "noc": "Cá nóc",
+   "hong": "Cá hồng",
+   "thuyen": "Thuyền câu",
+   "moc": "Lưỡi câu"
+  }
+ },
+ {
+  "id": "cat",
+  "title": "Mèo bắt chuột",
+  "no": 9,
+  "icon": "cat",
+  "files": {
+   "cat": "Mèo mướp",
+   "chuot": "Chuột nhắt",
+   "pho-mai": "Phô mai"
+  }
+ },
+ {
+  "id": "bee",
+  "title": "Ong tìm hoa",
+  "no": 10,
+  "icon": "bee",
+  "files": {
+   "bee": "Ong mật",
+   "hoa-1": "Hoa 1",
+   "hoa-2": "Hoa 2",
+   "hoa-3": "Hoa 3",
+   "hoa-4": "Hoa 4",
+   "hoa-5": "Hoa 5"
+  }
+ },
+ {
+  "id": "claw",
+  "title": "Máy gắp thú",
+  "no": 11,
+  "icon": "may",
+  "files": {
+   "bear": "Gấu mật",
+   "bunny": "Thỏ kem",
+   "cat": "Mèo cam",
+   "penguin": "Cánh cụt",
+   "dino": "Khủng long",
+   "pig": "Heo đào",
+   "chick": "Gà bông",
+   "octo": "Bạch tuộc",
+   "frog": "Ếch cốm",
+   "cang": "Càng gắp",
+   "may": "Máy gắp thú"
+  }
+ },
+ {
+  "id": "marble",
+  "title": "Đua bi",
+  "no": 12,
+  "icon": "marble",
+  "files": {
+   "chot-ngoc": "Chốt ngọc",
+   "chot-luc-giac": "Chốt lục giác",
+   "chot-dich": "Hồng tâm",
+   "dem-sao": "Đệm sao",
+   "dem-set": "Đệm sét",
+   "dem-nam": "Nấm nhún",
+   "dem-meo": "Đệm mèo",
+   "dem-keo": "Kẹo xoáy",
+   "quat-hai": "Quạt hai cánh",
+   "quat-ba": "Quạt ba cánh",
+   "quat-bon": "Quạt chữ thập",
+   "banh-rang": "Bánh răng",
+   "doc-tang": "Dốc mũi tên",
+   "doc-keo": "Dốc kẹo sọc",
+   "pheu": "Phễu đôi",
+   "bap-benh": "Bập bênh",
+   "bua": "Búa lắc",
+   "lo-xo": "Lò xo",
+   "dam-boc": "Găng đấm",
+   "nam-cham": "Nam châm",
+   "can-chan": "Thanh chắn",
+   "cong-xoay": "Cổng xoáy",
+   "canh-cua": "Cửa kẹp",
+   "bong-gai": "Bóng gai",
+   "co-dich": "Cờ đích",
+   "vach-dich": "Vạch đích",
+   "den-dua": "Đèn xuất phát",
+   "cong-dua": "Cổng xuất phát",
+   "coc-tieu": "Cọc tiêu",
+   "bien-bao": "Biển cảnh báo",
+   "bien-huong": "Biển chỉ hướng",
+   "dong-ho": "Đồng hồ bấm giờ",
+   "tang-toc": "Tăng tốc",
+   "khien": "Khiên sao",
+   "va-cham": "Tia va chạm",
+   "vet-lua": "Vệt lửa",
+   "kim-cuong": "Kim cương",
+   "huy-chuong": "Huy chương",
+   "cup-bi": "Cúp đua bi",
+   "buc": "Bục xếp hạng",
+   "marble": "Bi 1",
+   "bi-2": "Bi 2",
+   "bi-3": "Bi 3",
+   "bi-4": "Bi 4",
+   "bi-5": "Bi 5",
+   "bi-6": "Bi 6",
+   "trong-1": "Bi trống 1",
+   "trong-2": "Bi trống 2",
+   "trong-3": "Bi trống 3",
+   "trong-4": "Bi trống 4",
+   "trong-5": "Bi trống 5",
+   "trong-6": "Bi trống 6"
+  },
+  "groups": {
+   "Chốt và đệm nảy": [
+    "chot-ngoc",
+    "chot-luc-giac",
+    "chot-dich",
+    "dem-sao",
+    "dem-set",
+    "dem-nam",
+    "dem-meo",
+    "dem-keo"
+   ],
+   "Cánh quạt và dốc": [
+    "quat-hai",
+    "quat-ba",
+    "quat-bon",
+    "banh-rang",
+    "doc-tang",
+    "doc-keo",
+    "pheu",
+    "bap-benh"
+   ],
+   "Chướng ngại đặc biệt": [
+    "bua",
+    "lo-xo",
+    "dam-boc",
+    "nam-cham",
+    "can-chan",
+    "cong-xoay",
+    "canh-cua",
+    "bong-gai"
+   ],
+   "Đường đua": [
+    "co-dich",
+    "vach-dich",
+    "den-dua",
+    "cong-dua",
+    "coc-tieu",
+    "bien-bao",
+    "bien-huong",
+    "dong-ho"
+   ],
+   "Phần thưởng và hiệu ứng": [
+    "tang-toc",
+    "khien",
+    "va-cham",
+    "vet-lua",
+    "kim-cuong",
+    "huy-chuong",
+    "cup-bi",
+    "buc"
+   ],
+   "Bi có số và bi trống": [
+    "marble",
+    "bi-2",
+    "bi-3",
+    "bi-4",
+    "bi-5",
+    "bi-6",
+    "trong-1",
+    "trong-2",
+    "trong-3",
+    "trong-4",
+    "trong-5",
+    "trong-6"
+   ]
+  }
+ },
+ {
+  "id": "rocket",
+  "title": "Tên lửa",
+  "no": 13,
+  "icon": "rocket",
+  "files": {
+   "rocket": "Tên lửa 1",
+   "xanh": "Tên lửa 2",
+   "com": "Tên lửa 3",
+   "tim": "Tên lửa 4"
+  }
+ },
+ {
+  "id": "balloon",
+  "title": "Bóng bay",
+  "no": 14,
+  "icon": "balloon",
+  "files": {
+   "balloon": "Bóng bay 1",
+   "bong-2": "Bóng bay 2",
+   "bong-3": "Bóng bay 3",
+   "bong-4": "Bóng bay 4",
+   "bong-5": "Bóng bay 5",
+   "bong-6": "Bóng bay 6"
+  }
+ },
+ {
+  "id": "bomb",
+  "title": "Bom số",
+  "no": 15,
+  "icon": "bomb",
+  "files": {
+   "bomb": "Bom tinh nghịch"
+  }
+ },
+ {
+  "id": "farm",
+  "title": "Bắt gà 3D",
+  "no": 16,
+  "icon": "farm",
+  "files": {
+   "farm": "Gà mái",
+   "ga-trong": "Gà trống",
+   "nong-dan": "Bác nông dân"
+  }
+ },
+ {
+  "id": "box",
+  "title": "Hộp bí mật",
+  "no": 19,
+  "icon": "box",
+  "files": {
+   "box": "Hộp quà 1",
+   "qua-2": "Hộp quà 2",
+   "qua-3": "Hộp quà 3",
+   "qua-4": "Hộp quà 4"
+  }
+ },
+ {
+  "id": "group",
+  "title": "Chia nhóm",
+  "no": 20,
+  "icon": "bear",
+  "files": {
+   "bear": "Gấu mật",
+   "bunny": "Thỏ kem",
+   "cat": "Mèo cam",
+   "penguin": "Cánh cụt"
+  }
+ },
+ {
+  "id": "lotto",
+  "title": "Quay số",
+  "no": 21,
+  "icon": "lotto",
+  "files": {
+   "lotto": "Lồng quay số"
+  }
+ },
+ {
+  "id": "guess",
+  "title": "Đoán số",
+  "no": 22,
+  "icon": "guess",
+  "files": {
+   "guess": "Kính lúp thám tử"
+  }
+ },
+ {
+  "id": "dice",
+  "title": "Xúc xắc",
+  "no": 23,
+  "icon": "dice",
+  "files": {
+   "dice": "Xúc xắc"
+  }
+ },
+ {
+  "id": "scratch",
+  "title": "Cào thẻ",
+  "no": 24,
+  "icon": "scratch",
+  "files": {
+   "scratch": "Vé ngôi sao"
+  }
+ }
+]

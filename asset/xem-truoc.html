@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học sinh chibi · Lớp Học Vui Vẻ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff9ec;color:#282039;font:16px "Segoe UI",sans-serif}
+main{max-width:1400px;padding:clamp(14px,3vw,44px);margin:auto}
+header,nav,fieldset,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer{justify-content:space-between}
+h1{font-size:clamp(28px,4vw,42px);margin:3px 0 0;letter-spacing:-.035em}
+b{font-size:13px;color:#704ab4;letter-spacing:.11em}
+a{color:#5634a1;text-underline-offset:4px}
+header a{font-weight:700}
+nav{margin:22px 0 18px;justify-content:space-between}
+fieldset{border:none;padding:0;margin:0;gap:4px}
+label{position:relative;cursor:pointer;display:inline-flex}
+input{position:absolute;opacity:0}
+span{display:block;padding:9px 14px;border-radius:20px;font-weight:650;font-size:14px;background:#ede8e2}
+input:checked+span{background:#312849;color:#fff}
+input:focus-visible+span{outline:3px solid #e87914;outline-offset:2px}
+section{--size:140px;--bg:#fffefa;--ink:#33284b;--edge:#e7ded3;--link:#61479f;background:var(--bg);color:var(--ink);overflow:auto;max-height:76vh;border-radius:20px;border:2px solid var(--edge)}
+main:has(#dark:checked) section{--bg:#24264d;--ink:white;--edge:#414471;--link:#ffdb84}
+main:has(#small:checked) section{--size:40px}
+main:has(#medium:checked) section{--size:80px}
+table{border-spacing:0;width:100%;text-align:center}
+th{background:var(--bg);position:sticky;left:0;padding:12px 8px;z-index:1}
+thead th{top:0;left:auto;z-index:2}
+thead th:first-child{left:0;z-index:3}
+tbody th{text-align:left;padding-left:16px}
+th,td{border-bottom:1px solid var(--edge)}
+th:first-child{border-right:1px solid var(--edge);min-width:112px}
+small{display:block;font-size:12px;font-weight:500;opacity:.76;margin-top:3px}
+td{padding:7px 2px 10px}
+img{display:block;margin:auto;width:var(--size);height:auto}
+td a{color:var(--link);font-size:12px;font-weight:650;text-decoration:none;display:inline-block;padding:3px 5px}
+td a:first-child{display:block;padding:0}
+td a:hover{text-decoration:underline}
+td:hover{background:#9994bd1a}
+footer{font-size:14px;padding-top:16px;color:#615870}
+@media(max-width:620px){th:first-child{min-width:90px}tbody th{padding-left:9px}th{font-size:14px}span{padding:8px 11px}}
+</style>
+<main>
+<header><div><b>LỚP HỌC VUI VẺ &nbsp; / &nbsp; UFO &amp; TRÒ MINI</b><h1>Học sinh chibi</h1></div><a href="xem-truoc.png">Xem cả bộ trong một ảnh ↗</a></header>
+<nav aria-label="Tùy chọn xem trước">
+<fieldset aria-label="Nền">
+<label><input type="radio" name="bg" checked><span>Nền sáng</span></label>
+<label><input type="radio" name="bg" id="dark"><span>Nền tối UFO</span></label>
+</fieldset>
+<fieldset aria-label="Kích thước">
+<label><input type="radio" name="size" id="small"><span>40 px</span></label>
+<label><input type="radio" name="size" id="medium"><span>80 px</span></label>
+<label><input type="radio" name="size" checked><span>140 px</span></label>
+</fieldset></nav>
+<section tabindex="0" aria-label="Bảng nhân vật và tư thế">
+<table>
+<thead><tr><th>Tư thế</th><th scope="col">An<small>nam-01</small></th><th scope="col">Mai<small>nu-01</small></th><th scope="col">Bình<small>nam-02</small></th><th scope="col">Vy<small>nu-02</small></th><th scope="col">Khoa<small>nam-03</small></th><th scope="col">Linh<small>nu-03</small></th><th scope="col">Minh<small>nam-04</small></th><th scope="col">Chi<small>nu-04</small></th></tr></thead>
+<tbody>
+<tr><th scope="row">Đứng<small>idle</small></th>
+<td><a href="nam-01/idle.svg"><img src="nam-01/idle.svg" alt="An · Đứng"></a><a href="nam-01/idle.svg" download>Tải SVG</a><a href="nam-01/idle.png" download>PNG</a></td>
+<td><a href="nu-01/idle.svg"><img src="nu-01/idle.svg" alt="Mai · Đứng"></a><a href="nu-01/idle.svg" download>Tải SVG</a><a href="nu-01/idle.png" download>PNG</a></td>
+<td><a href="nam-02/idle.svg"><img src="nam-02/idle.svg" alt="Bình · Đứng"></a><a href="nam-02/idle.svg" download>Tải SVG</a><a href="nam-02/idle.png" download>PNG</a></td>
+<td><a href="nu-02/idle.svg"><img src="nu-02/idle.svg" alt="Vy · Đứng"></a><a href="nu-02/idle.svg" download>Tải SVG</a><a href="nu-02/idle.png" download>PNG</a></td>
+<td><a href="nam-03/idle.svg"><img src="nam-03/idle.svg" alt="Khoa · Đứng"></a><a href="nam-03/idle.svg" download>Tải SVG</a><a href="nam-03/idle.png" download>PNG</a></td>
+<td><a href="nu-03/idle.svg"><img src="nu-03/idle.svg" alt="Linh · Đứng"></a><a href="nu-03/idle.svg" download>Tải SVG</a><a href="nu-03/idle.png" download>PNG</a></td>
+<td><a href="nam-04/idle.svg"><img src="nam-04/idle.svg" alt="Minh · Đứng"></a><a href="nam-04/idle.svg" download>Tải SVG</a><a href="nam-04/idle.png" download>PNG</a></td>
+<td><a href="nu-04/idle.svg"><img src="nu-04/idle.svg" alt="Chi · Đứng"></a><a href="nu-04/idle.svg" download>Tải SVG</a><a href="nu-04/idle.png" download>PNG</a></td></tr>
+<tr><th scope="row">Hoảng hốt<small>panic</small></th>
+<td><a href="nam-01/panic.svg"><img src="nam-01/panic.svg" alt="An · Hoảng hốt"></a><a href="nam-01/panic.svg" download>Tải SVG</a><a href="nam-01/panic.png" download>PNG</a></td>
+<td><a href="nu-01/panic.svg"><img src="nu-01/panic.svg" alt="Mai · Hoảng hốt"></a><a href="nu-01/panic.svg" download>Tải SVG</a><a href="nu-01/panic.png" download>PNG</a></td>
+<td><a href="nam-02/panic.svg"><img src="nam-02/panic.svg" alt="Bình · Hoảng hốt"></a><a href="nam-02/panic.svg" download>Tải SVG</a><a href="nam-02/panic.png" download>PNG</a></td>
+<td><a href="nu-02/panic.svg"><img src="nu-02/panic.svg" alt="Vy · Hoảng hốt"></a><a href="nu-02/panic.svg" download>Tải SVG</a><a href="nu-02/panic.png" download>PNG</a></td>
+<td><a href="nam-03/panic.svg"><img src="nam-03/panic.svg" alt="Khoa · Hoảng hốt"></a><a href="nam-03/panic.svg" download>Tải SVG</a><a href="nam-03/panic.png" download>PNG</a></td>
+<td><a href="nu-03/panic.svg"><img src="nu-03/panic.svg" alt="Linh · Hoảng hốt"></a><a href="nu-03/panic.svg" download>Tải SVG</a><a href="nu-03/panic.png" download>PNG</a></td>
+<td><a href="nam-04/panic.svg"><img src="nam-04/panic.svg" alt="Minh · Hoảng hốt"></a><a href="nam-04/panic.svg" download>Tải SVG</a><a href="nam-04/panic.png" download>PNG</a></td>
+<td><a href="nu-04/panic.svg"><img src="nu-04/panic.svg" alt="Chi · Hoảng hốt"></a><a href="nu-04/panic.svg" download>Tải SVG</a><a href="nu-04/panic.png" download>PNG</a></td></tr>
+<tr><th scope="row">Vui mừng<small>happy</small></th>
+<td><a href="nam-01/happy.svg"><img src="nam-01/happy.svg" alt="An · Vui mừng"></a><a href="nam-01/happy.svg" download>Tải SVG</a><a href="nam-01/happy.png" download>PNG</a></td>
+<td><a href="nu-01/happy.svg"><img src="nu-01/happy.svg" alt="Mai · Vui mừng"></a><a href="nu-01/happy.svg" download>Tải SVG</a><a href="nu-01/happy.png" download>PNG</a></td>
+<td><a href="nam-02/happy.svg"><img src="nam-02/happy.svg" alt="Bình · Vui mừng"></a><a href="nam-02/happy.svg" download>Tải SVG</a><a href="nam-02/happy.png" download>PNG</a></td>
+<td><a href="nu-02/happy.svg"><img src="nu-02/happy.svg" alt="Vy · Vui mừng"></a><a href="nu-02/happy.svg" download>Tải SVG</a><a href="nu-02/happy.png" download>PNG</a></td>
+<td><a href="nam-03/happy.svg"><img src="nam-03/happy.svg" alt="Khoa · Vui mừng"></a><a href="nam-03/happy.svg" download>Tải SVG</a><a href="nam-03/happy.png" download>PNG</a></td>
+<td><a href="nu-03/happy.svg"><img src="nu-03/happy.svg" alt="Linh · Vui mừng"></a><a href="nu-03/happy.svg" download>Tải SVG</a><a href="nu-03/happy.png" download>PNG</a></td>
+<td><a href="nam-04/happy.svg"><img src="nam-04/happy.svg" alt="Minh · Vui mừng"></a><a href="nam-04/happy.svg" download>Tải SVG</a><a href="nam-04/happy.png" download>PNG</a></td>
+<td><a href="nu-04/happy.svg"><img src="nu-04/happy.svg" alt="Chi · Vui mừng"></a><a href="nu-04/happy.svg" download>Tải SVG</a><a href="nu-04/happy.png" download>PNG</a></td></tr>
+<tr><th scope="row">Buồn<small>sad</small></th>
+<td><a href="nam-01/sad.svg"><img src="nam-01/sad.svg" alt="An · Buồn"></a><a href="nam-01/sad.svg" download>Tải SVG</a><a href="nam-01/sad.png" download>PNG</a></td>
+<td><a href="nu-01/sad.svg"><img src="nu-01/sad.svg" alt="Mai · Buồn"></a><a href="nu-01/sad.svg" download>Tải SVG</a><a href="nu-01/sad.png" download>PNG</a></td>
+<td><a href="nam-02/sad.svg"><img src="nam-02/sad.svg" alt="Bình · Buồn"></a><a href="nam-02/sad.svg" download>Tải SVG</a><a href="nam-02/sad.png" download>PNG</a></td>
+<td><a href="nu-02/sad.svg"><img src="nu-02/sad.svg" alt="Vy · Buồn"></a><a href="nu-02/sad.svg" download>Tải SVG</a><a href="nu-02/sad.png" download>PNG</a></td>
+<td><a href="nam-03/sad.svg"><img src="nam-03/sad.svg" alt="Khoa · Buồn"></a><a href="nam-03/sad.svg" download>Tải SVG</a><a href="nam-03/sad.png" download>PNG</a></td>
+<td><a href="nu-03/sad.svg"><img src="nu-03/sad.svg" alt="Linh · Buồn"></a><a href="nu-03/sad.svg" download>Tải SVG</a><a href="nu-03/sad.png" download>PNG</a></td>
+<td><a href="nam-04/sad.svg"><img src="nam-04/sad.svg" alt="Minh · Buồn"></a><a href="nam-04/sad.svg" download>Tải SVG</a><a href="nam-04/sad.png" download>PNG</a></td>
+<td><a href="nu-04/sad.svg"><img src="nu-04/sad.svg" alt="Chi · Buồn"></a><a href="nu-04/sad.svg" download>Tải SVG</a><a href="nu-04/sad.png" download>PNG</a></td></tr>
+<tr><th scope="row">Bịt mắt<small>blind</small></th>
+<td><a href="nam-01/blind.svg"><img src="nam-01/blind.svg" alt="An · Bịt mắt"></a><a href="nam-01/blind.svg" download>Tải SVG</a><a href="nam-01/blind.png" download>PNG</a></td>
+<td><a href="nu-01/blind.svg"><img src="nu-01/blind.svg" alt="Mai · Bịt mắt"></a><a href="nu-01/blind.svg" download>Tải SVG</a><a href="nu-01/blind.png" download>PNG</a></td>
+<td><a href="nam-02/blind.svg"><img src="nam-02/blind.svg" alt="Bình · Bịt mắt"></a><a href="nam-02/blind.svg" download>Tải SVG</a><a href="nam-02/blind.png" download>PNG</a></td>
+<td><a href="nu-02/blind.svg"><img src="nu-02/blind.svg" alt="Vy · Bịt mắt"></a><a href="nu-02/blind.svg" download>Tải SVG</a><a href="nu-02/blind.png" download>PNG</a></td>
+<td><a href="nam-03/blind.svg"><img src="nam-03/blind.svg" alt="Khoa · Bịt mắt"></a><a href="nam-03/blind.svg" download>Tải SVG</a><a href="nam-03/blind.png" download>PNG</a></td>
+<td><a href="nu-03/blind.svg"><img src="nu-03/blind.svg" alt="Linh · Bịt mắt"></a><a href="nu-03/blind.svg" download>Tải SVG</a><a href="nu-03/blind.png" download>PNG</a></td>
+<td><a href="nam-04/blind.svg"><img src="nam-04/blind.svg" alt="Minh · Bịt mắt"></a><a href="nam-04/blind.svg" download>Tải SVG</a><a href="nam-04/blind.png" download>PNG</a></td>
+<td><a href="nu-04/blind.svg"><img src="nu-04/blind.svg" alt="Chi · Bịt mắt"></a><a href="nu-04/blind.svg" download>Tải SVG</a><a href="nu-04/blind.png" download>PNG</a></td></tr>
+<tr><th scope="row">Chạy<small>run</small></th>
+<td><a href="nam-01/run.svg"><img src="nam-01/run.svg" alt="An · Chạy"></a><a href="nam-01/run.svg" download>Tải SVG</a><a href="nam-01/run.png" download>PNG</a></td>
+<td><a href="nu-01/run.svg"><img src="nu-01/run.svg" alt="Mai · Chạy"></a><a href="nu-01/run.svg" download>Tải SVG</a><a href="nu-01/run.png" download>PNG</a></td>
+<td><a href="nam-02/run.svg"><img src="nam-02/run.svg" alt="Bình · Chạy"></a><a href="nam-02/run.svg" download>Tải SVG</a><a href="nam-02/run.png" download>PNG</a></td>
+<td><a href="nu-02/run.svg"><img src="nu-02/run.svg" alt="Vy · Chạy"></a><a href="nu-02/run.svg" download>Tải SVG</a><a href="nu-02/run.png" download>PNG</a></td>
+<td><a href="nam-03/run.svg"><img src="nam-03/run.svg" alt="Khoa · Chạy"></a><a href="nam-03/run.svg" download>Tải SVG</a><a href="nam-03/run.png" download>PNG</a></td>
+<td><a href="nu-03/run.svg"><img src="nu-03/run.svg" alt="Linh · Chạy"></a><a href="nu-03/run.svg" download>Tải SVG</a><a href="nu-03/run.png" download>PNG</a></td>
+<td><a href="nam-04/run.svg"><img src="nam-04/run.svg" alt="Minh · Chạy"></a><a href="nam-04/run.svg" download>Tải SVG</a><a href="nam-04/run.png" download>PNG</a></td>
+<td><a href="nu-04/run.svg"><img src="nu-04/run.svg" alt="Chi · Chạy"></a><a href="nu-04/run.svg" download>Tải SVG</a><a href="nu-04/run.png" download>PNG</a></td></tr>
+<tr><th scope="row">Che mặt<small>hide</small></th>
+<td><a href="nam-01/hide.svg"><img src="nam-01/hide.svg" alt="An · Che mặt"></a><a href="nam-01/hide.svg" download>Tải SVG</a><a href="nam-01/hide.png" download>PNG</a></td>
+<td><a href="nu-01/hide.svg"><img src="nu-01/hide.svg" alt="Mai · Che mặt"></a><a href="nu-01/hide.svg" download>Tải SVG</a><a href="nu-01/hide.png" download>PNG</a></td>
+<td><a href="nam-02/hide.svg"><img src="nam-02/hide.svg" alt="Bình · Che mặt"></a><a href="nam-02/hide.svg" download>Tải SVG</a><a href="nam-02/hide.png" download>PNG</a></td>
+<td><a href="nu-02/hide.svg"><img src="nu-02/hide.svg" alt="Vy · Che mặt"></a><a href="nu-02/hide.svg" download>Tải SVG</a><a href="nu-02/hide.png" download>PNG</a></td>
+<td><a href="nam-03/hide.svg"><img src="nam-03/hide.svg" alt="Khoa · Che mặt"></a><a href="nam-03/hide.svg" download>Tải SVG</a><a href="nam-03/hide.png" download>PNG</a></td>
+<td><a href="nu-03/hide.svg"><img src="nu-03/hide.svg" alt="Linh · Che mặt"></a><a href="nu-03/hide.svg" download>Tải SVG</a><a href="nu-03/hide.png" download>PNG</a></td>
+<td><a href="nam-04/hide.svg"><img src="nam-04/hide.svg" alt="Minh · Che mặt"></a><a href="nam-04/hide.svg" download>Tải SVG</a><a href="nam-04/hide.png" download>PNG</a></td>
+<td><a href="nu-04/hide.svg"><img src="nu-04/hide.svg" alt="Chi · Che mặt"></a><a href="nu-04/hide.svg" download>Tải SVG</a><a href="nu-04/hide.png" download>PNG</a></td></tr>
+</tbody></table></section>
+<footer><div>Chọn hình để mở bản lớn. Tên các bạn chỉ dùng để minh họa.</div><div>PNG 512 × 512 px &nbsp; · &nbsp; SVG &nbsp; · &nbsp; Nền trong suốt</div></footer>
+</main></html>

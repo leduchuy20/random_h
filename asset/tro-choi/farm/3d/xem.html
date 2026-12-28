@@ -1,0 +1,45 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bắt gà 3D · Nông trại</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf9f0;color:#1f362d;font:16px "Segoe UI",sans-serif}
+main{max-width:1540px;margin:auto;padding:0 3.5vw}
+header,footer,nav,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding:20px 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,34px)}h1,h2{letter-spacing:-.04em}
+h2{font-size:24px}h3{grid-column:1/-1;color:#526347;font-size:15px}
+a{color:#21533e;text-underline-offset:4px;font-weight:650}
+#wrap{display:grid;grid-template-columns:1fr minmax(294px,26%);gap:24px;align-items:start}
+#stage{border-radius:22px;overflow:hidden;background:white;border:1px solid #d9d8c9;position:relative}
+canvas{display:block;height:clamp(315px,60vh,730px);width:100%;cursor:grab;touch-action:none;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+#status{position:absolute;left:16px;top:18px;padding:7px 12px;border-radius:8px;background:#fff9e7}
+#bar{padding:15px 20px 17px}
+small,p{font-size:14px;color:#596553}
+#motions{justify-content:flex-start;padding-top:10px}
+button,#bar a{font:650 14px "Segoe UI";text-decoration:none;cursor:pointer;border:1px solid #d6dccc;border-radius:10px;background:#fff;color:#234638;padding:9px 13px}
+#bar a{display:inline-block}
+button:hover,#bar a:hover{background:#e9efdb}button[aria-pressed=true],#get{background:#21543b;color:white}
+section{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:17px}
+section:first-child a{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:15px}
+section:first-child img{width:86px}
+#shelf{overflow:auto;max-height:calc(100vh - 124px);padding:0 10px 0 0;scrollbar-color:#bac1af transparent}
+#shelf a{text-decoration:none;text-align:center;background:#fff;border:2px solid #e6e6da;border-radius:14px;overflow:hidden;font-size:14px}
+#shelf span{display:block;padding:5px}
+#shelf a:hover,#shelf a[aria-current=true]{border-color:#29734c;background:#ddefd8}
+img{display:block;width:100%;max-height:126px;object-fit:cover}
+footer{padding:15px 2px}nav{gap:6px;justify-content:flex-start}
+[hidden]{display:none!important}
+@media(max-width:850px){#wrap{display:block}#shelf{max-height:none;padding:0}section{grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}img{object-fit:contain;background:#f3f0dc}header{padding:13px 0}canvas{height:min(48vh,85vw)}#bar{padding:10px 12px}h2{font-size:20px}button,#bar a{padding:8px 10px}footer{padding:12px 0}footer p{font-size:13px}}
+</style></head><body>
+<main><header><h1>Nông trại · Bắt gà 3D</h1><a href="../../xem-truoc.html#farm">← Thư viện trò chơi</a></header>
+<div id="wrap"><div>
+<div id="stage">
+<canvas id="view" tabindex="0" aria-label="Dùng phím mũi tên để xoay, cộng hoặc trừ để thu phóng."></canvas>
+<span id="status">Đang dựng cảnh…</span>
+<div id="bar"><div class="row"><div><h2 id="title">Nông trại</h2><small id="count"></small></div>
+<nav><a id="picture" href="toan-canh.png" target="_blank">Xem PNG</a><button id="get" hidden>Tải GLB</button></nav></div>
+<nav id="motions" aria-label="Động tác" hidden></nav></div></div>
+<footer><nav><button id="out" aria-label="Thu nhỏ">−</button><button id="in" aria-label="Phóng to">+</button><button id="auto">Tự xoay</button><button id="home">Góc ban đầu</button></nav>
+<p>Kéo để xoay · Cuộn hoặc chụm hai ngón để thu phóng</p></footer>
+</div><aside id="shelf" aria-label="Danh sách mô hình"></aside></div></main>
+<script src="three.min.js"></script><script src="models.js"></script><script src="view.js"></script></body></html>
