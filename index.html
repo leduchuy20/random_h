@@ -2727,10 +2727,10 @@ TABS.duck = { onShow:()=>Duck.onShow(), primary:()=>Duck.start() };
    Thêm loại mới: thêm vào MOB, thêm một đoạn trong Marble.build (S + MOB_SEC), rồi ĐO LẠI thời gian (xem CLAUDE.md). */
 const MOB_INK='#27203c';
 const MOB_SEC={                                    // đoạn đường: [thời gian bi dẫn đầu đi qua (giây, đo bằng mô phỏng), tên hiện lên khi bi tới nơi]
-  pegs:[1.7,'📍 Rừng cọc'], zigzag:[3.1,'🍭 Dốc kẹo'], bumpers:[1.85,'🐱 Vườn nảy'], funnel:[1.65,'🌀 Phễu quạt'],
-  gears:[1.3,'⚙️ Bánh răng'], hammers:[1.35,'🔨 Búa lắc'], springs:[1.4,'🦘 Lò xo'], gloves:[1.15,'🥊 Găng đấm'], magnets:[1.8,'🧲 Nam châm'], gate:[1.7,'🚧 Cổng chắn'],
-  portals:[0.9,'🌀 Cổng dịch chuyển'], doors:[1.2,'🚪 Cửa kẹp'], spikes:[1.3,'😈 Bóng gai'], seesaws:[1.85,'⚖️ Bập bênh'], belts:[2.25,'🛝 Băng chuyền'],
-  mills:[1.35,'🎡 Cối xay'], wind:[1.35,'💨 Quạt gió'], lanes:[0.95,'🎲 Ba làn may rủi'], bricks:[1.55,'🧱 Tường gạch'] };
+  pegs:[2.05,'📍 Rừng cọc'], zigzag:[3.05,'🍭 Dốc kẹo'], bumpers:[1.85,'🐱 Vườn nảy'], funnel:[1.7,'🌀 Phễu quạt'],
+  gears:[1.4,'⚙️ Bánh răng'], hammers:[1.35,'🔨 Búa lắc'], springs:[1.45,'🦘 Lò xo'], gloves:[1.2,'🥊 Găng đấm'], magnets:[1.8,'🧲 Nam châm'], gate:[1.8,'🚧 Cổng chắn'],
+  portals:[0.95,'🌀 Cổng dịch chuyển'], doors:[1.3,'🚪 Cửa kẹp'], spikes:[1.4,'😈 Bóng gai'], seesaws:[1.85,'⚖️ Bập bênh'], belts:[2.3,'🛝 Băng chuyền'],
+  mills:[1.45,'🎡 Cối xay'], wind:[1.5,'💨 Quạt gió'], lanes:[0.95,'🎲 Ba làn may rủi'], bricks:[1.5,'🧱 Tường gạch'] };
 const mobCap=(c,x1,y1,x2,y2,w,col)=>{ c.lineCap='round'; c.lineWidth=w+5; c.strokeStyle=MOB_INK; c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); c.lineWidth=w; c.strokeStyle=col; c.stroke(); };
 const mobDot=(c,x,y,r,col)=>{ c.fillStyle=col; c.strokeStyle=MOB_INK; c.lineWidth=2.5; c.beginPath(); c.arc(x,y,r,0,7); c.fill(); c.stroke(); };
 const mobSpring=(c,x1,y1,x2,y2,w,n=5)=>{ const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy)||1, nx=-dy/L*w, ny=dx/L*w; c.lineCap=c.lineJoin='round';
@@ -2810,32 +2810,34 @@ const MOB={
       if(o.hp===1 && o.hp0>1){ c.lineWidth=2; c.beginPath(); c.moveTo(-8,-q); c.lineTo(-2,-2); c.lineTo(-7,3); c.lineTo(0,q); c.moveTo(-2,-2); c.lineTo(9,1); c.stroke(); } c.restore(); } }
 };
 /* nêm gạt ở hai tường (độ sâu trong đoạn): không có thì bi trượt sát tường là đi tắt qua hết chướng ngại */
-const MOB_WEDGE={hammers:[8,190],magnets:[10,150,290],portals:[10,215],spikes:[5,95,185,275],mills:[5,180],seesaws:[5,145],lanes:[0],wind:[10,160],springs:[30],doors:[]};
+const MOB_WEDGE={hammers:[8,190],magnets:[10,150,290],portals:[10,215],spikes:[0,100,205,310],mills:[5,180],seesaws:[-12,145],lanes:[0],springs:[30],doors:[]};
 /* các đoạn đường mới. y = đỉnh đoạn, trả về đáy đoạn; add(loại, {…}) thả một chướng ngại */
 const MOB_BUILD={
   gears(M,y,{L,R,W,rnd,add}){ const d=rand01()<0.5?1:-1, w=()=>rnd(1.7,2.6);
     add('gear',{x:L+150+rnd(-12,12),y:y+95,r:60,w:d*w(),a0:rnd(0,6)},60); add('gear',{x:R-150+rnd(-12,12),y:y+95,r:60,w:-d*w(),a0:rnd(0,6)},60);
     add('gear',{x:W/2+rnd(-20,20),y:y+225,r:70,w:d*w(),a0:rnd(0,6)},70); add('gear',{x:L+34,y:y+235,r:40,w:w(),a0:0},40); add('gear',{x:R-34,y:y+235,r:40,w:-w(),a0:0},40); return y+320; },
-  hammers(M,y,{L,R,rnd,add,pegs}){ const s=rand01()<0.5, mk=(x,yy,ph)=>add('hammer',{x,y:yy,L:104,S:200,hl:38,hr:33,A:rnd(0.85,1.05),om:rnd(2.7,3.4),ph},0,170);
+  hammers(M,y,{L,R,r,rnd,add,pegs}){ const e=2*r+20; const s=rand01()<0.5, mk=(x,yy,ph)=>add('hammer',{x,y:yy,L:104,S:200,hl:38,hr:33,A:rnd(0.85,1.05),om:rnd(2.7,3.4),ph},0,170);
     const ph=rnd(0,6); mk(s?L+170:R-170,y+22,ph); mk(s?R-170:L+170,y+150,ph+2+rnd(0,2));
-    for(let i=0;i<4;i++){ pegs.push({x:(s?R-40:L+40)+(s?-1:1)*(i%2)*62+rnd(-6,6),y:y+25+i*38,r:6}); pegs.push({x:(s?L+40:R-40)+(s?1:-1)*(i%2)*62+rnd(-6,6),y:y+205+i*36,r:6}); } return y+350; },
-  springs(M,y,{L,R,W,rnd,add}){ const w=50, g=(R-L-3*2*(w+12))/4; for(let i=0;i<3;i++) add('spring',{x:L+g*(i+1)+(w+12)*(2*i+1)+rnd(-10,10),y:y+150+(i===1?24:0),w,rr:12,sec:y},20); return y+270; },
+    for(let i=0;i<3;i++) pegs.push({x:(s?R-e:L+e)+(s?-1:1)*(i%2)*62+rnd(-5,5),y:y+75+i*44,r:6});      // cọc nằm lệch khỏi nêm tường, kẻo thành hốc giữ bi
+    for(let i=0;i<2;i++) pegs.push({x:(s?L+e:R-e)+(s?1:-1)*(i%2)*62+rnd(-5,5),y:y+270+i*44,r:6}); return y+350; },
+  springs(M,y,{L,R,W,r,rnd,add}){ const w=Math.min(50,(R-L-4*(2*r+20))/6-12), g=(R-L-3*2*(w+12))/4; for(let i=0;i<3;i++) add('spring',{x:L+g*(i+1)+(w+12)*(2*i+1)+rnd(-5,5),y:y+150+(i===1?24:0),w,rr:12,sec:y},20); return y+270; },
   gloves(M,y,{L,R,W,rnd,add,pegs}){ let d=rand01()<0.5?1:-1; const T=rnd(1.9,2.3); for(let i=0;i<4;i++){ add('glove',{x0:d>0?L:R,y:y+45+i*78,d,r:27,R:rnd(170,230),T,ph:i*T*0.31+rnd(0,0.3)},30); d=-d; } for(let i=0;i<5;i++) pegs.push({x:W/2+(i%2?1:-1)*rnd(20,75),y:y+50+i*70,r:6}); return y+345; },
-  magnets(M,y,{L,R,W,rnd,add,pegs}){ const s=rand01()<0.5, a=s?L+165:R-165, b=s?R-165:L+165, ph=rnd(0,2.5); add('magnet',{x:a+rnd(-20,20),y:y+90,r:28,F:165,ph,rot:rnd(-0.5,0.5)},165); add('magnet',{x:b+rnd(-20,20),y:y+215,r:28,F:165,ph:ph+1.25,rot:rnd(-0.5,0.5)},165); add('magnet',{x:a+rnd(-30,30),y:y+340,r:28,F:165,ph:ph+0.6,rot:rnd(-0.5,0.5)},165);
-    for(let i=0;i<7;i++) pegs.push({x:(i%2?b:a)+(i%2?1:-1)*0+rnd(-95,95),y:y+(i%2?60+i*12:185+i*14),r:6}); return y+410; },
+  magnets(M,y,{L,R,W,r,rnd,add,pegs}){ const s=rand01()<0.5, a=s?L+165:R-165, b=s?R-165:L+165, ph=rnd(0,2.5); add('magnet',{x:a+rnd(-20,20),y:y+90,r:28,F:165,ph,rot:rnd(-0.5,0.5)},165); add('magnet',{x:b+rnd(-20,20),y:y+215,r:28,F:165,ph:ph+1.25,rot:rnd(-0.5,0.5)},165); add('magnet',{x:a+rnd(-30,30),y:y+340,r:28,F:165,ph:ph+0.6,rot:rnd(-0.5,0.5)},165);
+    const hom=pegs.length, xa=[[a,90],[b,215],[a,340]];        // cọc rải thêm, không đặt sát nam châm hay sát nhau kẻo kẹp bi
+    for(let t=0;t<60 && pegs.length<hom+7;t++){ const x=rnd(L+2*r+14,R-2*r-14), q=rnd(50,370); if(xa.every(([X,Y])=>Math.hypot(X-x,Y-q)>66+2*r) && pegs.slice(hom).every(p=>Math.hypot(p.x-x,p.y-y-q)>2*r+22)) pegs.push({x,y:y+q,r:6}); } return y+410; },
   gate(M,y,{L,R,W,r,rnd,add,seg,pegs}){ const gap=Math.max(6*r,74), cx=W/2+rnd(-110,110); seg(L,y+15,cx-gap/2,y+135); seg(R,y+15,cx+gap/2,y+135); M.woodLast(2);
-    add('gate',{cx,y:y+158,w:gap/2+14,d:rand01()<0.5?1:-1,T:2.1,open:0.75,ph:rnd(0,2.1),e:0},20); for(let i=0;i<5;i++) pegs.push({x:cx-100+i*50+rnd(-6,6),y:y+225+(i%2)*26,r:6}); return y+285; },
+    add('gate',{cx,y:y+158,w:gap/2+14,d:rand01()<0.5?1:-1,T:2.1,open:0.75,ph:rnd(0,2.1),e:0},20); const st=Math.max(50,2*r+22); for(let i=-2;i<=2;i++) pegs.push({x:cx+i*st+rnd(-5,5),y:y+225+(i&1)*30,r:6}); return y+290; },
   portals(M,y,{L,R,W,rnd,add,pegs}){ const to=[{x:L+130,y:y+300},{x:R-130,y:y+300},{x:W/2+rnd(-40,40),y:y+330}], back={x:W/2,y:y-10};
     for(const x of [L+95,W/2,R-95]) add('portal',{x:x+rnd(-15,15),y:y+85+(x===W/2?40:0),r:36,to,back,sec:y},36); for(const p of to) add('portal',{x:p.x,y:p.y,r:34,out:1},34);
     for(let i=0;i<9;i++) pegs.push({x:L+50+i*58+rnd(-6,6),y:y+195+(i%2)*32,r:6}); return y+385; },
   doors(M,y,{L,R,W,rnd,add}){ const cx=W/2+rnd(-70,70), om=rnd(2.6,3.2), ph=rnd(0,6); add('door',{d:1,xw:L,ya:y+20,yb:y+140,xi:cx-7,A:95,om,ph},0,190); add('door',{d:-1,xw:R,ya:y+20,yb:y+140,xi:cx+7,A:95,om,ph},0,190); return y+270; },
-  spikes(M,y,{W,rnd,add}){ for(let i=0;i<4;i++) add('spike',{cx:W/2+rnd(-30,30),y:y+55+i*88,r:33,A:rnd(150,205),om:rnd(1.7,2.5)*(i%2?1:-1),ph:rnd(0,6)},36); return y+375; },
-  seesaws(M,y,{L,R,W,rnd,add}){ add('seesaw',{x:L+150,y:y+70,l:92,a:rnd(-0.15,0.15),av:0},60); add('seesaw',{x:R-150,y:y+70,l:92,a:rnd(-0.15,0.15),av:0},60); add('seesaw',{x:W/2+rnd(-30,30),y:y+215,l:112,a:rnd(-0.15,0.15),av:0},65); return y+330; },
+  spikes(M,y,{W,r,rnd,add}){ const st=Math.max(88,72+2*r); for(let i=0;i<4;i++) add('spike',{cx:W/2+rnd(-30,30),y:y+55+i*st,r:33,A:rnd(140,212-2*r),om:rnd(1.7,2.5)*(i%2?1:-1),ph:rnd(0,6)},36); return y+111+3*st; },
+  seesaws(M,y,{L,R,W,rnd,add}){ add('seesaw',{x:L+158,y:y+70,l:84,a:rnd(-0.15,0.15),av:0},60); add('seesaw',{x:R-158,y:y+70,l:84,a:rnd(-0.15,0.15),av:0},60); add('seesaw',{x:W/2+rnd(-30,30),y:y+215,l:112,a:rnd(-0.15,0.15),av:0},65); return y+330; },
   belts(M,y,{L,R,rnd,add}){ const len=375, d=rand01()<0.5?1:-1, mk=(yy,d)=>{ const a=d>0?L+9:R-9; add('belt',{y:yy+13,x1:a,y1_:yy,x2:a+d*len,y2_:yy+26,v:rnd(330,430)},30); }; mk(y+45,d); mk(y+165,-d); return y+265; },
   mills(M,y,{L,R,W,rnd,add}){ const d=rand01()<0.5?1:-1; add('mill',{x:L+145,y:y+100,n:3,l:74,w:d*rnd(2,3),a0:rnd(0,6)},80); add('mill',{x:R-145,y:y+100,n:4,l:74,w:-d*rnd(2,3),a0:rnd(0,6)},80); add('mill',{x:W/2+rnd(-25,25),y:y+245,n:rand01()<0.5?3:4,l:82,w:d*rnd(2,3),a0:rnd(0,6)},88); return y+355; },
-  wind(M,y,{L,R,rnd,add,pegs}){ const d=rand01()<0.5?1:-1; add('wind',{x:d>0?L:R,d,ya:y+20,yb:y+270,ph:rnd(0,6)},0,275); for(let i=0;i<5;i++) for(let x=L+58+(i%2)*38;x<R-40;x+=76) pegs.push({x:x+rnd(-6,6),y:y+50+i*50,r:6}); return y+300; },
+  wind(M,y,{L,R,rnd,add,hang}){ const d=rand01()<0.5?1:-1; add('wind',{x:d>0?L:R,d,ya:y+20,yb:y+270,ph:rnd(0,6)},0,275); for(let i=0;i<5;i++){ const q=[]; for(let x=L+66+(i%2)*38;x<R-30;x+=76) q.push(x+rnd(-5,5)); hang(y+50+i*52,q,6); } return y+310; },
   lanes(M,y,{L,R,rnd,add,seg}){ const w=(R-L)/3, k=shuffle(['boost','slime','cone']); for(const i of [1,2]) seg(L+w*i,y+40,L+w*i+0.01,y+280);
-    k.forEach((q,i)=>{ const cx=L+w*(i+0.5); if(q==='boost') for(let j=0;j<3;j++) add('boost',{x:cx,y:y+90+j*70,w:46},30); else if(q==='slime') add('slime',{x1:L+w*i+(i?3:0),x2:L+w*(i+1)-(i<2?3:0)},85,275); else for(let j=0;j<5;j++) add('cone',{x:cx+(j%2?1:-1)*rnd(28,50),y:y+75+j*44},24); }); return y+310; },
+    k.forEach((q,i)=>{ const cx=L+w*(i+0.5); if(q==='boost') for(let j=0;j<3;j++) add('boost',{x:cx,y:y+90+j*70,w:46},30); else if(q==='slime') add('slime',{x1:L+w*i+(i?3:0),x2:L+w*(i+1)-(i<2?3:0)},85,275); else for(let j=0;j<5;j++) for(const e of j%2?[0]:[-1,1]) add('cone',{x:cx+e*(w/2-10)+(e?0:rnd(-6,6)),y:y+70+j*48},24); }); return y+310; },
   bricks(M,y,{L,R,add}){ const n=7, w=(R-L)/n, C=['#ff81ad','#ffd448','#40dbc4','#70adfa','#ffad5f']; for(let j=0;j<3;j++) for(let i=0;i<n;i++){ const hp=1+rint(3); add('brick',{x:L+w*(i+0.5),y:y+60+j*30,w:w/2-13,rr:12,hp,hp0:hp,c:C[(i+j*2)%5]},14); } return y+215; }
 };
 const Marble = {
@@ -2885,7 +2887,7 @@ const Marble = {
   /* ---------- đường đua: chuỗi đoạn ngẫu nhiên, số đoạn theo thời gian đã chỉnh ---------- */
   build(){
     const W=this.W, L=18, R=W-18, n=this.entrants.length;
-    const r=this.r = n>40 ? 8 : n>20 ? 9 : n>12 ? 10.5 : 12;
+    const r=this.r = n>40 ? 11 : n>20 ? 13 : n>12 ? 15.5 : 18;
     const rnd=(a,b)=>a+rand01()*(b-a);
     const segs=[], pegs=[], bumps=[], spins=[], obs=[], all=$('#marbleObs').value!=='classic';
     this.VT=all ? 340 : 430;                          // nhiều trò hay để xem → bi rơi chậm lại một chút
@@ -2894,11 +2896,14 @@ const Marble = {
     this.gateY=150;
     let y=this.gateY+30;
     // 3 hàng cọc "xáo trộn" ngay dưới cửa: trộn vị trí xuất phát trước đoạn chướng ngại đầu tiên
-    for(let i=0;i<5;i++){ const yy=y+25+i*40, off=(i%2)*22+rnd(0,22); for(let x=L+16+off; x<R-10; x+=44) pegs.push({x, y:yy, r:5}); }
-    y+=25+5*40+10;
+    // một hàng cọc; khe sát tường mà hẹp hơn viên bi thì bắc nêm dẫn bi qua, không để bi mắc lại
+    const hang=(yy,xs,pr)=>{ xs.forEach(x=>pegs.push({x,y:yy,r:pr})); if(!xs.length) return; for(const [w,x] of [[L,Math.min(...xs)],[R,Math.max(...xs)]]){ const g=Math.abs(x-w); if(g>pr+4 && g<pr+2*r+6) seg(w,yy-g*1.05,x,yy-pr+2); } };
+    const dx=Math.max(44,2*r+22), dy=Math.max(40,r+28);          // khe giữa hai cọc luôn rộng hơn viên bi
+    for(let i=0;i<5;i++){ const yy=y+25+i*dy, off=(i%2)*dx/2+rnd(0,dx/2); const q=[]; for(let x=L+16+off; x<R-10; x+=dx) q.push(x); hang(yy,q,5); }
+    y+=25+5*dy+10;
     const T=Dur.get('marble'); this.builtT=T;
     // thời gian ước tính bi dẫn đầu đi qua mỗi loại đoạn (đo bằng mô phỏng) → ghép đoạn cho khớp T
-    const EST=all ? Object.fromEntries(Object.entries(MOB_SEC).map(([k,v])=>[k,v[0]])) : {zigzag:4.7, pegs:2.4, funnel:1.6, bumpers:1.6}, kinds=Object.keys(EST);
+    const EST=all ? Object.fromEntries(Object.entries(MOB_SEC).map(([k,v])=>[k,v[0]])) : {zigzag:4.45, pegs:2.85, funnel:1.55, bumpers:1.6}, kinds=Object.keys(EST);
     let order=[], est=1.6, bag=[];
     while(true){
       if(!bag.length){ bag=shuffle(kinds); if(order.length && bag[0]===order[order.length-1]) bag.push(bag.shift()); }
@@ -2910,8 +2915,8 @@ const Marble = {
     const S={
       pegs:(y)=>{   // rừng cọc so le
         const rows=all?6:9;
-        for(let i=0;i<rows;i++){ const yy=y+30+i*46, off=(i%2)*28; for(let x=L+30+off; x<R-20; x+=56) pegs.push({x:x+rnd(-5,5), y:yy+rnd(-4,4), r:6}); }
-        return y+30+rows*46+20;
+        for(let i=0;i<rows;i++){ const st=Math.max(56,2*r+30), dy=Math.max(46,2*r+18), q=[]; for(let x=L+30+(i%2)*st/2; x<R-20; x+=st) q.push(x+rnd(-5,5)); hang(y+30+i*dy+rnd(-4,4),q,6); }
+        return y+30+rows*Math.max(46,2*r+18)+20;
       },
       zigzag:(y)=>{ // dốc zigzag
         let dir=rand01()<0.5?1:-1; const len=(R-L)*0.66;
@@ -2921,11 +2926,11 @@ const Marble = {
       bumpers:(y)=>{ // nấm nảy
         const h=520, list=[]; let tries=0;
         while(list.length<7 && tries<500){ tries++;
-          const br=rnd(24,34), bx=rnd(L+br+40,R-br-40), by=rnd(y+br+30,y+h-br-30);
+          const br=rnd(24,34), bx=rnd(L+br+Math.max(40,2*r+10),R-br-Math.max(40,2*r+10)), by=rnd(y+br+30,y+h-br-30);
           if(list.every(b=>Math.hypot(b.x-bx,b.y-by)>b.r+br+4*r+10)) list.push({x:bx,y:by,r:br,hit:0});
         }
         bumps.push(...list);
-        for(let i=0;i<10;i++){ const px=rnd(L+30,R-30), py=rnd(y+20,y+h-20); if(list.every(b=>Math.hypot(b.x-px,b.y-py)>b.r+3*r)) pegs.push({x:px,y:py,r:5}); }
+        for(let i=0;i<10;i++){ const px=rnd(L+2*r+12,R-2*r-12), py=rnd(y+20,y+h-20); if(list.every(b=>Math.hypot(b.x-px,b.y-py)>b.r+3*r) && pegs.every(p=>Math.hypot(p.x-px,p.y-py)>2*r+16)) pegs.push({x:px,y:py,r:5}); }
         return y+h;
       },
       funnel:(y)=>{ // phễu + cánh quạt xoay
@@ -2935,7 +2940,7 @@ const Marble = {
         return y+370;
       }
     };
-    const tool={L,R,W,r,rnd,seg,pegs, /* vùng chạm: y ± up, hoặc y+up … y+down */ add:(k,o,up,down)=>{ const c=o.y??y; obs.push(Object.assign(o,{k, y0:down==null?c-up:c+up, y1:c+(down??up)})); }};
+    const tool={L,R,W,r,rnd,seg,pegs, /* vùng chạm: y ± up, hoặc y+up … y+down */ hang, add:(k,o,up,down)=>{ const c=o.y??y; obs.push(Object.assign(o,{k, y0:down==null?c-up:c+up, y1:c+(down??up)})); }};
     const bounds=[]; for(const k of order){ const y0=y; y=S[k] ? S[k](y) : MOB_BUILD[k](this,y,tool);
       for(const q of MOB_WEDGE[k]||[]){ const a=rnd(-6,6), b=rnd(-6,6); seg(L,y0+q+a,L+36,y0+q+a+32); seg(R,y0+q+b,R-36,y0+q+b+32); }
       bounds.push({k, y0, y1:y}); }
@@ -3219,7 +3224,7 @@ const Marble = {
       c.font=`800 ${t.length>2?m.r*0.85:m.r*1.05}px "Baloo 2",sans-serif`;
       c.lineWidth=3; c.strokeStyle='rgba(29,35,64,.9)'; c.strokeText(t,m.x,m.y+1); c.fillStyle='#fff'; c.fillText(t,m.x,m.y+1); }
       if(names && m.s.name && (showAll || top.has(m))){
-        c.font='700 13px "Baloo 2",sans-serif'; c.lineWidth=4; c.strokeStyle=art?'rgba(23,21,58,.92)':'rgba(255,255,255,.95)';
+        c.font=`700 ${Math.max(13,Math.min(16,m.r))}px "Baloo 2",sans-serif`; c.lineWidth=4; c.strokeStyle=art?'rgba(23,21,58,.92)':'rgba(255,255,255,.95)';
         c.strokeText(m.s.short||m.s.name, m.x, m.y-m.r-9); c.fillStyle=art?'#fff':'#1d2340'; c.fillText(m.s.short||m.s.name, m.x, m.y-m.r-9);
       }
     }

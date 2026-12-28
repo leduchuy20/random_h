@@ -179,13 +179,14 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 | `score` | `Score` | Bảng điểm theo lớp; sắp xếp theo STT / điểm / ít được gọi; sao chép TSV để dán vào Excel. |
 
 ### Đua bi (`Marble`) — chi tiết
-- **Thế giới:** rộng `W=600` đơn vị; canvas scale `s=min(cw/W, ch/380)`, camera theo bi dẫn đầu (`updateCam`). Tối đa 60 bi; bán kính 12 / 10.5 / 9 / 8 tùy số bi.
+- **Thế giới:** rộng `W=600` đơn vị; canvas scale `s=min(cw/W, ch/380)`, camera theo bi dẫn đầu (`updateCam`). Tối đa 60 bi; bán kính 18 / 15.5 / 13 / 11 tùy số bi (≤12 / ≤20 / ≤40 / >40; phóng to ~1,5 lần ngày 28/12/2026 vì người dùng chê bi nhỏ).
+  - **Mọi khe phải tính theo `r`:** khe giữa hai vật cố định ≥ `2r + 8`, hoặc bít hẳn. Hàng cọc dùng `hang()`: khe sát tường hẹp hơn viên bi thì tự bắc nêm dẫn. Cọc đừng đặt sát đầu nêm tường (thành hốc giữ bi).
 - **Vật lý:** `G=1400`, `SUB=4` bước con mỗi frame.
   - **Lực cản không khí ~v²** dạng ẩn (`DRAG = G/VT²`, tốc độ giới hạn `VT=430`, chặn `VMAX=750`) để bi không lao vụt qua đoạn trống.
   - Va chạm bi–đoạn thẳng (dốc, tường; cánh quạt quay có tính vận tốc bề mặt), bi–cọc, bi–nấm (`e=1.1`, nảy mạnh) và bi–bi.
   - Vật tĩnh được chia ô theo trục y (`bk`, ô 80 đơn vị) để chỉ kiểm tra va chạm ở gần.
 - **Đường đua** (`build`): cửa xuất phát → 5 hàng cọc "xáo trộn" → các đoạn ghép ngẫu nhiên từ `pegs` / `zigzag` / `bumpers` / `funnel` (phễu + cánh quạt) → vạch đích → sàn.
-  - Đoạn được ghép tới khi tổng thời gian ước tính `EST` ≈ `Dur.get('marble')`. Hiện tại `EST = {zigzag:4.7, pegs:2.4, funnel:1.6, bumpers:1.6}`, cộng 1.6s cho phần đầu.
+  - Đoạn được ghép tới khi tổng thời gian ước tính `EST` ≈ `Dur.get('marble')`. Chế độ Cổ điển: `EST = {zigzag:4.45, pegs:2.85, funnel:1.55, bumpers:1.6}`, cộng 1.6s cho phần đầu; chế độ Đủ loại lấy từ `MOB_SEC`.
   - **Đổi vật lý, đổi kích thước đoạn hoặc thêm loại đoạn thì phải đo lại `EST`** (xem Kiểm thử). Lỗi cũ: ma sát lăn quá cao làm đoạn zigzag mất 20 giây.
   - `this.bounds` lưu `y0/y1` của từng đoạn để đo.
 - **19 kiểu đoạn đường (28/12/2026, người dùng muốn nhiều chướng ngại thú vị):** `#marbleObs` = `all` *Đủ loại* (mặc định) / `classic` *Cổ điển* (4 đoạn và vật lý như trước, `VT=430`). Chế độ `all` dùng `VT=340` cho kịp xem, dốc kẹo còn 2 tầng, rừng cọc 6 hàng.
@@ -193,8 +194,8 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
   - Đoạn mới: bánh răng, búa lắc, lò xo, găng đấm, nam châm, cổng chắn, cổng dịch chuyển, cửa kẹp, bóng gai, bập bênh, băng chuyền, cối xay, quạt gió, ba làn may rủi (tăng tốc / nhớt / cọc tiêu), tường gạch vỡ.
   - Va chạm với vật chuyển động dùng `hitCirc` / `hitCap` (có vận tốc vật, trả về lực va). Bi luôn bị chặn trong hai tường. Loanh quanh > 4 giây thì `m.free` cho đi xuyên chướng ngại 0,7 giây.
   - **Bẫy:** đoạn mới mà hai bên tường trống thì bi trượt sát tường đi tắt qua hết (đo: bi thắng bám tường 3,8% → 0,6% sau khi có nêm). Bánh răng sát tường phải quay cho mặt trên hướng vào trong, không thì kẹp bi.
-  - **Thêm/sửa đoạn thì phải đo lại `MOB_SEC`:** đặt `Marble.force=['tên đoạn',…]` rồi `setup()`, lặp `advance(1/60)`, đo thời gian bi dẫn đầu qua từng `bounds`, lấy trung bình với 8/15/30/50 bi. Đo gần nhất (5–55 bi): T = 6/15/30/60 → về nhất trung vị ≈ 5,2–6,3 / 14,3–16,2 / 29,7–34 / 61–68 giây, 0 lượt quá giờ.
-  - Công bằng (4.000 cuộc, 8 bi): theo học sinh p = 0,17 (15s) và 0,25 (6s); theo chỗ xuất phát p = 0,06 và 0,04 (lệch nhẹ, chỗ được xáo ngẫu nhiên nên không ảnh hưởng học sinh nào).
+  - **Thêm/sửa đoạn thì phải đo lại `MOB_SEC`:** đặt `Marble.force=['tên đoạn',…]` rồi `setup()`, lặp `advance(1/60)`, đo thời gian bi dẫn đầu qua từng `bounds`, lấy trung bình với 8/15/30/50 bi. Đo gần nhất (5–55 bi): T = 6/15/30/60 → về nhất trung vị ≈ 5,4–6,7 / 14,3–16,8 / 29,8–33,3 / 60,6–68,7 giây, 0 lượt quá giờ.
+  - Công bằng sau khi phóng to bi (8 bi): theo học sinh p = 0,11 (15s, 12.000 cuộc), 0,18 (6s), 0,55 (Cổ điển). Theo chỗ xuất phát thì lệch (p < 0,001, chỗ tốt nhất hơn chỗ kém nhất ~1,3–1,5 lần) nhưng chỗ được xáo ngẫu nhiên mỗi lượt nên không ảnh hưởng học sinh nào.
 - **Công bằng:**
   - chỗ xuất phát được `shuffle`, rải đều trong 60% giữa bề ngang (sát tường thì bi chậm);
   - có lệch vị trí ngẫu nhiên và `kick()` lúc mở cửa.
