@@ -9,7 +9,12 @@ HINH = {f'{n}-0{i}/{p}': f'{n}-0{i}/{p}' for n in ('nam', 'nu') for i in range(1
         for p in ('idle', 'panic', 'happy', 'sad', 'blind', 'run', 'hide')}
 TRO = {'ufo': 'ufo quet nen', 'fish': 'fish map noc hong thuyen moc nen', 'balloon': 'balloon bong-2 bong-3 bong-4 bong-5 bong-6 nen',
        'dino': 'dino no-ne banh nen', 'rocket': 'rocket xanh com tim nen', 'torch': 'torch nen', 'card': 'card nen', 'blind': 'nen',
-       'light': 'light dung nen', 'cat': 'cat chuot pho-mai nen', 'bee': 'bee hoa-1 hoa-2 hoa-3 hoa-4 hoa-5 nen'}
+       'light': 'light dung nen', 'cat': 'cat chuot pho-mai nen', 'bee': 'bee hoa-1 hoa-2 hoa-3 hoa-4 hoa-5 nen',
+       # GĐ3: các trò chính
+       'claw': 'bear bunny cat penguin dino pig chick octo frog cang may nen', 'duck': 'duck do ngoc tim mu-ech no-hong sao-tim thuy-thu cup nen',
+       'marble': 'trong-1 chot-ngoc dem-sao dem-set dem-keo dem-meo quat-hai co-dich den-dua cong-dua cup-bi san-trong',
+       'box': 'box qua-2 qua-3 qua-4 nen', 'group': 'bear bunny cat penguin nen', 'lotto': 'lotto nen', 'guess': 'guess nen',
+       'bomb': 'bomb nen', 'dice': 'nen', 'scratch': 'scratch nen'}
 for g, fs in TRO.items():
     for f in fs.split(): HINH[f'{g}/{f}'] = f'tro-choi/{g}/{f}'
 def nho(s):

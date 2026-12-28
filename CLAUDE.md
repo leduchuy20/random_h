@@ -29,7 +29,7 @@ Web app một file (`index.html`, trước 02/11/2026 tên là `tro-choi-lop-hoc
 | `score` 🏆 Bảng điểm | — | Bảng điểm |
 
 ## Files
-- `index.html`: toàn bộ app (HTML + `<style>` + `<script>` inline), khoảng 1,9 MB, trong đó ~750 KB là hình SVG nhúng (`ART_SVG`), ~57 KB là font nhúng và ~608 KB là **three.js r149** (MIT) nhúng trong một `<script>` riêng ngay trước script chính (biến toàn cục `THREE`). **Giữ nguyên dạng một file.**
+- `index.html`: toàn bộ app (HTML + `<style>` + `<script>` inline), khoảng 2,1 MB, trong đó ~940 KB là hình SVG nhúng (`ART_SVG`), ~57 KB là font nhúng và ~608 KB là **three.js r149** (MIT) nhúng trong một `<script>` riêng ngay trước script chính (biến toàn cục `THREE`). **Giữ nguyên dạng một file.**
   - **Cập nhật three.js:** `npm pack three@0.149.0`, lấy `build/three.min.js` (bản UMD cuối cùng trước khi bỏ `build/three.min.js` ở r150+; phải kiểm tra file không chứa chuỗi `</script`). Code dùng `outputEncoding` mặc định (linear) và `ColorManagement.legacyMode` mặc định nên mã màu hex hiện đúng như viết.
 - `tro-choi-lop-hoc.html`: chỉ còn là trang chuyển hướng nhỏ sang `index.html` (giữ cho đường dẫn/bookmark cũ). **Mọi sửa đổi làm trên `index.html`.**
 - `asset/`: hình gốc (SVG + PNG + mô hình 3D), **không cần đi kèm khi chơi** vì hình đang dùng đã nhúng trong `index.html`. `asset/nhung-hinh.py` nhúng SVG vào khối `ART:BEGIN…ART:END` (xem phần Hình vẽ).
@@ -286,12 +286,22 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 - Thêm trò mini mới: thêm mục vào `MINI_GAMES` và object `MINI.k` theo giao diện trên.
 
 ## Hình vẽ nhúng (`Art`) — từ 28/12/2026
-- **Lộ trình thay hình bằng `asset/`** (người dùng duyệt): ✅ GĐ1 học sinh chibi + UFO · ✅ GĐ2 10 trò mini · ⬜ GĐ3 các trò chính còn lại (claw, duck, marble, box, group, lotto, guess, dice, scratch, bomb) · ⬜ GĐ4 Bắt gà 3D (GLB trong `asset/tro-choi/farm/3d`, gà ~14.000 tam giác/con → phải làm bản nhẹ; bác nông dân kiểu người thật, lệch tông chibi). **Vòng quay, Jackpot, Rút thăm, Rubik giữ hình cũ** (người dùng bỏ 4 thư mục đó).
+- **Lộ trình thay hình bằng `asset/`** (người dùng duyệt): ✅ GĐ1 học sinh chibi + UFO · ✅ GĐ2 10 trò mini · ✅ GĐ3 mười trò chính (claw, duck, marble, box, group, lotto, guess, dice, scratch, bomb — 28/12/2026) · ⬜ **GĐ4 (việc tiếp theo)** Bắt gà 3D (GLB trong `asset/tro-choi/farm/3d`, gà ~14.000 tam giác/con → phải làm bản nhẹ; bác nông dân kiểu người thật, lệch tông chibi). **Vòng quay, Jackpot, Rút thăm, Rubik giữ hình cũ** (người dùng bỏ 4 thư mục đó).
 - **Nhúng:** `python asset/nhung-hinh.py` (chạy lại khi sửa SVG; thêm hình mới thì thêm vào `TRO`/`HINH` trong file đó). Khoá = `nam-01/idle`, `fish/noc`, `ufo/nen`… Chỉ dùng `<img>` data-URL, không chèn SVG thẳng vào trang (các file trùng id gradient).
 - **`Art.draw(c, khoá, x, y, S, {ax, ay, flip, rot, sx, sy})`**: vẽ hình 256×256 cỡ S px, điểm neo (ax, ay) đặt tại (x, y); raster một lần rồi cache. **Trả `false` khi hình chưa nạp → nơi gọi vẽ kiểu cũ** (giữ code vẽ cũ làm dự phòng).
 - **`Art.bg(c, khoá, W, H)`**: nền 1200×675, giữ nguyên % theo chiều cao, màn hẹp thì cắt hai bên. Các mốc bố cục khớp với nền: mặt nước 27,5% (`fish.wt`), đất UFO 50,5%, vạch đích 37,5% (`light.finY`), mặt trăng 23,5%, bệ phóng 88,5%, sân bóng từ 31%.
 - **Biến thể đổi bằng code** (`Art.svg`): áo đội `#do`/`#xanh`, trọng tài `card/card#0` (tay không) / `#vang`, tên lửa `#0` (không lửa).
 - **`Art.kid(c, v, pose, s, now, ph, team)`**: học sinh chibi; `Ufo.look(s).v` = `nam-01…04` / `nu-01…04` theo giới tính + hash tên. 7 tư thế trùng với `Mini.kid`.
+- **GĐ3 — cách ghép (chỉ là lớp vẽ, không đụng vật lý hay cách chọn người):**
+  - `Art.has(k)`, `Art.uri(k)` (data-URL cho CSS), `Art.tag(k, cls, alt)` (thẻ `<img>`, thiếu hình thì trả `alt`), `Art.crop(c, k, [sx,sy,sw,sh], x,y,w,h, z)` (cắt một phần nền, có cache). `Art.draw` có thêm `z` = số px thật cho một đơn vị vẽ (canvas đã `scale`, như Đua bi). Hình nạp xong thì `window` nhận sự kiện `art` (Đua bi đang đứng yên dùng để vẽ lại).
+  - **Biến thể:** `#v x,y,w,h` (viết liền: `#v19,31,222,182`) cắt viewBox · `#gian` cho kéo giãn theo khung · `marble/trong-1#h<độ>` đổi màu bi · `#0` của `claw/cang` (chỉ đầu càng), `marble/quat-hai` (chỉ trục), `guess/guess` (kính trống), `duck/nen` (bỏ mặt trời), `marble/san-trong` (nền một màu, lặp mỗi 672px), `bomb/nen` (bỏ tấm thép). Các biến thể này sửa SVG bằng regex: **sửa hình gốc thì kiểm lại**.
+  - **Trò HTML/CSS** (box, group, lotto, guess, bomb, dice): `Art.skin()` đặt class `body.art` và các biến `--nen`, `--g0…3`, `--kinh`; mọi luật CSS mới nằm dưới `.art` ở cuối `<style>`. Xóa khối `ART` thì giao diện cũ hiện lại nguyên vẹn.
+  - **Đua vịt:** `DUCK_ART` = 8 vịt [hình, màu chấm, có mũ cao]; `capCol(i)` lấy màu từ đó. Kiểu Dòng sông: trời/đồi ghép gương, trôi 45% tốc độ camera.
+  - **Đua bi:** `Marble.scene()` vẽ sân. Dốc và cánh quạt **vẽ mảnh bằng code** theo màu asset, vì vật lý coi chúng là đoạn thẳng; dùng hình dày thì bi lún vào. Nấm nảy chỉ dùng hình tròn hoặc gần tròn. `segs[].f` = máng phễu (màu gỗ).
+  - **Máy gắp thú:** `plush()` đặt tâm thân thú (128,138) vào tâm vật lý; hai ngàm vẽ bằng code để đóng mở. Mỗi loài giờ chỉ có một màu. Trong máy dùng phần lòng kính của `claw/nen`.
+  - **Chia nhóm:** `GROUP_ART` = 4 huy hiệu + 5 thú bông, 9 nhóm đầu không trùng; `Group.wait()` là màn chờ.
+  - `Modal.show` / `personModal` nhận thêm `art: 'khoá hình'` thay cho `emoji`.
+- Đã sửa lỗi cũ (28/12): mở Máy gắp thú lần đầu hay hiện "Có bạn thú văng vào lỗ" thay cho lời hướng dẫn → câu này chỉ hiện khi đang chơi.
 - Trò Câu cá: thanh trạng thái nằm dưới đáy (`#miniBox[data-g=fish]`) vì thuyền ở trên.
 - Đã sửa lỗi cũ: mở lại trang rồi chơi ngay Bóng bay/Tên lửa/Đèn xanh thì `plan()` gọi `G.home` không tồn tại → treo.
 
