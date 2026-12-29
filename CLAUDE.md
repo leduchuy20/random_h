@@ -1,11 +1,11 @@
 # CLAUDE.md — Lớp Học Vui Vẻ (trò chơi ngẫu nhiên cho lớp học)
 
 ## Tổng quan
-Web app một file (`index.html`, trước 02/11/2026 tên là `tro-choi-lop-hoc.html`) để giáo viên chiếu lên máy chiếu và gọi ngẫu nhiên học sinh hoặc số thứ tự qua **16 trò chơi + 10 trò mini**. App còn có nhiều lớp, điểm danh, bảng điểm, đồng hồ đếm ngược và xuất/nhập dữ liệu. Người dùng mở file bằng cách bấm đúp (`file://`). Không có build step, server hay framework.
+Web app một file (`index.html`, trước 02/11/2026 tên là `tro-choi-lop-hoc.html`) để giáo viên chiếu lên máy chiếu và gọi ngẫu nhiên học sinh hoặc số thứ tự qua **17 trò chơi + 10 trò mini**. App còn có nhiều lớp, điểm danh, bảng điểm, đồng hồ đếm ngược và xuất/nhập dữ liệu. Người dùng mở file bằng cách bấm đúp (`file://`). Không có build step, server hay framework.
 
 **Ngôn ngữ:** UI hoàn toàn bằng tiếng Việt có dấu. Code, tên biến và comment kỹ thuật có thể dùng tiếng Anh.
 
-**Lưới chọn trò** (`nav#tabs`, thay cho thanh tab từ 31/10): 28 thẻ `button[data-tab]` có `<i>`icon, `<b>`tên, `<small>`mô tả, xếp `grid auto-fill minmax(150px,1fr)` (8 cột ở 1366px, 2 cột trên điện thoại). Thứ tự: **Danh sách lớp (thẻ đầu tiên)** → 16 trò chính (Máy gắp thú, Cào thẻ, Rút thăm, Rubik 3D nằm sau Xúc xắc) → 10 thẻ trò mini (`data-tab="mini" data-mini="k"`, nền vàng `.tmini`) → Bảng điểm (nền xanh `.tcls`, thẻ Danh sách lớp cũng nền xanh). **Mở app luôn vào tab `roster`** (không nhớ tab cũ) và cuộn về đầu trang (`history.scrollRestoration='manual'`). Lưới luôn hiện phía trên; bấm thẻ thì trang tự cuộn xuống nếu sân khấu bị che. Lưới chọn trò cũ bên trong tab Trò mini (`#miniPick`) bị ẩn.
+**Lưới chọn trò** (`nav#tabs`, thay cho thanh tab từ 31/10): 29 thẻ `button[data-tab]` có `<i>`icon, `<b>`tên, `<small>`mô tả, xếp `grid auto-fill minmax(150px,1fr)` (8 cột ở 1366px, 2 cột trên điện thoại). Thứ tự: **Danh sách lớp (thẻ đầu tiên)** → 17 trò chính (Máy gắp thú, Cào thẻ, Rút thăm, Rubik 3D, Máy bán hàng nằm sau Xúc xắc) → 10 thẻ trò mini (`data-tab="mini" data-mini="k"`, nền vàng `.tmini`) → Bảng điểm (nền xanh `.tcls`, thẻ Danh sách lớp cũng nền xanh). **Mở app luôn vào tab `roster`** (không nhớ tab cũ) và cuộn về đầu trang (`history.scrollRestoration='manual'`). Lưới luôn hiện phía trên; bấm thẻ thì trang tự cuộn xuống nếu sân khấu bị che. Lưới chọn trò cũ bên trong tab Trò mini (`#miniPick`) bị ẩn.
 | Tab (`section#tab-…`) | Phím số | Mô tả |
 |---|---|---|
 | `roster` 📋 Danh sách lớp | 1 | Thiết lập: danh sách, lớp, điểm danh, thời gian chạy, thử thách/phần thưởng |
@@ -25,6 +25,7 @@ Web app một file (`index.html`, trước 02/11/2026 tên là `tro-choi-lop-hoc
 | `scratch` 🎟️ Cào thẻ | — | Trò chơi (sau Máy gắp thú) |
 | `tube` 🎋 Rút thăm | — | Trò chơi (sau Cào thẻ) |
 | `rubik` 🧊 Rubik 3D | — | Trò chơi (sau Rút thăm) |
+| `vend` 🥤 Máy bán hàng | — | Trò chơi (sau Rubik 3D) |
 | `mini` 🎮 Trò mini | — | 10 thẻ riêng trong lưới (xem phần Trò mini) |
 | `score` 🏆 Bảng điểm | — | Bảng điểm |
 
@@ -83,7 +84,7 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 ### Các key trong localStorage (đều có prefix `lhvv_`)
 - **Dữ liệu** (mặc định ở sessionStorage, xem trên): `classes`, `curClass`, `lottoMin`, `lottoMax`, `lottoMaxTouched`.
 - **Cài đặt chung:** `wipeClose`, `noRepeat`, `display`, `wheelShort`, `wheelAutoMix`, `ufoAutoMix`, `sound`, `tab`, `challenges`, `rewards`, `durations`, `timerSec`.
-- **Tùy chọn từng trò:** `genCount`, `slotNameOnly`, `duckCount`, `duckSkills`, `duckView`, `marbleCount`, `marbleObs` (`all`/`classic`), `ufoCount`, `ufoLevel`, `ufoSpeak`, `farmCount`, `farmLevel`, `farmSpeak`, `farmCam`, `miniGame`, `miniTwist`, `miniMix`, `miniSpeak`, `clawMode`, `clawLevel`, `clawGuar`, `clawCount`, `clawSpeak`, `clawMusic`, `scratchCount`, `scratchSpeak`, `tubeMode` (`hand`/`shake`/`pick`), `tubeCount`, `tubeSpeak`, `rubikPlay` (`name`/`cell`), `rubikHand` (`hand`/`auto`), `rubikCount`, `rubikSpeak`, `boxSurprise`, `groupVal`, `groupMode`, `lottoMin`, `lottoMax`, `lottoMaxTouched`, `lottoCount`, `lottoMode`, `diceN`, `scoreSort`, `wheelSizesOpen`.
+- **Tùy chọn từng trò:** `genCount`, `slotNameOnly`, `duckCount`, `duckSkills`, `duckView`, `marbleCount`, `marbleObs` (`all`/`classic`), `ufoCount`, `ufoLevel`, `ufoSpeak`, `farmCount`, `farmLevel`, `farmSpeak`, `farmCam`, `miniGame`, `miniTwist`, `miniMix`, `miniSpeak`, `clawMode`, `clawLevel`, `clawGuar`, `clawCount`, `clawSpeak`, `clawMusic`, `scratchCount`, `scratchSpeak`, `tubeMode` (`hand`/`shake`/`pick`), `tubeCount`, `tubeSpeak`, `rubikPlay` (`name`/`cell`), `rubikHand` (`hand`/`auto`), `rubikCount`, `rubikSpeak`, `vendMode` (`hand`/`auto`), `vendCount`, `vendSpeak`, `boxSurprise`, `groupVal`, `groupMode`, `lottoMin`, `lottoMax`, `lottoMaxTouched`, `lottoCount`, `lottoMode`, `diceN`, `scoreSort`, `wheelSizesOpen`.
 - **Key cũ** (chỉ đọc khi chuyển dữ liệu): `roster`, `className`, `picked`, `history`, `lottoDrawn`.
 
 ## API dùng chung
@@ -126,12 +127,13 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
   | `scratch` | 5 (1–20) | thời gian đồng xu tự cào hết một thẻ |
   | `tube` | 4 (1–15) | thời gian lắc ống; que thứ 2 trở đi trong cùng lượt lắc 60% |
   | `rubik` | 6 (2–20) | thời gian khối tự giải / đèn dò chạy; xáo = 35% của số này (0,9–3s) |
+  | `vend` | 3 (1–12) | thời gian đèn chạy qua các ô; quả thứ 2 trở đi trong cùng lượt chạy 60% |
 - **`Timer.open(name, autoStart)`:** đồng hồ đếm ngược (overlay `#timer`), có các mốc 10s–3 phút và ô nhập số giây; còn 5 giây thì kêu bíp, hết giờ thì chuông.
 - **Quản lý lớp:**
   - `switchClass(id)`, `newClass()` (dùng `prompt`), `deleteClass()` (dùng `confirm`, luôn còn ít nhất 1 lớp);
   - `exportData()` tải file `lop-hoc-vui-ve-YYYY-MM-DD.json` gồm mọi lớp + thử thách + phần thưởng;
   - `importData(text)` gộp theo tên lớp (trùng tên thì ghi đè).
-- **`Expand.toggle('#raceBox' | '#marbleBox' | '#ufoBox' | '#farmBox' | '#miniBox' | '#clawBox' | '#scratchBox' | '#tubeBox' | '#rubikBox', on?)`:** chế độ mở rộng đường đua (xem bên dưới).
+- **`Expand.toggle('#raceBox' | '#marbleBox' | '#ufoBox' | '#farmBox' | '#miniBox' | '#clawBox' | '#scratchBox' | '#tubeBox' | '#rubikBox' | '#vendBox', on?)`:** chế độ mở rộng đường đua (xem bên dưới).
 - Bảng màu `COLORS` (8 màu); `LIGHT_BG` là các màu nền cần chữ tối. Class CSS dùng lại: `.panel`, `.btn` (`.big`, `.sm`, `.red`, `.blue`, `.green`, `.ghost`), `.chip-btn`, `.row`, `.field`, `.check`, `.hint`, `.stage` (khung chính + cột phải 320px), `.side`, `.empty`, `.nobadge`, `.countdown`.
 
 ## Tabs, phím tắt & khóa khi đang chạy
@@ -143,14 +145,14 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
   - Còn lại: phím hành động chạy `primary` của tab hiện tại. Bỏ qua khi focus input/textarea/select, và bỏ qua `e.repeat`.
 - **Phím số:** `1`–`9`, `0` chuyển theo `TAB_ORDER` = 10 thẻ đầu tiên trong lưới **không tính thẻ trò mini** (`#tabs button:not([data-mini])`). Chèn thẻ mới sẽ làm các phím phía sau dịch chỗ.
 - **⏹ Dừng lượt này** (`#stopBtn`, nổi góc phải dưới, z-index 46 để hiện cả khi Mở rộng; phím **Esc** khi có trò đang chạy): `stopGame()`.
-  - `Run.ep` tăng lên → `sleep()` và `tween()` của lượt cũ **không bao giờ resolve** (các hàm async treo lại, không gọi `pick`/modal), các vòng `requestAnimationFrame` và `setTimeout` của Wheel, Slot, Duck (cả 2 kiểu), Group, Lotto.animate, Dice kiểm tra `ep!==Run.ep` rồi thoát; Marble dừng nhờ `racing=false`, Mini nhờ `run=null`, Farm nhờ `chaseCtl/walkTo=null`; Claw, Scratch, Tube, Rubik là máy trạng thái trong vòng `requestAnimationFrame` nên `abort()` đặt lại trạng thái là đủ.
+  - `Run.ep` tăng lên → `sleep()` và `tween()` của lượt cũ **không bao giờ resolve** (các hàm async treo lại, không gọi `pick`/modal), các vòng `requestAnimationFrame` và `setTimeout` của Wheel, Slot, Duck (cả 2 kiểu), Group, Lotto.animate, Dice kiểm tra `ep!==Run.ep` rồi thoát; Marble dừng nhờ `racing=false`, Mini nhờ `run=null`, Farm nhờ `chaseCtl/walkTo=null`; Claw, Scratch, Tube, Rubik, Vend là máy trạng thái trong vòng `requestAnimationFrame` nên `abort()` đặt lại trạng thái là đủ.
   - `Run.snap` (chụp trong vòng 150ms đầu lượt: `picked`, `history`, `calls`) được trả lại → bạn bị gọi trong lượt dở dang coi như chưa bị gọi.
   - `STOP[game]()` mở lại các nút, xóa trạng thái dở và dựng lại sân (`setup()`/`refresh()`/`fill()`/`render()`…). **Thêm trò mới có hoạt cảnh thì phải thêm một mục `STOP`** và cho vòng lặp kiểm tra `Run.ep`.
   - Bấm thẻ trò khác khi đang chạy: toast nhắc dùng nút Dừng, nút Dừng rung lên.
 - `markNav()` tô sáng thẻ đang chơi (với thẻ trò mini: chỉ thẻ có `data-mini === Mini.gk`); gọi trong `goTab()` và `Mini.markPick()`. Click thẻ trò mini → `goTab('mini')` rồi `Mini.choose(k)`; đang chơi dở thì không đổi trò.
 - Nút bấm được `blur()` sau click để phím Space/Enter không kích hoạt lại nút đó.
 - **Khóa khi đang chạy:** tab bị ẩn (`display:none`) làm trình duyệt **hủy CSS transition**. Reel jackpot và cube xúc xắc nhảy thẳng tới kết quả trong khi `setTimeout` vẫn chạy, nên khi quay lại tab thì kết quả đã hiện sẵn.
-  - Cách xử lý: `runningGame()` trả về game đang chạy (dựa trên các cờ `Wheel.spinning`, `Slot.spinning`, `Duck.racing`, `Marble.racing`, `Ufo.busy`, `Lotto.rolling`, `Dice.rolling`, `Group.busy`, `Mini.busy`, `Claw.busy`, `Scratch.busy`, `Tube.busy`, `Rubik.busy`).
+  - Cách xử lý: `runningGame()` trả về game đang chạy (dựa trên các cờ `Wheel.spinning`, `Slot.spinning`, `Duck.racing`, `Marble.racing`, `Ufo.busy`, `Lotto.rolling`, `Dice.rolling`, `Group.busy`, `Mini.busy`, `Claw.busy`, `Scratch.busy`, `Tube.busy`, `Rubik.busy`, `Vend.busy`).
   - `blockedByRunning()` chặn `goTab()` và việc đổi lớp, kèm toast nhắc.
   - Một `setInterval` 150ms gắn `body.busy` để làm mờ các tab khác.
 - **Mở rộng đường đua:** `.expanded` = `position:fixed`, phủ kín cửa sổ, z-index 40 (modal là 50, timer 55, toast 70). Bên trong có `.xbar` với nút Bắt đầu / Thu nhỏ; nút Bắt đầu tự ẩn khi `body.busy`. Chuyển tab thì `Expand.close()`. Sau khi bật/tắt phải gọi lại `Duck.layoutLanes()`, `Marble.resize()` và `Ufo.resize()`, việc này `Expand` đã làm sẵn.
@@ -170,6 +172,7 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 | `scratch` | `Scratch` | **Cào thẻ trúng thưởng** — xem phần riêng bên dưới. |
 | `tube` | `Tube` | **Rút thăm trong ống** — xem phần riêng bên dưới. |
 | `rubik` | `Rubik` | **Rubik gọi tên 3D** (three.js) — xem phần riêng bên dưới. |
+| `vend` | `Vend` | **Máy bán hàng tự động** — xem phần riêng bên dưới. |
 | `box` | `Box` | Lật 3D. Trộn ~12% ô bất ngờ (`SURPRISES`, không `pick`). `sync()` làm mờ hộp của bạn đã gọi hoặc vắng mà không xáo lại. `primary` mở một hộp ngẫu nhiên. |
 | `group` | `Group` | Dùng `present()`; chia vòng tròn nên các nhóm lệch nhau tối đa 1; người đầu mỗi nhóm là nhóm trưởng; sao chép kết quả. |
 | `lotto` | `Lotto` | `drawn` lưu theo lớp. `nameOf(x)` tìm theo `no`, không theo index. Khi bật "Hiện tên" thì bỏ qua số của bạn vắng. Max mặc định = `no` lớn nhất, trừ khi người dùng đã tự sửa (`lottoMaxTouched`). **Hai chế độ** (`mode`, key `lottoMode`, nút `#lottoMode`): *Quay từng số* như cũ, và *Trộn cả dãy*: `shuffleRun()` lấy mọi số từ Từ→Đến (tối đa 200 số; bỏ số của bạn vắng khi bật "Hiện tên"), xáo trước bằng `shuffle()` rồi diễn vài lượt `flip()` (thẻ bay đổi chỗ, kỹ thuật FLIP; số lượt theo `Dur('lotto')`). Dãy lưu theo lớp ở `Classes.cur().shuffle = {a, b, order, done}`. `next()` gọi số kế tiếp chưa gọi và không vắng → `pick` + `personModal` ("Vắng – gọi số kế tiếp"); bấm thẻ thì đánh dấu/bỏ đánh dấu tay; có nút sao chép dãy. Phần tử chỉ thuộc một chế độ có class `.roll-only` / `.shuf-only` và được ẩn bằng `hidden` (CSS `[hidden]{display:none !important}`). Space: đang ở Trộn thì còn số → `next()`, hết số → trộn mới. |
@@ -294,6 +297,17 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 - **WebGL:** renderer riêng, nền trong suốt (nền là CSS `.rubik-box`, class `.dim` làm tối khi đang chơi). Dựng lười trong `gl()`. `setQuality` 0–2, tự hạ khi trung vị khung hình > 36ms.
 - **Test:** gán `Rubik.loop=()=>{}` rồi gọi `Rubik.update(.016)` lặp tay + `Rubik.draw()` để tua nhanh và chụp ảnh đúng khoảnh khắc. Một lượt thật mặc định ≈ 10,6s; mỗi bạn thêm ≈ 2,2s (`name`) hoặc ≈ 7s (`cell`).
 
+## Máy bán hàng tự động (`Vend`, tab `vend`) — làm 29/12/2026
+- **Thiết kế:** máy bán quà vặt đầu hẻm lúc chạng vạng (tủ đỏ, bảng hiệu xanh chữ vàng "Quà vặt đầu hẻm", nền gạch bông, ghế nhựa, đồng xu lỗ vuông). Tự vẽ theo nét viền `#27203c` của app. Bộ PNG `asset/tro-choi/ba-tro-goi-ten/may-ban-hang-tu-dong/` chỉ là **bản mẫu tham khảo** (người dùng nói vậy), **không dùng** trong trò.
+- **Hình:** 8 món quà vặt `asset/tro-choi/vend/*.svg` (khoá `vend/banh-mi`, `tra-sua`, `kem-que`, `bap`, `dua-hau`, `ca-vien`, `keo-bong`, `banh-trang`; danh sách `VEND_KINDS` kèm emoji dự phòng) nhúng qua `nhung-hinh.py`. Còn lại vẽ bằng canvas.
+- **Người dùng đã chọn:** 12 quả to không ghi tên · hai cách chơi `#vendMode` = `hand` 🙌 tự bỏ xu + bấm nút (mặc định) / `auto` 🤖 máy tự chạy · cầu tự mở ngay · `#vendCount` 1–5 quả mỗi lượt.
+- **Công bằng:** quả không gắn với ai; đèn dừng ở ô nào (`rint` trong `run()`) chỉ để diễn. **Tên rút ở cuối pha `out`**: `drawName()` = `avail()[rint]`. Chi-square 40 bạn: chạy trọn 6.000 lượt p = 0,62; 3.000 lượt × 3 quả p = 0,11 và 2.500 × 3 p = 0,58, không trùng trong lượt; `drawName` 200k lần p = 0,66.
+- **Chế độ tự tay:** kéo đồng xu trên ghế vào khe (thả trong bán kính `max(60, 0,75·pw)`) hoặc chạm vào xu cho nó tự bay → `credit=true` → bấm nút đỏ. Một đồng xu cho cả lượt nhiều quả. Space/bút trình chiếu làm từng bước (`primary()`). Bấm nút khi chưa có xu thì màn LED báo "CHƯA CÓ XU". Lúc chờ bấm nút `busy=false` nên vẫn chuyển tab được, xu vẫn giữ.
+- **Máy trạng thái trong `update()`** (không `setTimeout`): `coin` → (`credit`) → `run` (đèn nhảy chậm dần, LED hiện mã ô) → `spin` (lò xo xoay, đẩy cầu ra) → `tip` → `fall` (trọng lực + nảy trong khay, `cur.b`) → `out` (cầu lăn ra, phóng to) → **rút tên** → `open` (bật nắp, phiếu bay lên) → `commit()` → `show` → `away`. Từ lúc bấm nút tới khung kết quả ≈ 8 giây; mỗi quả thêm ≈ 7–8 giây.
+- **Bố cục `geo()`:** tự chọn lưới 6×2 / 4×3 / 3×4 sao cho quả to nhất (máy tính 6×2, điện thoại 3×4). `wx…wh` = khung kính, `ix…ih` = lòng tủ đã trừ mép khung (đặt quả và nhãn trong `i…` để khỏi bị che). Màn hẹp (`wide=false`) thì ghế đứng trước góc phải máy.
+- **Lớp vẽ sẵn** (`bake()` khi đổi cỡ): `L0` cảnh + lòng tủ → quả + lò xo → `L1` mép kệ + nhãn → quả đang rơi → nắp khay → `L2` thân máy khoét hai lỗ (che quả khi rơi từ kệ xuống khay) + ghế → LED, nút, xu → `reveal()`. Phiếu **phải đứng yên (góc 0)** lúc hiện tên, đung đưa nhẹ làm chữ bị sọc.
+- Kệ luôn có `min(12, số bạn còn gọi được)` quả; `fill()` đẩy quả mới vào ô trống. Vắng → `redraw()` rút tên khác ngay cho đúng quả đó. `STOP.vend = Vend.abort()` gỡ `runAdded`.
+
 ## Trò mini (`Mini`, tab `mini`)
 - Ý tưởng 10 trò lấy từ trang "Ms Alice's Random Name Picker" (của cô Lương Tâm); **hình và code tự viết**, vẽ hoàn toàn bằng canvas `#miniCanvas` (không dùng ảnh), dùng emoji cho vài chi tiết không có hướng (🍰 🐭 🐝 🧀 📺…). Không tự vẽ lại hình minh hoạ của trang gốc.
 - `MINI_GAMES` = danh sách thẻ chọn trò `{k, icon, name, sub, go (chữ trên nút), result (tiêu đề modal)}`: `fish` Câu cá, `balloon` Bóng bay, `dino` Khủng long, `rocket` Tên lửa, `torch` Đèn pin, `card` Thẻ đỏ, `blind` Bịt mắt bắt dê, `light` Đèn xanh đèn đỏ, `cat` Mèo bắt chuột, `bee` Ong tìm hoa. Lưới thẻ `#miniPick` (class `.mgcard` — **đừng dùng `.mcard`, đó là thẻ modal**).
@@ -339,7 +353,7 @@ Thứ tự trong `<script>`: helpers (`rint`, `rand01`, `shuffle`, `store`, `Dur
 5. Có random thì kiểm thống kê công bằng trước khi giao.
 
 ## Thứ tự boot & bẫy TDZ
-`Classes.load(); loadClassState(); initHeader(); Wheel/Slot/Duck/Marble/Ufo/Farm/Mini/Claw/Scratch/Tube/Rubik/Box/Group/Lotto/Guess/Bomb/Dice.init(); Timer.init(); Score.init(); Dur.init(); initRosterTab(); switchClass(curId, true); goTab(...)`
+`Classes.load(); loadClassState(); initHeader(); Wheel/Slot/Duck/Marble/Ufo/Farm/Mini/Claw/Scratch/Tube/Rubik/Vend/Box/Group/Lotto/Guess/Bomb/Dice.init(); Timer.init(); Score.init(); Dur.init(); initRosterTab(); switchClass(curId, true); goTab(...)`
 - `applyRoster`, `updatePicked`, `setAbsent` và `runningGame` tham chiếu các object game (là `const`) qua `typeof`. **Trên `const` đang ở TDZ, `typeof` vẫn ném lỗi**, nên các hàm đó chỉ được chạy sau khi mọi object đã khai báo (tức là sau boot).
 - `switchClass` gọi `Lotto.load()`, `Guess.nextTurn()`, `Bomb.nextTurn()`, nên phải chạy sau các `init()`.
 
@@ -349,7 +363,7 @@ Không có test tự động trong repo. Khi sửa, kiểm tra bằng Playwright
 **Chung:**
 - Mở `file:///…/index.html`, nghe `pageerror`. Kiểm tra **không có request mạng** nào ngoài `file:`/`data:`.
 - `page.on('dialog', d => d.accept())` (dùng cho `confirm`/`prompt`). Muốn bắt đầu sạch thì `localStorage.clear()` rồi reload.
-- Nạp danh sách mẫu, đi qua cả 18 tab (tab Trò mini: chọn từng trò bằng `Mini.choose(k)`), chạy `primary` hoặc click từng game, chụp màn hình để xem.
+- Nạp danh sách mẫu, đi qua cả 19 tab (tab Trò mini: chọn từng trò bằng `Mini.choose(k)`), chạy `primary` hoặc click từng game, chụp màn hình để xem.
   - Thời gian chờ với giá trị mặc định: wheel ~7s, slot ~4.5s, duck ~13s, marble ~18s (cả hai đều gồm 3-2-1), ufo 1 bạn mức Hồi hộp ~10s, 2 bạn mức Cực căng ~18s, quay 4 số ~6s.
   - **Đợi trò chạy xong rồi mới chuyển tab**, vì khóa chuyển tab sẽ chặn và làm script tưởng có lỗi.
 

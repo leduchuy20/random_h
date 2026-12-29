@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+:root{color:#302054;background:#fff9ee;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+body{margin:0;background:radial-gradient(ellipse farthest-side at 100% 0,#ffe1ec,transparent 58%),radial-gradient(ellipse farthest-side at 0 25%,#d9faff,transparent 56%)}
+main{width:min(1060px,94%);margin:auto;padding:20px 0}
+header,.tools,.actions,.sectionHead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header strong,.eyebrow,#results b{letter-spacing:.12em;font-size:13px;font-weight:900}
+header strong{color:#624f88}
+a{color:#6036a2;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline}
+.intro{text-align:center;margin:14px auto 20px}
+.eyebrow{color:#aa2264}
+h1,h2,h3{font-weight:900;line-height:1.16;margin:0;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4vw,52px);color:#4f2797;margin:4px 0 7px}
+h2{font-size:27px}
+h3{font-size:21px}
+p{margin:6px 0;color:#514969}
+.board,.cards a,dialog{background:white;padding:8px;border:1px solid #e3d6f3;border-radius:24px;box-shadow:0 6px 0 #37207510,0 15px 36px #4226850d}
+.screen{position:relative;overflow:hidden;background:center /cover url("xuat-phat.png");border-radius:17px;aspect-ratio:16/9}
+canvas{width:100%;height:100%;display:block}
+.live .screen{background:linear-gradient(#54caff,#b7f6ff 65%,#ffbdf9)}
+.meter{height:7px;background:#ede8fa;border-radius:8px;overflow:hidden;margin:8px 4px 0}
+#line{background:linear-gradient(90deg,#8246f3,#ff4181);width:0;height:100%}
+.tools{padding:10px 8px 6px;font-weight:700}
+#phase{margin-right:auto;color:#6927ac;font-size:18px;font-weight:800}
+button,select,textarea{font:inherit;color:inherit;background:#f4f0ff;border:1px solid #dcd1f4;border-radius:12px;font-weight:700}
+button,select{cursor:pointer;padding:10px 13px}
+select{margin-left:4px}
+button:hover:not(:disabled),select:hover{filter:brightness(.96)}
+button:disabled,select:disabled{opacity:.55;cursor:default}
+.primary{background:#682ac7;color:white;border:none;box-shadow:0 4px #401693;padding:10px 22px;font-size:17px;font-weight:800}
+#results{position:absolute;inset:0;background:#25104866;text-align:center;overflow:auto;padding:12px}
+#results:not([hidden]){display:flex}
+#results>div{margin:auto;background:white;box-shadow:0 6px 0 #e88d21;border:5px solid #ffcf49;border-radius:22px;padding:3% 6%;max-width:98%;min-width:44%}
+#results b{color:#a62261;font-size:clamp(13px,2vw,24px)}
+#names{color:#472383;font-weight:900;font-size:clamp(20px,4vw,52px);line-height:1.28;overflow-wrap:anywhere}
+#names span{color:#ac2460;font-size:.72em}
+.guide{margin:35px auto 28px}.guide p{margin-top:11px}
+.sectionHead{margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cards a{font-weight:400;color:inherit;transition:transform .2s}
+.cards a:hover{transform:translateY(-4px);text-decoration:none}
+.cards img{width:100%;aspect-ratio:16/9;display:block;border-radius:16px}
+.cards h3{margin:14px 8px 8px}
+.cards p{margin:0 9px 12px}
+i{display:inline-block;font:800 16px "Segoe UI",sans-serif;background:#ffd5e7;border-radius:9px;padding:5px 7px;margin-right:4px}
+.cards a:nth-child(2) i{background:#ffe584}.cards a:last-child i{background:#9cefe4}
+footer{text-align:center;margin-top:24px;color:#65597f;font-size:14px}
+dialog{width:min(465px,96%);padding:22px;color:inherit}
+dialog::backdrop{background:#21154999}
+dialog label,textarea{display:block;margin:12px 0}
+textarea{width:100%;padding:10px;resize:vertical;font-weight:500;background:#faf8ff}
+.actions{gap:6px}.actions button{padding:9px 11px;font-size:15px}
+#sample{margin-right:auto}
+@media(min-width:960px) and (max-height:860px){main{width:min(96%,max(870px,calc((100vh - 260px)*1.7778)));padding-top:10px}.intro{margin:0 auto 12px}h1{font-size:38px}.tools{font-size:15px;gap:8px}}
+@media(max-width:959px){.tools{display:grid;grid-template-columns:1fr 1fr}.tools .primary{grid-column:span 2}.tools label{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:space-between}.cards{gap:10px}}
+@media(max-width:740px){.cards{grid-template-columns:1fr}.tools,header{font-size:14px}.tools{gap:7px;padding:8px 2px}header strong{font-size:10px}button,select{padding:8px}.screen{aspect-ratio:1.55}#phase{font-size:16px}.actions button{font-size:13px;padding:8px}.intro{margin-top:20px}.board{padding:5px}.guide{margin-top:26px}.cards a{margin-bottom:8px}dialog{padding:14px}}

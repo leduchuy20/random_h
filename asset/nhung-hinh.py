@@ -17,11 +17,13 @@ TRO = {'ufo': 'ufo quet nen', 'fish': 'fish map noc hong thuyen moc nen', 'ballo
                  'ta-sao truc-cuon san-to-ong tuong-nho mam-tru bang-nguoc voi-gio phao-dua trong-bat ham-ca',
        'box': 'box qua-2 qua-3 qua-4 nen', 'group': 'bear bunny cat penguin nen', 'lotto': 'lotto nen', 'guess': 'guess nen',
        'bomb': 'bomb nen', 'dice': 'nen', 'scratch': 'scratch nen',
-       'farm': 'farm ga-trong'}
+       'farm': 'farm ga-trong',
+       'vend': 'banh-mi tra-sua kem-que bap dua-hau ca-vien keo-bong banh-trang'}
 for g, fs in TRO.items():
     for f in fs.split(): HINH[f'{g}/{f}'] = f'tro-choi/{g}/{f}'
 def nho(s):
     s = re.sub(r'<title>.*?</title>', '', s, flags=re.S)
+    s = re.sub(r'<metadata>.*?</metadata>', '', s, flags=re.S)   # metadata nguồn gốc của file, không cần khi chơi
     s = re.sub(r'\d+\.\d{3,}', lambda m: f'{float(m[0]):.2f}'.rstrip('0').rstrip('.'), s)
     assert '`' not in s and '${' not in s and '</script' not in s.lower()
     return re.sub(r'>\s+<', '><', s).strip()

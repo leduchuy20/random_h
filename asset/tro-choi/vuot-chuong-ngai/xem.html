@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công viên kẹo ngọt · Vượt chướng ngại vật 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><a href="../xem-truoc.html">← Thư viện trò chơi</a><strong>LỚP HỌC VUI VẺ</strong></header>
+<div class="intro">
+ <div class="eyebrow">VƯỢT CHƯỚNG NGẠI VẬT 3D</div>
+ <h1>Công viên kẹo ngọt</h1>
+ <p>Mỗi bạn hóa thân thành một linh vật nhỏ. Cả lớp cùng cổ vũ xem ai sẽ cán đích trước và được mời trả lời!</p>
+</div>
+<section class="board" aria-label="Đường đua thử nghiệm">
+ <div class="screen">
+  <canvas id="game" aria-label="Đường đua 3D trên mây"></canvas>
+  <div id="results" hidden role="status"><div><b>★ &nbsp; XIN MỜI &nbsp; ★</b><div id="names"></div></div></div>
+ </div>
+ <div class="meter"><div id="line"></div></div>
+ <div class="tools">
+  <div id="phase">Sẵn sàng</div>
+  <button id="edit" disabled>Danh sách · 12 bạn</button>
+  <label>Gọi <select id="count" disabled><option value="1">1 bạn</option><option value="2">2 bạn</option><option value="3">3 bạn</option></select></label>
+  <label>Thời gian <select id="speed" disabled><option value="12">12 giây</option><option value="16" selected>16 giây</option><option value="24">24 giây</option></select></label>
+  <button id="play" class="primary" disabled>▶ &nbsp; Bắt đầu</button>
+ </div>
+ <p id="fallback">Nếu trình duyệt không hỗ trợ WebGL, bạn vẫn có thể mở 5 ảnh đường đua bên dưới.</p>
+</section>
+<section class="guide">
+ <h2>Cách gọi học sinh</h2>
+ <p>Bấm <strong>Danh sách</strong> để thay 12 tên mẫu bằng tên học sinh, mỗi dòng một bạn. Số trên đầu linh vật là thứ tự trong danh sách. Ở vạch xuất phát, ảnh xem trước hiển thị tối đa 12 bạn. Khi cuộc đua bắt đầu, cả lớp cùng tham gia. Chọn số bạn cần gọi và thời gian, sau đó bấm <strong>Bắt đầu</strong>. Các nhân vật tự chạy qua ba chặng. Khi về đích, tên và số của các bạn dẫn đầu sẽ hiện trên màn hình.</p>
+ <p>Trò chơi xáo trộn thứ tự về đích ngay khi bắt đầu. Mỗi bạn có cơ hội như nhau trong một lượt. Chướng ngại vật tạo kịch tính cho màn đua. Lượt tiếp theo sẽ bốc lại từ toàn bộ danh sách.</p>
+</section>
+<section>
+ <div class="sectionHead"><h2>Ba chặng trên mây</h2><div><a href="xuat-phat.png">Ảnh xuất phát ↗</a> &nbsp; <a href="ve-dich.png">Ảnh về đích ↗</a></div></div>
+ <div class="cards">
+ <a href="qua-lac.png"><img src="qua-lac.png" alt="Linh vật nhảy qua ba quả lắc"><h3><i>01</i> Quả lắc sao</h3><p>Ba quả cầu khổng lồ đung đưa ngang đường. Các bạn lấy đà, bật cao và lách qua những ngôi sao vàng.</p></a>
+ <a href="to-ong.png"><img src="to-ong.png" alt="Sàn lục giác nhiều màu trên mây"><h3><i>02</i> Sàn tổ ong</h3><p>Các ô kẹo lục giác lần lượt hạ xuống rồi nhô lên. Từng linh vật nhảy thoăn thoắt qua những ô đổi độ cao.</p></a>
+ <a href="trong-nhay.png"><img src="trong-nhay.png" alt="Các bạn bay qua khoảng trống nhờ trống nhún"><h3><i>03</i> Trống bật nhảy</h3><p>Những chiếc trống mặt sao đưa cả đội bay qua khoảng trống. Chỉ còn một đoạn nước rút tới cổng đích rực pháo giấy!</p></a>
+ </div>
+</section>
+<footer>Chọn một ảnh để xem ở kích thước đầy đủ · 1600 × 900 px</footer>
+</main>
+<dialog id="roster">
+ <form id="form">
+  <h2>Danh sách lớp</h2>
+  <label for="students">Mỗi dòng một bạn, tối đa 60 bạn. Thêm họ hoặc tên đệm để phân biệt các bạn trùng tên.</label>
+  <textarea id="students" rows="10" required spellcheck="false"></textarea>
+  <div class="actions"><button type="button" id="sample">Dùng tên mẫu</button><button type="button" id="cancel">Hủy</button><button class="primary">Áp dụng</button></div>
+ </form>
+</dialog>
+<script src="../farm/3d/three.min.js"></script>
+<script src="world.js"></script>
+<script src="track.js"></script>
+<script src="race.js"></script>
+</body></html>

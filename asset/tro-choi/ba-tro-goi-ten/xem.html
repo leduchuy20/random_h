@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ba trò gọi tên · Lớp Học Vui Vẻ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff9ef;color:#342548;font:16px/1.45 'Segoe UI',sans-serif}main{width:min(1160px,95%);margin:24px auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}small{color:#994664;font-weight:800;letter-spacing:.12em}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.04em;margin:0}nav{justify-content:flex-start;margin:18px 0}a{font-weight:650;color:#5e399a;text-underline-offset:4px}button{cursor:pointer;border:1px solid #ddceea;background:white;border-radius:18px;font:inherit;font-weight:700;padding:9px 18px;color:#553578}button[aria-pressed=true]{background:#593298;color:white;border-color:#593298}article{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}section{min-width:0}.scene{position:relative;overflow:hidden;border-radius:21px;box-shadow:0 8px 22px #53297813}.scene>img{width:100%;display:block}.scene #pieces{position:absolute;inset:0;pointer-events:none}#pieces img{position:absolute;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 3px #38174130)}#pieces img.gold{filter:drop-shadow(0 0 7px #fff9ab) drop-shadow(0 0 11px #ffb20e)}
+.line{margin:12px 0}.line nav{margin:0;gap:5px}.line button{font-size:14px;padding:7px 12px}#parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#parts a{background:white;border:1px solid #ebdfda;display:flex;flex-direction:column;align-items:center;padding:10px 3px;border-radius:16px;text-decoration:none;text-align:center;font-size:13px;color:#372454}#parts a:hover{box-shadow:0 0 0 2px #ac76db}#parts img{width:100%;object-fit:contain;height:clamp(74px,8.3vw,102px);margin-bottom:7px}footer{color:#655572;margin:10px 0;font-size:14px}h2{font-size:18px;margin:0} @media(max-width:850px){article{grid-template-columns:1fr;gap:4px}button{font-size:14px;padding:8px 12px}nav{gap:6px}.line button{padding:6px 9px}#parts img{height:95px}}
+</style></head><body>
+<main><header><div><small>LỚP HỌC VUI VẺ</small><h1>Ba trò gọi tên</h1></div><a href="../xem-truoc.html">Thư viện trò chơi ↗</a></header>
+<nav id="games" aria-label="Chọn trò chơi"></nav>
+<article><section>
+<div class="scene"><img id="base" alt=""><div id="pieces"></div></div>
+<div class="line"><nav id="views" aria-label="Chọn hình"><button>Ghép thử</button><button>Nền trống</button><button>Ảnh bìa</button></nav><a id="bg">Mở ảnh nền ↗</a></div>
+</section><section>
+<div id="parts"></div><div class="line"><h2>9 phụ kiện rời</h2><a id="atlas">Mở bộ 9 món ↗</a></div>
+</section></article>
+<footer>Chọn một món để mở ảnh PNG nền trong suốt ở kích thước gốc. Các cảnh ghép chỉ dùng để xem trước.</footer>
+</main>
+<script>
+const sets=[{"key":"du-quay-khong-lo","name":"Đu quay khổng lồ","items":[["Cabin xanh ngọc","cabin-xanh-ngoc"],["Cabin đỏ","cabin-do"],["Cabin vàng","cabin-vang"],["Cabin tím","cabin-tim"],["Tâm vòng quay","tam-vong-quay"],["Mũi tên","mui-ten"],["Vé vàng","ve-vang"],["Lều hội","leu-hoi"],["Bóng bay","bong-bay"]]},{"key":"may-ban-hang-tu-dong","name":"Máy bán hàng tự động","items":[["Cầu thỏ","cau-tho"],["Cầu mèo","cau-meo"],["Cầu gấu trúc","cau-gau-truc"],["Cầu chim cánh cụt","cau-chim-canh-cut"],["Cầu sao vàng","cau-sao-vang"],["Cầu vịt con","cau-vit-con"],["Xu ngôi sao","xu-ngoi-sao"],["Nút bấm","nut-bam"],["Vỏ cầu mở","vo-cau-mo"]]},{"key":"cay-dieu-uoc","name":"Cây điều ước","items":[["Thẻ hồng","the-hong"],["Thẻ xanh","the-xanh"],["Thẻ tím","the-tim"],["Hạc hồng","hac-hong"],["Thẻ điều ước","the-dieu-uoc"],["Hạc xanh","hac-xanh"],["Đèn ông sao","den-ong-sao"],["Móc ngôi sao","moc-ngoi-sao"],["Đèn lồng","den-long"]]}],$=id=>document.getElementById(id);
+let game=0,view=0;
+function draw(){
+ const {name,key,items}=sets[game],path=i=>key+'/'+items[i][1]+'.png';
+ for(const [id,sel] of [['games',game],['views',view]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));
+ $('base').src=view===2?key+'.png':key+'/nen.png';$('base').alt=name;
+ $('atlas').href=key+'/phu-kien.png';$('bg').href=view?$('base').src:key+'/ghep-thu.png';$('bg').textContent=['Mở ảnh ghép ↗','Mở ảnh nền ↗','Mở ảnh bìa ↗'][view];
+ $('pieces').replaceChildren();$('parts').replaceChildren();
+ items.forEach(([label],i)=>{
+ const a=document.createElement('a'),pic=new Image();pic.src=a.href=path(i);pic.alt='';a.append(pic,label);$('parts').append(a)
+ });
+ if(view)return;
+ function put(i,x,y,height,gold=false,angle=0){
+ const p=new Image();p.src=path(i);p.alt=items[i][0];
+ p.style.cssText='left:'+x/16.72+'%;top:'+y/9.41+'%;height:'+height/9.41+'%;transform:translate(-50%,-50%) rotate('+angle+'deg)';
+ if(gold)p.className='gold';$('pieces').append(p)
+ }
+ if(game===0){
+  for(let n=0;n<12;n++){let t=n*Math.PI/6;put([0,1,2,3,1,0,3,0,1,3,0,1][n],836+388*Math.sin(t),385-364*Math.cos(t)+67,n===2?172:150,n===2)}
+  put(8,185,538,216,false,-9);
+ }else if(game===1){
+  [0,1,2,3,5,2,0,1,3,0,5,2].forEach((i,n)=>put(i,609+(n%4)*121,[242,365,483][Math.floor(n/4)],98));
+  put(4,817,687,216,true);
+ }else{
+  [[6,170,366,175],[1,559,408,216],[3,659,392,101],[0,782,275,212],[4,938,340,313],[2,1117,293,221],[5,1243,335,112],[8,1374,224,222]].forEach(([i,x,y,h],n)=>put(i,x,y,h,i===4,[5,-5,-8,6,-6,4,8,-3][n]))
+ }
+}
+sets.forEach(({name},i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{game=i;draw()};$('games').append(b)});
+Array.from($('views').children).forEach((b,i)=>b.onclick=()=>{view=i;draw()});draw();
+</script></body></html>
