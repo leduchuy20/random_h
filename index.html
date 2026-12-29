@@ -1083,12 +1083,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 0 20px}
         <button class="btn big green" id="vendGo" style="width:100%">🪙 BỎ XU</button>
         <div style="display:grid;gap:8px;margin-top:12px">
           <label class="field">Cách mua: <select id="vendMode" style="width:auto"><option value="hand">🙌 Tự bỏ xu, bấm nút</option><option value="auto">🤖 Máy tự chạy</option></select></label>
+          <label class="field">Kệ hàng: <select id="vendShow" style="width:auto"><option value="names">📛 Đủ tên cả lớp</option><option value="hide">🎁 12 quả giấu tên</option></select></label>
           <label class="field">Mua mỗi lượt: <select id="vendCount" style="width:auto"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select> quả</label>
           <label class="field dur" title="Thời gian đèn chạy qua các ô trước khi dừng">⏱ Đèn chạy <input type="number" data-dur="vend"> giây</label>
           <label class="check"><input type="checkbox" id="vendSpeak"> 🔊 Tự đọc tên trên phiếu</label>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="vendMix" title="Xếp lại các quả cầu trên kệ">🔀 Xếp lại kệ</button><button class="btn sm ghost" id="vendExpand">⛶ Mở rộng</button></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm ghost" id="vendMix" title="Đổi chỗ các quả cầu trên kệ">🔀 Xếp lại kệ</button><button class="btn sm ghost" id="vendExpand">⛶ Mở rộng</button></div>
         </div>
-        <p class="hint" style="margin:10px 0 0;font-size:13px"><b>🙌 Tự bỏ xu:</b> bạn lên bảng kéo đồng xu trên ghế vào khe (hoặc chạm vào xu), rồi bấm nút đỏ. Phím <b>Space</b> hay bút trình chiếu làm từng bước: bấm lần đầu là bỏ xu, lần sau là bấm nút. Quả cầu không ghi tên ai, tên chỉ được rút khi quả đã lăn ra khỏi máy, nên dừng ở ô nào cũng công bằng.</p>
+        <p class="hint" style="margin:10px 0 0;font-size:13px"><b>🙌 Tự bỏ xu:</b> bạn lên bảng kéo đồng xu trên ghế vào khe (hoặc chạm vào xu), rồi bấm nút đỏ. Phím <b>Space</b> hay bút trình chiếu làm từng bước: bấm lần đầu là bỏ xu, lần sau là bấm nút. <b>📛 Đủ tên cả lớp:</b> mỗi bạn một quả có bảng tên, bạn nào đã gọi hoặc vắng thì ô trống và tên mờ đi. <b>🎁 Giấu tên:</b> 12 quả to, mở ra mới biết của ai. Kiểu nào thì mọi bạn cũng có cơ hội như nhau.</p>
       </div>
       <div class="panel">
         <h3>🥤 Quà đã rơi</h3>
@@ -6700,7 +6701,8 @@ TABS.rubik = { onShow:()=>Rubik.onShow(), primary:()=>Rubik.primary(), keys:e=>R
 /* ================= 🥤 MÁY BÁN HÀNG TỰ ĐỘNG (QUÀ VẶT) =================
    Máy bán quà vặt đầu hẻm lúc chạng vạng: bỏ xu → bấm nút → đèn chạy qua các ô → lò xo xoay đẩy quả cầu rơi
    xuống khay → cầu lăn ra, tự bật nắp, phiếu quà ghi tên bay lên.
-   Quả cầu KHÔNG gắn với ai: tên chỉ được rút khi cầu đã lăn ra trước máy (xem case 'out' trong update). */
+   Hai kiểu kệ (#vendShow): 'names' = đủ tên cả lớp, mỗi bạn một quả có bảng tên → rút tên ngay đầu lượt (run) rồi đèn dừng ở đúng ô của bạn đó;
+   'hide' = 12 quả giấu tên, quả không gắn với ai → tên chỉ được rút khi cầu đã lăn ra trước máy (case 'out' trong update). */
 const VEND_KINDS=[['banh-mi','🥖'],['tra-sua','🧋'],['kem-que','🍦'],['bap','🌽'],['dua-hau','🍉'],['ca-vien','🍡'],['keo-bong','🍭'],['banh-trang','🍕']];
 const VEND_COLS=['#ff5d73','#ffb703','#1fb8a6','#4d7cff','#a56bff','#6cc24a'];
 const VEND_INK='#27203c', VEND_F='"Baloo 2",system-ui,sans-serif';
@@ -6708,8 +6710,9 @@ const Vend = {
   busy:false, W:0, H:0, d:1, raf:null, ph:'idle', st:null, slots:[], credit:false, round:null, cur:null, shelf:[], runAdded:[], sparks:[], coin:null, spr:new Map(), btn:0, flap:0, hot:-1, dim:0,
   init(){
     const sv=(id,key,def)=>{ const el=$(id); if(el.type==='checkbox') el.checked=store.get(key,def); else el.value=String(store.get(key,def)); el.addEventListener('change',()=>store.set(key, el.type==='checkbox'?el.checked:el.value)); return el; };
-    sv('#vendMode','vendMode','hand'); sv('#vendCount','vendCount','1'); sv('#vendSpeak','vendSpeak',true);
-    this.mode=$('#vendMode').value;
+    sv('#vendMode','vendMode','hand'); sv('#vendCount','vendCount','1'); sv('#vendSpeak','vendSpeak',true); sv('#vendShow','vendShow','names');
+    this.mode=$('#vendMode').value; this.names=$('#vendShow').value==='names';
+    $('#vendShow').addEventListener('change',()=>{ this.names=$('#vendShow').value==='names'; this.flush(); this.setup(); });
     $('#vendMode').addEventListener('change',()=>{ this.mode=$('#vendMode').value; this.coin=null; this.idleStatus(); this.label(); });
     $('#vendGo').onclick=()=>this.primary();
     $('#vendMix').onclick=()=>this.restock();
@@ -6733,7 +6736,7 @@ const Vend = {
     new ResizeObserver(()=>this.resize()).observe($('#vendBox'));
   },
   label(){ const b=$('#vendGo'); b.textContent=this.busy ? '⏳ Máy đang chạy…' : this.mode==='auto' ? '🥤 MUA QUÀ' : this.credit ? '🔴 BẤM NÚT' : '🪙 BỎ XU';
-    b.disabled=this.busy || this.ph==='coin'; $('#vendMix').disabled=$('#vendCount').disabled=$('#vendMode').disabled=this.busy || this.ph==='coin'; },
+    b.disabled=this.busy || this.ph==='coin'; $('#vendMix').disabled=$('#vendCount').disabled=$('#vendMode').disabled=$('#vendShow').disabled=this.busy || this.ph==='coin'; },
   status(msg, alert){ const el=$('#vendStatus'); if(!el || el.textContent===msg) return; el.textContent=msg; el.classList.toggle('alert',!!alert); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); },
   idleStatus(){
     if(this.busy) return;
@@ -6750,17 +6753,25 @@ const Vend = {
     if(this.busy) return;
     this.ver=rosterVer; if(this.cls!==Classes.curId){ this.cls=Classes.curId; this.shelf=[]; this.credit=false; }
     this.round=null; this.cur=null; this.ph='idle'; this.st=null; this.coin=null; this.fly=null; this.hot=-1;
-    this.slots=Array.from({length:12},()=>({ball:null, th:0, grow:0})); this.fill(true); this.idleStatus(); this.renderShelf(); this.label();
+    this.slots=(this.names ? roster.slice() : Array(12).fill(null)).map(s=>({s, ball:null, th:0, grow:0})); if(this.names) this.slots.sort((a,b)=>a.s.no-b.s.no);
+    this.fill(true); this.relayout(); this.idleStatus(); this.renderShelf(); this.label();
   },
   /* số quả trên kệ = min(12, số bạn còn có thể được gọi); ô trống được đẩy quả mới từ phía sau ra */
   fill(first){
+    if(this.names){ const ok=new Set((this.avail().length || State.noRepeat ? this.avail() : present()).map(s=>s.key)); let j=0;      // đủ tên: ô của bạn đã gọi / vắng thì trống
+      for(const s of this.slots){ if(!ok.has(s.s.key)) s.ball=null; else if(!s.ball){ s.ball=this.newBall(); s.grow=first ? -(j++)*0.02 : 0; } } return; }
     const want=this.wantCount(), full=this.slots.filter(s=>s.ball), empty=shuffle(this.slots.filter(s=>!s.ball));
     for(let i=full.length;i>want;i--) shuffle(full.filter(s=>s.ball))[0].ball=null;
     for(let i=full.length, j=0;i<want;i++,j++){ const s=empty[j]; s.ball=this.newBall(); s.grow=first ? -j*0.05 : 0; }
   },
-  sync(){ if(this.busy || this.round) return; if(this.stale() || this.cls!==Classes.curId) return this.setup(); this.fill(); this.label(); },
+  sync(){ if(this.busy || this.round) return; if(this.stale() || this.cls!==Classes.curId) return this.setup(); this.fill(); this.plates(); this.label(); },
   stale(){ return this.ver!==rosterVer; },
-  restock(){ if(this.busy || this.ph!=='idle' || !this.g) return; this.slots.forEach(s=>s.ball=null); this.fill(true); Sound.pop(); this.loop(); this.status('🔀 Máy vừa xếp lại kệ hàng!'); },
+  restock(){ if(this.busy || this.ph!=='idle' || !this.g) return; this.slots.forEach(s=>s.ball=null); if(this.names) this.slots=shuffle(this.slots); this.fill(true); this.plates(true); Sound.pop(); this.loop(); this.status(this.names ? '🔀 Đã đổi chỗ các bạn trên kệ!' : '🔀 Máy vừa xếp lại kệ hàng!'); },
+  /* dựng lại bố cục khi số ô / kiểu kệ đổi; vẽ lại bảng tên khi có bạn vừa được gọi hoặc vắng */
+  relayout(){ if(!this.W) return; this.g=this.geo(); this.spr.clear(); this.bake(); },
+  plates(force){ if(!this.L1 || !this.names) return; const k=this.slots.map(s=>s.ball?1:0).join(''); if(force || k!==this.sig){ this.sig=k; this.L1=this.layer((c,g)=>this.lips(c,g)); } },
+  /* chữ trên bảng tên: tên gọi ngắn; trùng tên phải ghi cả họ thì viết tắt phần đầu (Nguyễn Thị Ngọc Hân → N.T.Ngọc Hân) */
+  who(s){ if(!s.name || State.display==='num') return String(s.no); const w=(s.short||s.name).trim().split(/\s+/); return w.length>2 ? w.slice(0,-2).map(x=>x[0]+'.').join('')+w.slice(-2).join(' ') : w.join(' '); },
   onShow(){ this.resize(); this.sync(); this.idleStatus(); this.renderShelf(); this.label(); this.loop(); },
   resize(){
     const b=$('#vendBox'), cv=$('#vendCanvas'), w=b.clientWidth, h=b.clientHeight; if(!w||!h) return;
@@ -6768,18 +6779,21 @@ const Vend = {
     cv.width=Math.round(w*d); cv.height=Math.round(h*d); this.W=w; this.H=h; this.d=d; this.g=this.geo(); this.spr.clear(); this.coin=null; if(this.cur?.b && this.ph==='fall') this.landNow(); this.bake(); this.draw(performance.now());
   },
   geo(){
-    const W=this.W, H=this.H, wide=W>H*1.3, top=68, mB=H*(wide?0.915:0.86), mH=mB-top, mW=wide ? Math.min(W*0.74, mH*1.75) : Math.min(W*0.93, mH*1.5), mX=wide ? (W-mW)*0.44 : (W-mW)/2;
-    const sg=Math.max(34,Math.min(66,mH*0.145)), pad=Math.max(9,mW*0.024), pw=Math.max(74,Math.min(168,mW*0.21)), foot=Math.max(7,mH*0.02), tH=Math.max(50,mH*0.165);
+    const W=this.W, H=this.H, N=this.names, wide=W>H*1.3, top=N?64:68, mB=H*(wide?(N?0.95:0.915):(N?0.89:0.86)), mH=mB-top, mW=wide ? Math.min(W*(N?0.855:0.74), mH*(N?2.3:1.75)) : Math.min(W*(N?0.96:0.93), mH*1.5), mX=(W-mW)*(wide?(N?0.3:0.44):0.5);
+    const sg=N ? Math.max(32,Math.min(58,mH*0.105)) : Math.max(34,Math.min(66,mH*0.145)), pad=N ? Math.max(7,mW*0.016) : Math.max(9,mW*0.024), pw=N ? Math.max(62,Math.min(168,mW*0.15)) : Math.max(74,Math.min(168,mW*0.21)), foot=Math.max(7,mH*0.02), tH=N ? Math.max(42,mH*0.115) : Math.max(50,mH*0.165);
     const wx=mX+pad*1.3, wy=top+sg+pad*0.8, ww=mW-pw-pad*3.4, wh=mB-foot-tH-pad*2-wy, ix=wx+9, iy=wy+7, iw=ww-18, ih=wh-13;                      // i… = lòng tủ (trừ mép khung che)
-    let best=null; for(const [cols,rows] of [[6,2],[4,3],[3,4]]){ const cw=iw/cols, rh=ih/rows, lip=Math.max(14,Math.min(28,rh*0.18)), r=Math.min(cw*0.44,(rh-lip)*0.47); if(!best || r>best.r) best={cols,rows,cw,rh,lip,r}; }
-    const px=mX+mW-pad*1.2-pw, tY=wy+wh+pad, slotY=wy+wh*0.44, sw=Math.max(62,Math.min(pw*0.86,W*0.12)), stTop=wide ? mB-H*0.155 : mB-H*0.015;
+    let best=null; if(N){ const n=Math.max(1,this.slots.length), c=$('#vendCanvas').getContext('2d'); c.save(); c.setTransform(1,0,0,1,0,0); c.font=`800 100px ${VEND_F}`; const ws=this.slots.map(s=>c.measureText(this.who(s.s)).width).sort((a,b)=>a-b), tw=Math.max(60, ws[Math.floor((ws.length-1)*0.8)]||0, (ws[ws.length-1]||0)*0.75); c.restore();   // vài tên quá dài thì tự co lại, không kéo nhỏ cả kệ
+      for(let cols=1;cols<=Math.min(n,14);cols++){ const rows=Math.ceil(n/cols), cw=iw/cols, rh=ih/rows, lip=Math.max(11,Math.min(34,rh*0.36)), r=Math.min(cw*0.42,(rh-lip)*0.47,ih*0.16), f=Math.min(lip*0.86,(cw-10)/tw*100), sc=Math.min(f/17,1)*2+Math.min(r/30,1);   // ưu tiên chữ to, rồi tới quả to
+        if(!best || sc>best.sc) best={cols,rows,cw,rh,lip,r,f,sc}; } }
+    else for(const [cols,rows] of [[6,2],[4,3],[3,4]]){ const cw=iw/cols, rh=ih/rows, lip=Math.max(14,Math.min(28,rh*0.18)), r=Math.min(cw*0.44,(rh-lip)*0.47); if(!best || r>best.r) best={cols,rows,cw,rh,lip,r}; }
+    const px=mX+mW-pad*1.2-pw, tY=wy+wh+pad, slotY=wy+wh*0.44, sw=N && wide ? Math.max(62,Math.min((W-mW)*0.6,W*0.1)) : Math.max(62,Math.min(pw*0.86,W*0.12)), stTop=wide ? mB-H*0.155 : mB-H*0.015;
     const g={W,H,wide,top,mB,mH,mW,mX,sg,pad,pw,foot,tH,wx,wy,ww,wh,ix,iy,iw,ih,px,tY,...best, slotX:px+pw/2, slotY, btnX:px+pw/2, btnR:Math.min(pw*0.3,wh*0.17), sw, stTop, floorY:H*(wide?0.8:0.78)};
-    g.btnY=wy+wh-g.btnR*1.32; g.cr=Math.max(17,Math.min(pw*0.2,34)); g.stX=wide ? Math.min(W-sw*0.62, mX+mW+(W-mX-mW)/2+2) : W-sw*0.75;
+    g.btnY=wy+wh-g.btnR*1.32; g.cr=Math.max(17,Math.min(pw*0.2,34)); if(N && wide) g.cr=Math.min(g.cr*1.1,sw*0.32); g.stX=wide ? Math.min(W-sw*0.62, mX+mW+(W-mX-mW)/2+2) : W-sw*0.75;
     g.R=Math.min(H*0.165,W*0.17); g.bx=W/2; g.by=H*0.76; g.tkW=Math.min(W*0.78,820); g.tkH=Math.min(H*0.34,g.tkW*0.46); g.tkY=H*0.36;
     return g;
   },
   at(i){ const g=this.g, c=i%g.cols, r=Math.floor(i/g.cols); return {x:g.ix+g.cw*(c+0.5), y:g.iy+g.rh*(r+1)-g.lip-g.r*1.03}; },
-  code(i){ const g=this.g; return 'ABCD'[Math.floor(i/g.cols)]+(i%g.cols+1); },
+  code(i){ const g=this.g; if(this.names) return this.who(this.slots[i].s); return 'ABCD'[Math.floor(i/g.cols)]+(i%g.cols+1); },
   coinHome(){ const g=this.g; return {x:g.stX, y:g.stTop-g.cr*1.35}; },
   pt(e){ const r=$('#vendCanvas').getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; },
   hit(p){ if(this.busy || this.ph!=='idle') return null; const g=this.g, k=this.coinHome();
@@ -6806,17 +6820,19 @@ const Vend = {
     if(!this.credit){ Sound.buzz(); this.ledMsg={t:performance.now(), a:'CHƯA', b:'CÓ XU'}; this.status('🪙 Bỏ xu trước rồi mới bấm nút được nhé!', true); this.loop(); return; }
     if(!ensurePool()) return; this.sync(); this.start();
   },
-  start(){
-    this.credit=false; this.busy=true; this.runAdded=[]; this.round={need:+$('#vendCount').value||1, wins:[]};
-    this.label(); this.renderShelf(); this.loop(); this.run();
+  start(o={}){
+    this.credit=false; this.busy=true; this.runAdded=[]; this.round={need:o.k||+$('#vendCount').value||1, wins:[], quick:!!o.quick};
+    this.fill(); this.plates(); this.label(); this.renderShelf(); this.loop(); this.run();
   },
-  /* đèn chạy qua các ô rồi dừng: ô nào sáng chỉ để diễn, tên rút sau */
+  /* đèn chạy qua các ô rồi dừng. Đủ tên: RÚT TÊN NGAY TẠI ĐÂY rồi cho đèn dừng ở ô của bạn đó. Giấu tên: ô nào sáng chỉ để diễn, tên rút sau */
   run(){
-    let f=this.slots.map((s,i)=>s.ball?i:-1).filter(i=>i>=0); if(!f.length){ this.slots[rint(12)].ball=this.newBall(); f=this.slots.map((s,i)=>s.ball?i:-1).filter(i=>i>=0); }
-    const R=this.round, T=Dur.ms('vend')*(R.wins.length?0.6:1), n=Math.max(5,Math.round(T/130)), end=f[rint(f.length)], seq=[end];
+    let f=this.slots.map((s,i)=>s.ball?i:-1).filter(i=>i>=0); if(!f.length){ this.slots[rint(this.slots.length)].ball=this.newBall(); f=this.slots.map((s,i)=>s.ball?i:-1).filter(i=>i>=0); }
+    const R=this.round, T=Dur.ms('vend')*(R.wins.length||R.quick?0.6:1), n=Math.max(5,Math.round(T/130)); let s=null, end=f[rint(f.length)];
+    if(this.names){ s=this.drawName(); end=s ? this.slots.findIndex(x=>x.s.key===s.key) : -1; if(end<0){ this.abort(); toast('Không còn bạn nào để gọi!'); return; } if(!this.slots[end].ball){ this.slots[end].ball=this.newBall(); this.slots[end].grow=1; } }
+    const seq=[end];
     while(seq.length<n){ const o=f.filter(i=>i!==seq[seq.length-1]); seq.push(o.length ? o[rint(o.length)] : end); }
-    this.seq=seq.reverse(); this.cur={i:end}; this.hot=-1; this.go('run', T);
-    this.status(`👀 Đèn đang chạy… dừng ở ô nào đây?${R.need>1?` (quả ${R.wins.length+1}/${R.need})`:''}`);
+    this.seq=seq.reverse(); this.cur={i:end, s}; this.hot=-1; this.go('run', T);
+    this.status(`👀 Đèn đang chạy… dừng ở ${this.names?'bạn':'ô'} nào đây?${R.need>1?` (quả ${R.wins.length+1}/${R.need})`:''}`);
   },
   commit(){
     const R=this.round, cu=this.cur, s=cu.s; pick(s); R.wins.push(s);
@@ -6827,7 +6843,7 @@ const Vend = {
   speak(s){ if($('#vendSpeak').checked && 'speechSynthesis' in window){ try{ const u=new SpeechSynthesisUtterance(Ufo.spoken(s)); u.lang='vi-VN'; const v=Ufo.viVoice(); if(v) u.voice=v; u.rate=0.95; speechSynthesis.speak(u); }catch(e){} } },
   isLast(){ const R=this.round; return !R || R.wins.length>=R.need || !this.avail().length; },
   modal(s, title){ const k=this.shelf.find(x=>x.s===s)?.k||0;
-    personModal({emoji:VEND_KINDS[k][1], art:'vend/'+VEND_KINDS[k][0], title, s, again:{label:'🪙 Mua tiếp', cls:'green', fn:()=>this.primary()}, retry:()=>this.redraw(s), retryLabel:'🚫 Vắng – đổi phiếu khác'}); },
+    personModal({emoji:VEND_KINDS[k][1], art:'vend/'+VEND_KINDS[k][0], title, s, again:{label:'🪙 Mua tiếp', cls:'green', fn:()=>this.primary()}, retry:()=>this.redraw(s), retryLabel:this.names ? '🚫 Vắng – gọi bạn khác' : '🚫 Vắng – đổi phiếu khác'}); },
   finish(){
     const list=this.round.wins.slice(); this.busy=false; this.label(); this.renderShelf();
     if(list.length===1) this.modal(list[0], 'Phiếu quà ghi tên');
@@ -6836,11 +6852,13 @@ const Vend = {
   },
   /* bạn trên phiếu vắng → rút ngay tên khác cho chính quả cầu đó */
   redraw(old){
+    if(this.names){ this.shelf=this.shelf.filter(x=>x.s!==old); this.renderShelf(); this.flush(); if(this.busy || this.ph!=='idle') return;       // đủ tên: đèn chạy lại một lượt nhanh để dừng ở bạn khác
+      this.sync(); if(pool().length) this.start({k:1, quick:true}); else { toast('Không còn bạn nào để gọi!'); this.idleStatus(); } return; }
     const it=this.shelf.find(x=>x.s===old), p=pool(); if(!p.length){ toast('Không còn bạn nào để gọi!'); this.renderShelf(); return; }
     const s=p[rint(p.length)]; pick(s); if(it) it.s=s; if(this.cur && this.cur.s===old) this.cur.s=s;
     this.sync(); this.renderShelf(); Sound.pop(); this.modal(s, 'Đổi phiếu — phiếu quà ghi tên');
   },
-  absent(i){ if(this.busy) return; const it=this.shelf[i]; if(!it) return; unpick(it.s); setAbsent(it.s,true); toast(`Đã ghi ${label(it.s)} vắng — đổi phiếu khác`); this.redraw(it.s); },
+  absent(i){ if(this.busy) return; const it=this.shelf[i]; if(!it) return; unpick(it.s); setAbsent(it.s,true); toast(`Đã ghi ${label(it.s)} vắng — ${this.names?'gọi bạn khác':'đổi phiếu khác'}`); this.redraw(it.s); },
   renderShelf(){
     const el=$('#vendShelf'); if(!el) return;
     el.innerHTML=this.shelf.length ? this.shelf.slice(0,40).map((x,i)=>`<li>${Art.tag('vend/'+VEND_KINDS[x.k][0],'vi',`<span class="vi">${VEND_KINDS[x.k][1]}</span>`)}<span class="nm">${esc(label(x.s))}</span>${this.busy?'':`<button class="sbtn" data-i="${i}" title="Bạn này vắng — đổi phiếu khác">🚫</button>`}</li>`).join('') : '<li class="hint">Chưa có quả nào rơi.</li>';
@@ -6869,7 +6887,7 @@ const Vend = {
       case 'run': {
         const n=this.seq.length, j=Math.min(n-1, Math.floor(n*(1-Math.pow(1-u,1.9))+0.02)); const h=this.seq[j];
         if(j!==this.runJ){ this.runJ=j; this.hot=h; Sound.tone(700+rint(4)*110,0.045,'square',0.045); }
-        if(u>=1){ this.hot=cu.i; this.runJ=-1; this.spinT=0; this.go('spin', this.round.wins.length?800:1100); Sound.up(); this.status(`🎯 Ô ${this.code(cu.i)}! Lò xo đang đẩy quả cầu ra…`, true); }
+        if(u>=1){ this.hot=cu.i; this.runJ=-1; this.spinT=0; this.go('spin', this.round.wins.length?800:1100); Sound.up(); this.status(this.names ? `🎯 Đèn dừng ở ${label(cu.s)}!` : `🎯 Ô ${this.code(cu.i)}! Lò xo đang đẩy quả cầu ra…`, true); }
         break; }
       case 'spin':
         this.slots[cu.i].th=Math.PI*4*(u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2);
@@ -6877,17 +6895,17 @@ const Vend = {
         if(u>=1){ this.go('tip', 420); Sound.tone(500,0.12,'triangle',0.05); }
         break;
       case 'tip':
-        if(u>=1){ const s=this.slots[cu.i], q=this.at(cu.i); s.th=0; cu.ball=s.ball; s.ball=null; cu.b={x:q.x, y:q.y+g.r*0.22, vx:(rand01()*2-1)*20, vy:40, a:0.16, n:0, t:0}; this.go('fall', 1e7); this.hot=-1; this.status('😮 Rơi rồi!', true); }
+        if(u>=1){ const s=this.slots[cu.i], q=this.at(cu.i); s.th=0; cu.ball=s.ball; s.ball=null; this.plates(); cu.b={x:q.x, y:q.y+g.r*0.22, vx:(rand01()*2-1)*20, vy:40, a:0.16, n:0, t:0}; this.go('fall', 1e7); this.hot=-1; this.status('😮 Rơi rồi!', true); }
         break;
       case 'fall': {
         const b=cu.b, fl=g.tY+g.tH-g.r-4, mid=g.wx+g.ww/2, G=g.H*4.6; b.t+=dt;
         for(let i=0;i<4;i++){ const h=dt/4; b.vy+=G*h; b.y+=b.vy*h; b.x+=b.vx*h; b.a+=b.vx/g.r*h;
           if(b.y>fl){ b.y=fl; if(b.vy>g.H*0.35){ b.n++; Sound.tone(150-b.n*18,0.16,'sine',0.32/b.n); Sound.tone(420,0.04,'square',0.05/b.n); b.vy*=-0.36; if(b.n===1) this.shakeT=now; } else b.vy=0; }
           if(b.n){ b.vx+=((mid-b.x)*22-b.vx*8)*h; } }
-        if(b.t>0.75 && b.vy===0 && Math.abs(b.x-mid)<g.r*0.35 || b.t>2.4){ this.go('out', 900); Sound.tone(260,0.1,'square',0.05); Sound.tone(390,0.25,'triangle',0.07,0.1); this.status('✨ Quả cầu lăn ra… quà của ai đây?', true); }
+        if(b.t>0.75 && b.vy===0 && Math.abs(b.x-mid)<g.r*0.35 || b.t>2.4){ this.go('out', 900); Sound.tone(260,0.1,'square',0.05); Sound.tone(390,0.25,'triangle',0.07,0.1); this.status(this.names ? `✨ Quả cầu của ${label(cu.s)} lăn ra rồi!` : '✨ Quả cầu lăn ra… quà của ai đây?', true); }
         break; }
       case 'out':
-        if(u>=1){ const s=this.drawName();                                 // ← RÚT TÊN TẠI ĐÂY (đều nhau cho mọi bạn còn lại)
+        if(u>=1){ const s=cu.s || this.drawName();                          // ← kiểu giấu tên: RÚT TÊN TẠI ĐÂY (đều nhau cho mọi bạn còn lại)
           if(!s){ this.abort(); toast('Không còn bạn nào để gọi!'); return; }
           cu.s=s; this.go('open', 950); Sound.pop(); Sound.tone(880,0.35,'triangle',0.09,0.05); this.burst(g.bx, g.by-g.R*0.3, 26); }
         break;
@@ -6895,7 +6913,7 @@ const Vend = {
       case 'show': if(u>=1){ if(this.isLast()) this.finish(); this.go('away', 380); } break;
       case 'away':
         if(u>=1){ const more=this.busy && this.round && !this.isLast(); this.cur=null; this.ph='idle'; this.st=null; this.hot=-1;
-          if(more){ this.fill(); this.run(); } else { this.round=null; this.sync(); this.idleStatus(); this.label(); this.renderShelf(); } }
+          if(more){ this.fill(); this.plates(); this.run(); } else { this.round=null; this.sync(); this.idleStatus(); this.label(); this.renderShelf(); } }
         break;
     }
   },
@@ -6944,13 +6962,23 @@ const Vend = {
   },
   inside(c,g){
     c.fillStyle=this.grad(c,g.wy,g.wy+g.wh,'#fff3c9','#ffd98c'); c.fillRect(g.wx,g.wy,g.ww,g.wh);
-    for(let i=0;i<12;i++){ const x=g.ix+g.cw*(i%g.cols), y=g.iy+g.rh*Math.floor(i/g.cols); if(i%g.cols){ c.fillStyle='rgba(190,110,40,.28)'; c.fillRect(x-1.5,y,3,g.rh); }
+    for(let i=0;i<g.cols*g.rows;i++){ const x=g.ix+g.cw*(i%g.cols), y=g.iy+g.rh*Math.floor(i/g.cols); if(i%g.cols){ c.fillStyle='rgba(190,110,40,.28)'; c.fillRect(x-1.5,y,3,g.rh); }
       c.fillStyle=this.grad(c,y,y+g.rh*0.3,'rgba(160,80,30,.34)','rgba(160,80,30,0)'); if(i>=g.cols) c.fillRect(x,y,g.cw,g.rh*0.3); }
     c.fillStyle=this.grad(c,g.tY,g.tY+g.tH,'#1d1533','#3a2a5e'); c.fillRect(g.wx,g.tY,g.ww,g.tH);
   },
   lips(c,g){
+    if(this.names){ for(let r=0;r<g.rows;r++){ const y=g.iy+g.rh*(r+1)-g.lip; c.fillStyle='rgba(120,60,20,.22)'; c.fillRect(g.wx,y-3,g.ww,4); c.fillStyle=this.grad(c,y,y+g.lip,'#4a68d9','#2f44a8'); c.fillRect(g.wx,y,g.ww,g.lip); c.fillStyle=VEND_INK; c.fillRect(g.wx,y+g.lip-1.5,g.ww,1.5); }
+      this.slots.forEach((s,i)=>this.plate(c,g,i,s.ball?'on':'off')); return; }
     for(let r=0;r<g.rows;r++){ const y=g.iy+g.rh*(r+1)-g.lip; c.fillStyle='rgba(120,60,20,.25)'; c.fillRect(g.wx,y-4,g.ww,5); c.fillStyle=this.grad(c,y,y+g.lip,'#4a68d9','#2f44a8'); c.fillRect(g.wx,y,g.ww,g.lip); c.fillStyle='#8fa6ff'; c.fillRect(g.wx,y,g.ww,2.5); c.fillStyle=VEND_INK; c.fillRect(g.wx,y+g.lip-2.5,g.ww,2.5);
       for(let k=0;k<g.cols;k++){ const f=g.lip*0.78, w=f*2.1, x=g.ix+g.cw*(k+0.5); c.beginPath(); c.roundRect(x-w/2,y+g.lip*0.12,w,g.lip*0.72,4); c.fillStyle='#fff8e6'; c.fill(); c.font=`800 ${f}px ${VEND_F}`; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=VEND_INK; c.fillText('ABCD'[r]+(k+1),x,y+g.lip*0.53); } }
+  },
+  /* bảng tên dưới quả cầu + huy hiệu số: 'on' còn quả · 'off' đã gọi/vắng · 'hot' đèn đang chiếu */
+  plate(c,g,i,st){
+    const s=this.slots[i].s, q=this.at(i), y=g.iy+g.rh*(Math.floor(i/g.cols)+1)-g.lip, up=st==='hot'?g.lip*0.12:0, w=g.cw-4+up*2, h=g.lip-3+up*2, t=this.who(s);
+    c.save(); c.beginPath(); c.roundRect(q.x-w/2,y+1-up,w,h,Math.min(7,h*0.3)); c.fillStyle=st==='off'?'#22307c':st==='hot'?'#ffe135':'#fffaf0'; c.fill(); if(st==='hot'){ c.lineWidth=2.5; c.strokeStyle=VEND_INK; c.stroke(); }
+    let f=g.f*(st==='hot'?1.12:1); c.font=`800 ${f}px ${VEND_F}`; const tw=c.measureText(t).width; if(tw>w-6){ f*=(w-6)/tw; c.font=`800 ${f}px ${VEND_F}`; } c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=st==='off'?'#8494dd':VEND_INK; c.fillText(t,q.x,y+1-up+h*0.54);
+    if(s.name && State.display==='both'){ const gap=g.cw/2-g.r, side=Math.min(gap/2-1,g.r*0.72,22), over=Math.max(7.5,Math.min(g.r*0.42,18)), out=side>=over, r=out?side:over, bx=q.x-g.cw/2+(out?gap/2:Math.max(r+1.5,gap-r*0.3)), by=out?q.y:q.y-g.r+r*0.8, n=String(s.no); c.beginPath(); c.arc(bx,by,r,0,7); c.fillStyle=st==='off'?'#b89a6c':st==='hot'?'#ef2d3f':'#2f49b8'; c.fill(); c.lineWidth=Math.max(1.5,r*0.14); c.strokeStyle=VEND_INK; c.stroke(); c.font=`800 ${r*(n.length>2?0.95:1.25)}px ${VEND_F}`; c.fillStyle='#fff'; c.fillText(n,bx,by+r*0.08); }
+    c.restore();
   },
   body(c,g){
     const {mX:x,top:y,mW:w,mB,pad}=g, h=mB-g.foot-y, r=Math.min(26,w*0.045);
@@ -6991,7 +7019,7 @@ const Vend = {
     const m=r*1.1; c.save(); c.translate(x,y); if(rot) c.rotate(rot); c.drawImage(s,-m,-m,m*2,m*2); c.restore();
   },
   coil(c, x, y, r, th, front){
-    const w=Math.max(3.5,r*0.12), arc=(R,dy,a0,a1)=>{ for(const [lw,col] of [[w+Math.max(2.5,r*0.07),VEND_INK],[w,'#93a3d6'],[w*0.38,'#f4f7ff']]){ c.lineWidth=lw; c.strokeStyle=col; c.beginPath(); c.ellipse(x,y+dy,R,R*0.97,0,a0,a1); c.stroke(); } };
+    const w=Math.max(r<30?2.2:3.5,r*0.12), arc=(R,dy,a0,a1)=>{ for(const [lw,col] of [[w+Math.max(r<30?1.8:2.5,r*0.07),VEND_INK],[w,'#93a3d6'],[w*0.38,'#f4f7ff']]){ c.lineWidth=lw; c.strokeStyle=col; c.beginPath(); c.ellipse(x,y+dy,R,R*0.97,0,a0,a1); c.stroke(); } };
     if(!front){ const q=(th/6.2832)%1; for(const k of [2-q,1-q].filter(k=>k>0.05)) arc(r*(1.02-k*0.13),-r*0.12*k,0,6.283); arc(r*1.02,0,0,6.283); }      // các vòng phía sau trôi dần ra trước khi lò xo xoay
     else arc(r*1.04,r*0.03,th+0.35,th+Math.PI*0.95);
   },
@@ -7006,6 +7034,8 @@ const Vend = {
   led(){ const t=performance.now(), R=this.round, n=R&&R.need>1 ? `QUẢ ${Math.min(R.need,R.wins.length+(['open','show','away'].includes(this.ph)&&R.wins.length?0:1))}/${R.need}` : '';
     if(this.ledMsg && t-this.ledMsg.t<1300) return [this.ledMsg.a,this.ledMsg.b,'#ff7b7b'];
     if(this.ph==='coin') return ['KENG!','','#ffd84d'];
+    if(this.names && this.hot>=0 && this.ph==='run'){ const s=this.slots[this.hot].s, w=this.who(s); return [String(s.no), w===String(s.no)?n:w, '#ffd84d']; }
+    if(this.names && this.cur?.s && this.busy){ const s=this.cur.s, w=this.who(s); return [String(s.no), n || (w===String(s.no)?'':w), '#7dffb0']; }
     if(this.ph==='run') return [this.hot>=0?this.code(this.hot):'··',n,'#ffd84d'];
     if(['spin','tip','fall'].includes(this.ph)) return [this.code(this.cur.i),n||'RA QUÀ','#7dffb0'];
     if(this.busy) return ['MỞ QUÀ',n,'#ff9fd0'];
@@ -7025,8 +7055,8 @@ const Vend = {
     this.slots.forEach((s,i)=>{ const q=this.at(i), on=i===this.hot, act=cu && i===cu.i; this.coil(c,q.x,q.y,g.r*0.94,s.th,false);
       if(s.ball && s.grow>0 && !(act && (ph==='spin' || ph==='tip'))){ const e=1-Math.pow(1-s.grow,3); c.globalAlpha=Math.min(1,s.grow*3); this.ball(c,s.ball,q.x,q.y+(on?-g.r*0.05:0),g.r*0.92*(0.6+0.4*e)*(on?1.05:1)); c.globalAlpha=1; }
       if(!(act && ph==='spin' && u>0.55) && !(act && ph==='tip')) this.coil(c,q.x,q.y,g.r*0.94,s.th,true);
-      if(this.dim>0.01 && !on){ c.globalAlpha=0.42*this.dim; c.fillStyle='#3c1e5a'; c.fillRect(q.x-g.cw/2,g.iy+g.rh*Math.floor(i/g.cols)-(i<g.cols?9:0),g.cw,g.rh+9); c.globalAlpha=1; } });
-    c.restore(); layer(this.L1);
+      if(this.dim>0.01 && !on){ c.globalAlpha=0.42*this.dim; c.fillStyle='#3c1e5a'; c.fillRect(q.x-g.cw/2,g.iy+g.rh*Math.floor(i/g.cols)-(i<g.cols?9:0),g.cw,g.rh+(this.names?0:9)); c.globalAlpha=1; } });
+    c.restore(); layer(this.L1); if(this.names && this.hot>=0) this.plate(c,g,this.hot,'hot');
     // quả đang bị đẩy ra / đang rơi: nằm giữa kệ và mặt kính, bị thân máy che khi rơi qua
     if(cu && (ph==='spin' || ph==='tip')){ const s=this.slots[cu.i], q=this.at(cu.i), e=ph==='spin'?u*u:1, w=ph==='tip'?Math.sin(u*9)*0.13*(1-u*0.3)+u*0.12:Math.sin(now/40)*0.025;
       if(s.ball) this.ball(c,s.ball,q.x,q.y+g.r*0.2*e,g.r*0.92*(1+0.14*e),w); if(ph==='spin' && u<=0.55) this.coil(c,q.x,q.y,g.r*0.94,s.th,true); }
@@ -7037,7 +7067,7 @@ const Vend = {
       if(!cu || !cu.b){ const f=Math.min(fh*0.44,g.ww*0.085); c.font=`800 ${f}px ${VEND_F}`; c.textAlign='center'; c.textBaseline='middle'; c.fillStyle='#fff1c4'; c.fillText('Lấy quà ở đây',g.wx+g.ww/2,y+fh*0.54); } c.restore(); }
     layer(this.L2);
     // ánh kính
-    c.save(); c.beginPath(); c.roundRect(g.wx+5,g.wy+5,g.ww-10,g.wh-10,9); c.clip(); c.fillStyle='rgba(255,255,255,.15)'; for(const [a,b] of [[0.06,0.1],[0.2,0.035]]){ c.beginPath(); c.moveTo(g.wx+g.ww*(a+0.16),g.wy); c.lineTo(g.wx+g.ww*(a+b+0.16),g.wy); c.lineTo(g.wx+g.ww*(a+b),g.wy+g.wh); c.lineTo(g.wx+g.ww*a,g.wy+g.wh); c.fill(); } c.restore();
+    c.save(); c.beginPath(); c.roundRect(g.wx+5,g.wy+5,g.ww-10,g.wh-10,9); c.clip(); c.fillStyle=`rgba(255,255,255,${this.names?0.06:0.15})`; for(const [a,b] of [[0.06,0.1],[0.2,0.035]]){ c.beginPath(); c.moveTo(g.wx+g.ww*(a+0.16),g.wy); c.lineTo(g.wx+g.ww*(a+b+0.16),g.wy); c.lineTo(g.wx+g.ww*(a+b),g.wy+g.wh); c.lineTo(g.wx+g.ww*a,g.wy+g.wh); c.fill(); } c.restore();
     this.panel(c,g,now);
     if(sk) c.translate(0,-sk);
     this.coins(c,g,now,u);
